@@ -4,15 +4,22 @@ import { featuredProjects, type Project } from '../content/portfolio';
 import { SectionHeading } from './SectionHeading';
 import vclScreen from '../assets/vcl-lab-free-mode.png';
 import vclLibrary from '../assets/vcl-select-mode.png';
-import hoppyScreen from '../assets/hoppy-community.png';
-import hoppyProfile from '../assets/hoppy-user-profile.png';
-import teaScreen from '../assets/t3-tea-bridge.png';
-import teaOperations from '../assets/t3-operations.png';
+import stageThumbnail from '../assets/stage-thumbnail.png';
+import teaThumbnail from '../assets/tea-thumbnail.webp';
+import omoiThumbnail from '../assets/omoi-thumbnail.webp';
+import perspectiveThumbnail from '../assets/perspective-thumbnail.webp';
+import hoppyThumbnail from '../assets/hoppy-thumbnail.webp';
+
+const thumbnails: Record<string, string> = {
+  'stage-builder': stageThumbnail,
+  't3-tea-bridge': teaThumbnail,
+  omoi: omoiThumbnail,
+  'perspective-ads': perspectiveThumbnail,
+  hoppy: hoppyThumbnail,
+};
 
 const projectScreens: Record<string, { primary: string; secondary: string; alt: string; secondaryAlt: string }> = {
   vcl: { primary: vclScreen, secondary: vclLibrary, alt: 'VCLの3D実験画面', secondaryAlt: 'VCLの実験ライブラリ' },
-  hoppy: { primary: hoppyScreen, secondary: hoppyProfile, alt: 'Hoppyのコミュニティ投稿画面', secondaryAlt: 'Hoppyのユーザープロフィール画面' },
-  't3-tea-bridge': { primary: teaScreen, secondary: teaOperations, alt: 'Tea Bridgeの理念ページ', secondaryAlt: 'Tea Bridgeの商談管理画面' },
 };
 
 export function WorksSection() {
@@ -22,7 +29,7 @@ export function WorksSection() {
         <SectionHeading headingId="works-title" eyebrow="制作" title="つくってきたもの" />
         <p className="section-counter"><span>SELECTED WORKS</span><strong>{String(featuredProjects.length).padStart(2, '0')}</strong></p>
       </div>
-      <p className="works-intro">学習体験、趣味、抹茶の調達、地域課題。違うテーマでも、使う人の困りごとから考えることを大切にしています。</p>
+      <p className="works-intro">Webアプリから3D表現、実物につながるものづくりまで。使う人の困りごとや体験を起点に制作しています。</p>
       <ol className="project-list">
         {featuredProjects.map((project, index) => (
           <li className="project-row" key={project.id}>
@@ -40,7 +47,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     <article className={'project-card project-' + project.id}>
       <div className="project-topline"><span>WORK / {String(index + 1).padStart(2, '0')}</span><span>{project.eyebrow}</span></div>
       <a className="work-poster" href={'#/works/' + project.id} aria-label={project.title + 'の制作内容を見る'}>
-        {projectScreens[project.id] ? (
+        {thumbnails[project.id] ? (
+          <img className="work-thumbnail" src={thumbnails[project.id]} alt={project.title + 'の作品紹介ビジュアル'} loading="lazy" decoding="async" />
+        ) : projectScreens[project.id] ? (
           <div className="screen-composition">
             <div className="screen-primary"><img src={projectScreens[project.id].primary} alt={projectScreens[project.id].alt} loading="lazy" decoding="async" /></div>
             <div className="screen-secondary"><img src={projectScreens[project.id].secondary} alt={projectScreens[project.id].secondaryAlt} loading="lazy" decoding="async" /></div>
@@ -58,7 +67,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <div className="project-card-content">
         <h3>{project.title}</h3>
         <p className="project-summary">{project.summary}</p>
-        <p className="project-role"><strong>担当</strong><span>{project.role}</span></p>
+        {project.role && <p className="project-role"><strong>担当</strong><span>{project.role}</span></p>}
       </div>
       <div className="project-actions">
         <a className="project-link" href={'#/works/' + project.id}>制作内容を見る<ArrowUpRight aria-hidden="true" /></a>

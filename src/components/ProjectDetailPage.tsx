@@ -60,7 +60,7 @@ export function ProjectDetailPage({ project }: { project: Project }) {
             </Fragment>
           ))}
 
-          <section className="detail-section">
+          {project.stack.length > 0 && <section className="detail-section">
             <p className="eyebrow">技術</p>
             <h2>制作で使った技術</h2>
             <ul className="tag-list detail-tags" aria-label={`${project.title} の技術`}>
@@ -68,7 +68,7 @@ export function ProjectDetailPage({ project }: { project: Project }) {
                 <li key={stackItem}>{stackItem}</li>
               ))}
             </ul>
-          </section>
+          </section>}
 
           {project.link && (
             <section className="detail-section">

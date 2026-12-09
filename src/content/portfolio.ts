@@ -38,6 +38,9 @@ import vclMultimarkerBandProposalImage from '../assets/vcl-multimarker-band-prop
 import vclSelectModeImage from '../assets/vcl-select-mode.png';
 import vclTrophyImage from '../assets/vcl-trophy.png';
 
+import stage3d from '../assets/stage-real-3d.png';
+import stagePlan from '../assets/stage-real-plan.png';
+
 export type ProjectImage = {
   src: string;
   alt: string;
@@ -115,6 +118,77 @@ export const navigationItems = [
 ];
 
 export const featuredProjects: Project[] = [
+  {
+    id: 'stage-builder',
+    title: '舞台模型ビルダー',
+    eyebrow: '3D設計・模型出力',
+    summary: '平台、階段、手すりなどの舞台部材をブラウザ上で配置し、平面図や3Dプリント用データへつなぐツールです。',
+    role: '',
+    stack: [],
+    image: { src: stage3d, alt: '舞台模型ビルダーの3D配置画面', caption: '舞台部材を配置し、立体形状と配置チェックを確認する実画面' },
+    gallery: [
+      { src: stage3d, alt: '舞台模型ビルダーの3D配置画面', caption: '3D配置画面' },
+      { src: stagePlan, alt: '舞台模型ビルダーの平面図画面', caption: '同じ舞台配置を平面図で確認' },
+    ],
+    detail: {
+      lead: '舞台の形や高さを、作り始める前に立体で共有するためのツールです。寸法付きの定型部品を組み合わせ、印刷用データまでつなげます。',
+      facts: [
+        { label: '部材', value: '35種類' },
+        { label: '縮尺', value: '1/60・1/30・1/25' },
+        { label: '出力', value: 'STL / 3MF / A3平面図PDF' },
+      ],
+      sections: [
+        { eyebrow: '設計', title: '3Dと平面図で同じ配置を確認', body: '平台、支え、階段、手すりなどを配置・編集し、3D画面と平面図を切り替えながら位置や高さを確認できます。' },
+        { eyebrow: '検証', title: '配置から印刷までをつなぐ', body: '部材の重なりや浮き、支え、階段の高さをチェックし、3Dプリンターのプレートに収まるかを確認できます。配置のJSON保存・読込と印刷用データ出力にも対応しています。' },
+      ],
+    },
+    Icon: Boxes,
+  },
+  {
+    id: 'perspective-ads',
+    title: 'Perspective Ads',
+    eyebrow: '技育展2026',
+    summary: '見る人が少し横に動くと、広告の奥に隠れた情報を発見できるインタラクティブ広告のプロトタイプです。',
+    role: '',
+    stack: ['OpenCV', 'MediaPipe', 'Python', 'FastAPI', 'Socket.IO', 'Three.js'],
+    detail: {
+      lead: '一方的に情報を届ける広告に、見る人から働きかける体験をつくる試みです。視点の移動を入力として、画面の奥に広がる3D空間の見え方をリアルタイムに変えます。',
+      facts: [
+        { label: '発表', value: '技育展2026' },
+        { label: '形式', value: '動作するプロトタイプ' },
+        { label: '入力', value: 'Webカメラによる視点推定' },
+      ],
+      sections: [
+        { eyebrow: '体験', title: '一歩ずれると、広告の奥が見える', body: '正面からは隠れている情報を、視点を変えることで自分から発見する広告体験を目指しました。' },
+        { eyebrow: '実装', title: '人の視点を仮想空間のカメラ位置へ', body: 'Webカメラから顔・頭部位置を推定し、Off-Axis Projectionを用いてThree.js上の3D広告を描画します。' },
+        { eyebrow: '検証', title: '探索する行動が生まれるか', body: '通常の広告との比較により、反応や身体移動、情報の発見につながるかを検証することが今後の課題です。' },
+      ],
+    },
+    Icon: Code2,
+  },
+  {
+    id: 'omoi',
+    title: 'omoi',
+    eyebrow: 'プロダクト企画・MVP',
+    summary: '複数の写真に残った一つの思い出を、日常に置ける立体レイヤーアートへ再構成するプロダクトです。',
+    role: '',
+    stack: [],
+    detail: {
+      lead: '写真の枚数を増やすのではなく、一つの出来事を日常の中でふと振り返れる形にすることを目指しています。',
+      facts: [
+        { label: '名称', value: 'Our Memories, One Image' },
+        { label: '対象', value: '子育て世代・家族' },
+        { label: '形式', value: '立体レイヤーアート' },
+      ],
+      sections: [
+        { eyebrow: '課題', title: '一枚ではなく、一つの思い出を残す', body: '複数の写真に分散して残る人物、場所、物などの断片を、一つの出来事として表現することを目指しています。' },
+        { eyebrow: '体験設計', title: '写真から完成案、そして実物へ', body: 'AIが写真群から象徴的な要素を選び、レイヤー構成の完成案を作る体験を設計しています。3Dプレビューで確認し、必要に応じて調整してから物理作品へつなげます。' },
+        { eyebrow: '設計思想', title: 'デジタルと物理を同じ作品データでつなぐ', body: '画面上の編集と物理出力が同じArtwork Dataを参照する構成を採用し、完成イメージと実物の違いを小さくすることを目指しています。' },
+      ],
+    },
+    Icon: Boxes,
+  },
+
   {
     id: 'vcl',
     title: 'VCL / Virtual Chemistry Lab',
