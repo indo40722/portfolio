@@ -6,10 +6,10 @@ import prototype from '../assets/vcl-apriltag-printed-front.jpg';
 import lab from '../assets/vcl-lab-free-mode.png';
 
 const projectThemes: Record<string, { kicker: string; headline: string; label: string }> = {
-  vcl: { kicker: 'LEARNING EXPERIENCE', headline: '実験を、\u001fもっと身近に。', label: '化学実験 × Web' },
-  hoppy: { kicker: 'RENTAL × COMMUNITY', headline: '好きなことを、\u001fもっと気軽に。', label: '趣味道具レンタル' },
-  't3-tea-bridge': { kicker: 'TEA × BUSINESS', headline: '抹茶の調達を、\u001fわかりやすく。', label: '抹茶の調達支援' },
-  'data-award': { kicker: 'DATA × SOCIETY', headline: '2040年の\u001f豊島区を考える。', label: 'データ分析・提案' },
+  vcl: { kicker: 'LEARNING EXPERIENCE', headline: '実験を、\nもっと身近に。', label: '化学実験 × Web' },
+  hoppy: { kicker: 'RENTAL × COMMUNITY', headline: '好きなことを、\nもっと気軽に。', label: '趣味道具レンタル' },
+  't3-tea-bridge': { kicker: 'TEA × BUSINESS', headline: '抹茶の調達を、\nわかりやすく。', label: '抹茶の調達支援' },
+  'data-award': { kicker: 'DATA × SOCIETY', headline: '2040年の\n豊島区を考える。', label: 'データ分析・提案' },
 };
 
 export function WorksSection() {
