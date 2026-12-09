@@ -1,40 +1,23 @@
-import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
-import still from '../assets/creator-hero.png';
-import motion from '../assets/portfolio-hero-motion.gif';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import lab from '../assets/vcl-lab-free-mode.png';
-import tea from '../assets/t3-tea-bridge.png';
+import stage from '../assets/stage-real-3d.png';
 import hobby from '../assets/hoppy-community.png';
 
 export function HeroSection() {
-  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = (event: MediaQueryListEvent) => setPlaying(!event.matches);
-    preference.addEventListener('change', onChange);
-    return () => preference.removeEventListener('change', onChange);
-  }, []);
   return (
-    <section id="top" className="portfolio-opening" aria-labelledby="hero-title">
-      <div className="opening-inner">
-        <p className="opening-kicker"><span aria-hidden="true">✳</span> WEB DEVELOPMENT / PORTFOLIO <span className="opening-year">2026</span></p>
-        <h1 id="hero-title" className="opening-title">
-          <span><b>使う人から考え、</b></span>
-          <span><b><span className="opening-accent">形にする。</span></b></span>
-        </h1>
-        <div className="opening-collage">
-          <a className="opening-tile opening-lab" href="#/works/vcl"><img src={lab} alt="VCLの3D化学実験画面" /><span>01 / VCL <ArrowUpRight aria-hidden="true" /></span></a>
-          <figure className="opening-character">
-            <img src={playing ? motion : still} alt="制作テーマに囲まれ、パソコンに向かうクリエイターのイラスト" fetchPriority="high" />
-            <button type="button" className="motion-toggle" onClick={() => setPlaying(!playing)} aria-label={playing ? 'イラストの動きを停止' : 'イラストの動きを再生'}>{playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}</button>
-          </figure>
-          <a className="opening-tile opening-hobby" href="#/works/hoppy"><img src={hobby} alt="Hoppyのコミュニティ投稿画面" /><span>02 / Hoppy <ArrowUpRight aria-hidden="true" /></span></a>
-          <a className="opening-tile opening-tea" href="#/works/t3-tea-bridge"><img src={tea} alt="Tea Bridgeの理念ページ" /><span>03 / Tea Bridge <ArrowUpRight aria-hidden="true" /></span></a>
+    <section id="top" className="studio-hero" aria-labelledby="hero-title">
+      <div className="hero-shell">
+        <div className="hero-meta"><span><i /> WEB DEVELOPMENT PORTFOLIO</span><span>OSAKA, JAPAN / 2026</span></div>
+        <div className="hero-headline">
+          <h1 id="hero-title"><span>使う人から考え、</span><span>動くものを<span className="hero-accent">つくる。</span></span></h1>
+          <div className="hero-note"><p>HAL大阪でWeb開発を学んでいます。企画から実装、検証まで。人の困りごとを、実際に触れられる形にします。</p><a href="#works" className="hero-cta">作品を見る <ArrowDown aria-hidden="true" /></a></div>
         </div>
-        <div className="opening-bottom">
-          <p>HAL大阪でWeb開発を学んでいます。<br />使う人の困りごとを見つけ、チームで考え、試しながら形にする。</p>
-          <a className="opening-cta" href="#works">制作したものを見る <ArrowDown aria-hidden="true" /></a>
+        <div className="hero-exhibits" aria-label="主な制作作品">
+          <a className="hero-exhibit exhibit-stage" href="#/works/stage-builder"><div className="exhibit-media"><img src={stage} alt="舞台模型ビルダーの3D設計画面" fetchPriority="high" /></div><span><small>01 / 3D DESIGN</small><strong>舞台模型ビルダー</strong><ArrowUpRight aria-hidden="true" /></span></a>
+          <a className="hero-exhibit exhibit-vcl" href="#/works/vcl"><div className="exhibit-media"><img src={lab} alt="VCLの3D化学実験画面" fetchPriority="high" /></div><span><small>02 / INTERACTION</small><strong>Virtual Chemistry Lab</strong><ArrowUpRight aria-hidden="true" /></span></a>
+          <a className="hero-exhibit exhibit-hoppy" href="#/works/hoppy"><div className="exhibit-media"><img src={hobby} alt="Hoppyのコミュニティ投稿画面" /></div><span><small>03 / WEB SERVICE</small><strong>Hoppy</strong><ArrowUpRight aria-hidden="true" /></span></a>
         </div>
+        <div className="hero-foot"><span>DESIGN · DEVELOP · TEST</span><a href="#works">SCROLL TO EXPLORE <ArrowDown aria-hidden="true" /></a></div>
       </div>
     </section>
   );
