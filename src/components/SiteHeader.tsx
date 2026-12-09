@@ -23,8 +23,8 @@ export function SiteHeader() {
     <header id="site-header">
       <a id="site-brand" href="#top" aria-label="トップへ戻る">
         <span>
-          <strong>Akihiro</strong>
-          <small>Webアプリ開発を学んでいます</small>
+          <strong>PORTFOLIO</strong>
+          <small>WEB / APP / CREATIVE</small>
         </span>
       </a>
 

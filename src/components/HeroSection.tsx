@@ -1,50 +1,30 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import lab from '../assets/vcl-lab-free-mode.png';
-import prototype from '../assets/vcl-apriltag-printed-front.jpg';
-import controller from '../assets/vcl-microcontroller-prototype.jpg';
-import hoppy from '../assets/hoppy-community.png';
-import tea from '../assets/t3-operations.png';
-import test from '../assets/vcl-handpose-controller-grip.jpg';
-
-const images = [
-  { src: prototype, label: 'VCL / 試作' },
-  { src: hoppy, label: 'Hoppy / コミュニティ' },
-  { src: lab, label: 'VCL / 3D実験' },
-  { src: tea, label: 'Tea Bridge / 運用画面' },
-  { src: controller, label: 'VCL / 入力方式' },
-  { src: test, label: 'VCL / 操作検証' },
-];
+import heroIllustration from '../assets/illustrated-hero.png';
 
 export function HeroSection() {
   return (
-    <section id="top" className="editorial-hero" aria-labelledby="hero-title">
-      <div className="hero-meta">
-        <span>AKIHIRO INDO / PORTFOLIO</span>
-        <span>HAL大阪 ・ Web開発</span>
-      </div>
-      <div className="hero-stage">
-        <div className="hero-wall" aria-hidden="true">
-          {images.map((image, index) => (
-            <figure className={'hero-tile hero-tile-' + (index + 1)} key={image.src}>
-              <img src={image.src} alt="" />
-              <figcaption>{image.label}</figcaption>
-            </figure>
-          ))}
+    <section id="top" className="editorial-hero illustrated-hero" aria-labelledby="hero-title">
+      <div className="illustrated-stage">
+        <picture className="illustrated-art">
+          <img src={heroIllustration} alt="ノートパソコンや電子部品を前に考えるクリエイターのイラスト" fetchPriority="high" />
+        </picture>
+        <div id="hero-content" className="illustrated-copy">
+          <p className="eyebrow">PORTFOLIO / WEB DEVELOPMENT</p>
+          <h1 id="hero-title">
+            <span className="hero-word"><span>つくる、</span></span>
+            <span className="hero-word"><span>試す、</span></span>
+            <span className="hero-word hero-highlight"><span>もっとよくする。</span></span>
+          </h1>
+          <p id="hero-copy">使う人が迷わない、Webをつくる。<br />HAL大阪でWebアプリを学び、チームでアイデアを形にしています。</p>
+          <div className="hero-actions">
+            <a className="hero-main-action" href="#works">作品を見る <ArrowDown aria-hidden="true" /></a>
+            <a className="hero-sub-action" href="#strengths">大切にしていること <ArrowUpRight aria-hidden="true" /></a>
+          </div>
         </div>
-        <div id="hero-content" className="hero-editorial-title">
-          <p className="eyebrow">TRY. THINK. MAKE.</p>
-          <h1 id="hero-title"><span>工夫を、</span><span>止めない。</span></h1>
-          <p className="hero-original-title">使う人が迷わない、Webをつくる。</p>
-        </div>
-        <a className="hero-jump" href="#works">制作物を見る <ArrowDown aria-hidden="true" /></a>
+        <div className="hero-side-note" aria-hidden="true">TRY / THINK / MAKE</div>
+        <a href="#works" className="hero-scroll" aria-label="作品紹介へスクロール">SCROLL <span /></a>
       </div>
-      <div className="hero-caption">
-        <p id="hero-copy">大阪の専門学校でWebアプリを学びながら、VCLやHoppyなどのチーム制作に取り組んでいます。</p>
-        <a href="#/works/vcl" className="hero-caption-link">
-          <span><strong>VCL / Virtual Chemistry Lab</strong><small>化学実験の体験画面</small></span>
-          <ArrowUpRight aria-hidden="true" />
-        </a>
-      </div>
+      <div className="hero-wave" aria-hidden="true" />
     </section>
   );
 }
