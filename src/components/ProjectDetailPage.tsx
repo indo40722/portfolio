@@ -50,6 +50,13 @@ export function ProjectDetailPage({project}:{project:Project}){
    <section className="case-overview"><div><CaseHeading label="01 / OVERVIEW" title="概要"/><p>{project.detail.lead}</p>{project.role&&<div className="case-role"><small>担当</small><strong>{project.role}</strong></div>}</div>
     <dl className="case-facts">{project.detail.facts.map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
    </section>
+   {project.id==='perspective-ads'&&<section className="case-presentation" aria-label="技育展2026 決勝大会の発表動画">
+    <CaseHeading label="PRESENTATION / GEEK EXHIBITION 2026" title="技育展2026 決勝大会での発表"/>
+    <div className="presentation-panel">
+     <div className="presentation-player"><iframe src="https://www.youtube-nocookie.com/embed/LirAmve0kX4?start=8757&end=8937&rel=0" title="技育展2026決勝大会 INDO LAB Perspective Adsのプレゼンテーション" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/></div>
+     <div className="presentation-caption"><div><strong>INDO LAB / Perspective Ads</strong><p>公式配信アーカイブ・発表区間 2:25:57 – 2:28:57（約3分）</p></div><a className="case-button" href="https://www.youtube.com/watch?v=LirAmve0kX4&amp;t=8757s" target="_blank" rel="noreferrer">YouTubeで見る <ExternalLink aria-hidden="true"/></a></div>
+    </div>
+   </section>}
    {gallery.length>0&&<section className="case-gallery-section"><CaseHeading label="02 / SCREENS" title="作品・主要画面"/><ProjectGallery key={project.id} images={gallery}/></section>}
    <section className="case-process"><CaseHeading label="03 / DESIGN & DEVELOPMENT" title="制作のポイント"/><div className="case-process-list">{project.detail.sections.map((s,i)=><section className="case-process-card" key={s.title}><div className="case-step"><span>{String(i+1).padStart(2,'0')}</span><small>{s.eyebrow}</small></div><h3>{s.title}</h3><p>{s.body}</p>{s.points&&<ul>{s.points.map(point=><li key={point}>{point}</li>)}</ul>}{s.media&&<div className="case-process-media">{s.media.map(im=><figure key={im.src}><img src={im.src} alt={im.alt} loading="lazy"/>{im.caption&&<figcaption>{im.caption}</figcaption>}</figure>)}</div>}</section>)}</div></section>
    {awards.length>0&&<section className="case-awards"><CaseHeading label="04 / RECOGNITION" title="受賞実績"/><div className="case-award-list">{awards.map(a=><article key={a.date+a.prize+a.project}><Trophy aria-hidden="true"/><div><small>{a.contest} / {a.date}</small><h3>{a.prize}</h3><p>{a.project}</p></div></article>)}</div></section>}
