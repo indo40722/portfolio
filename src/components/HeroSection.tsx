@@ -1,9 +1,11 @@
+import { useOpeningMotion } from '../hooks/useOpeningMotion';
 import lab from '../assets/vcl-lab-free-mode.png';
 import hobby from '../assets/hoppy-community.png';
 
 export function HeroSection() {
+  const opening = useOpeningMotion();
   return (
-    <section id="top" className="portfolio-intro editorial-hero" aria-labelledby="hero-title">
+    <section id="top" className={'portfolio-intro editorial-hero' + (opening ? ' opening-active' : '')} aria-labelledby="hero-title">
       <div className="hero-color-field" aria-hidden="true"/>
       <div className="section-shell editorial-hero-grid">
         <div className="editorial-hero-copy">
@@ -12,6 +14,7 @@ export function HeroSection() {
 
         </div>
         <div className="editorial-hero-visual" aria-label="制作したWebアプリの実際の画面">
+          {opening && <div className="opening-signature" aria-hidden="true"><div className="opening-mark"><i/><i/></div><div className="opening-word">PORTFOLIO<span>.</span><small>2026</small></div></div>}
           <figure className="hero-laptop">
             <div className="hero-laptop-screen"><img src={lab} alt="VCLの3D化学実験画面" fetchPriority="high"/></div>
             <div className="hero-laptop-base" aria-hidden="true"/>

@@ -1,0 +1,7 @@
+# Portfolio opening motion / v1
+Purpose: Brand introduction that resolves directly into the existing hero. No forced loading screen, no new images.
+Scope: Home hero only. Existing header, project cards and other sections unchanged.
+Storyboard: 0–0.46s blue field slides into its final diagonal shape, two logo bars rise; 0.09–0.59s PORTFOLIO. / 2026 appears, text shifts subtly into place; 0.42–0.92s yellow underline extends; 0.53–1.21s laptop and tablet assemble from opposite directions as the temporary mark leaves. 1.24s maximum state cleanup. All times are approximate CSS timing values, not waiting requirements.
+Trigger: first top-page visit in the tab session; skip section/detail deep links, repeat visits in session, and prefers-reduced-motion. Interrupt on scroll, wheel, touch, keyboard, hash changes, hidden tab, and reduced-motion change. No scroll lock, no capture of pointer events, no additional asset fetching. Existing real screenshots remain the visual assets.
+Implementation: useOpeningMotion.ts handles session and lifecycle. HeroSection.tsx renders decorative signature. front.css handles transform/opacity/individual transform keyframes. Main copy remains visible, final state is identical to the existing design.
+Review: verify on desktop/mobile, initial navigation and early interaction, scroll, route change, refresh, reduced motion. Build and visual/motion validation must be separately reported.
