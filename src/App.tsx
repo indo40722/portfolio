@@ -26,7 +26,13 @@ function App() {
 
   useEffect(() => {
     if (activeProject) {
-      window.scrollTo({ top: 0 });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      const frame = window.requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView());
+      return () => window.cancelAnimationFrame(frame);
     }
   }, [activeProject]);
 

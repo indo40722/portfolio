@@ -11,7 +11,7 @@ export function CertificationsSection() {
     <section id="certifications" className="content-section" aria-labelledby="certifications-title">
       <SectionHeading headingId="certifications-title" eyebrow="学習" title="資格・検定" />
 
-      <details className="certification-disclosure">
+      <details className="certification-disclosure" open>
         <summary>
           <span>一覧を見る</span>
           <span className="certification-count">{certificationCount}件</span>
