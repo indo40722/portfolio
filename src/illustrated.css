@@ -134,3 +134,66 @@ body{background:var(--paper)}
  .process-feature{margin-top:55px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Gallery edition — bright editorial typography, original thematic artwork. */
+:root {--paper:#fbfaf5;--paper-white:#fff;--ink:#152f39;--ink-muted:#4c6469;--navy:#173b46;--teal:#16766d;--forest:#16766d;--accent:#d7eb78;--line:#d8e1d8}
+#site-header{background:#fffdf8;color:var(--ink);border-bottom:1px solid #dce5db}
+#site-brand strong{color:var(--ink)}#site-brand small{color:#48666b}
+#site-navigation a{color:var(--ink)}#site-navigation a:hover,#site-navigation a:focus-visible{color:var(--teal)}#site-navigation a::after{background:var(--teal)}
+#menu-toggle{color:var(--ink);border-color:#b9ccc3}
+#top.illustrated-hero{background:#f7f7ed;color:var(--ink)}
+.illustrated-stage{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(20px,3vw,56px);align-items:center;min-height:clamp(560px,46vw,760px);padding:clamp(42px,5vw,80px) clamp(24px,6vw,108px) 76px;overflow:hidden}
+.illustrated-stage::after{display:none}
+.illustrated-art{position:relative;inset:auto;z-index:1;grid-column:2;grid-row:1;aspect-ratio:4/3;width:100%;height:auto;background:#dae9da;border-radius:clamp(20px,3vw,46px);overflow:hidden;box-shadow:0 22px 64px #183c3e18;animation:gallery-art-in 1s .13s cubic-bezier(.2,.75,.2,1) both}
+.illustrated-art img{object-position:54% 50%;animation:gallery-art-drift 12s 1s ease-in-out infinite alternate;display:block;width:100%;height:100%;object-fit:cover}
+@keyframes gallery-art-in{from{clip-path:inset(12% 0 12% 0 round 45px);opacity:0;transform:translateY(22px)}to{clip-path:inset(0 round 45px);opacity:1;transform:none}}
+@keyframes gallery-art-drift{from{transform:scale(1.01)}to{transform:scale(1.065) translateX(-.8%)}}
+#hero-content.illustrated-copy{grid-column:1;grid-row:1;margin:0;padding:0;width:100%;max-width:none;position:relative;z-index:2}
+.illustrated-copy .eyebrow{color:var(--teal);font-size:clamp(.68rem,1vw,.82rem)}
+#hero-title{font-size:clamp(2.6rem,5.1vw,6.1rem);line-height:1.08;text-shadow:none;letter-spacing:-.07em}
+#hero-title .hero-word{color:var(--ink)}#hero-title .hero-highlight{color:var(--teal);font-size:.78em}
+.illustrated-copy #hero-copy{color:var(--ink-muted);font-weight:500}
+.hero-main-action{background:var(--ink);color:#fffdf8;box-shadow:none}.hero-main-action:hover{background:var(--teal);color:#fff}
+.hero-sub-action{color:var(--ink);border-color:#9db6ad}
+.hero-side-note{writing-mode:horizontal-tb;top:auto;bottom:34px;right:clamp(24px,6vw,108px);color:#56756d;font-size:.63rem}
+.hero-scroll{bottom:30px;right:auto;left:clamp(24px,6vw,108px);color:var(--teal);flex-direction:row}.hero-scroll span{height:1px;width:38px;background:var(--teal);animation:gallery-scroll 1.8s ease-in-out infinite}
+@keyframes gallery-scroll{50%{transform:scaleX(.45);opacity:.6}}
+.hero-wave{height:0;margin:0;clip-path:none}
+.hero-orbit{position:absolute;z-index:3;right:4.2%;top:12%;width:76px;height:76px;border:1px solid #fdfbf1;border-radius:50%;pointer-events:none;animation:gallery-orbit 16s linear infinite}
+.hero-orbit i{position:absolute;display:block;background:#d7eb78;border-radius:50%;width:14px;height:14px;top:5px;left:5px;box-shadow:0 0 0 4px #fff7}
+.hero-orbit i:nth-child(2){width:7px;height:7px;left:65px;top:40px;background:#fff}
+.hero-orbit i:nth-child(3){width:9px;height:9px;left:20px;top:68px;background:#16766d}
+@keyframes gallery-orbit{to{transform:rotate(360deg)}}
+.project-list{gap:clamp(38px,5vw,76px) clamp(20px,3vw,42px)}
+.project-card .work-poster{display:flex;min-height:0;aspect-ratio:16/10;border-radius:18px;padding:clamp(18px,2.5vw,32px);color:#fff;background:#17464c;box-shadow:0 5px 20px #173b4610}
+.project-card .work-poster:hover,.project-card .work-poster:focus-visible{transform:translateY(-4px);box-shadow:0 20px 42px #173b4626}
+.poster-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.75,.2,1)}
+.poster-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#102c36e3 0%,#102c368f 37%,#102c3610 77%),linear-gradient(0deg,#102c366e,transparent 35%)}
+.work-poster:hover .poster-cover,.work-poster:focus-visible .poster-cover{transform:scale(1.065)}
+.project-card .poster-title{font-size:clamp(1.6rem,3vw,3rem);max-width:80%;color:#fff;text-shadow:0 2px 12px #102c3670}
+.poster-kicker{color:#e4f1a0}
+.poster-art-credit{position:absolute;right:17px;top:15px;color:#fff;background:#173b46b0;padding:4px 7px;border-radius:4px;font-size:.48rem;letter-spacing:.08em;z-index:2}
+.poster-label{border-radius:100px;font-size:.74rem;background:#fffdf5eb}
+.poster-arrow{color:#173b46;background:#fffdf5;border-color:transparent}
+.project-topline{letter-spacing:.06em}.project-link{border-radius:100px}
+@supports(animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .project-row{animation:gallery-card-in linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+    @keyframes gallery-card-in{from{opacity:.15;transform:translateY(32px)}to{opacity:1;transform:none}}
+  }
+}
+@media(max-width:900px){.illustrated-stage{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);padding:48px 24px 65px;min-height:480px;gap:24px}#hero-content.illustrated-copy{max-width:none;margin:0}.hero-orbit{display:none}.hero-side-note{right:24px}}
+@media(max-width:680px){
+ #site-header,#site-navigation{background:#fffdf8;color:var(--ink);border-color:#d8e1d8}#site-navigation a{color:var(--ink)}
+ .illustrated-stage{display:flex;flex-direction:column;align-items:stretch;padding:34px 20px 48px;min-height:0;gap:22px;overflow:hidden}
+ #hero-content.illustrated-copy{order:0;padding:0;margin:0;max-width:none}
+ #hero-title{font-size:clamp(2.6rem,10vw,4rem)}
+ .illustrated-art{order:1;margin:0;aspect-ratio:16/11;height:auto;width:100%;border-radius:22px}
+ .illustrated-art img{object-position:54% 50%}
+ .hero-scroll{bottom:14px;left:20px;text-shadow:none}.hero-side-note{display:none}
+ .project-card .work-poster{aspect-ratio:16/10;min-height:0;border-radius:13px;padding:19px}
+ .project-card .poster-title{font-size:clamp(1.5rem,7vw,2.5rem)}
+ .poster-art-credit{font-size:.43rem;top:9px;right:9px}
+ .poster-kicker{font-size:.6rem}
+}
+@media(prefers-reduced-motion:reduce){.illustrated-art,.illustrated-art img,.project-row,.hero-orbit,.hero-scroll span{animation:none!important;transform:none!important;opacity:1!important;clip-path:none!important}}

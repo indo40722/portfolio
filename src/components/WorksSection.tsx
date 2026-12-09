@@ -2,8 +2,17 @@ import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { featuredProjects, type Project } from '../content/portfolio';
 import { SectionHeading } from './SectionHeading';
-import prototype from '../assets/vcl-apriltag-printed-front.jpg';
-import lab from '../assets/vcl-lab-free-mode.png';
+import vclCover from '../assets/cover-vcl.png';
+import hoppyCover from '../assets/cover-hoppy.png';
+import teaCover from '../assets/cover-tea.png';
+import dataCover from '../assets/cover-data.png';
+
+const projectCovers: Record<string, string> = {
+  vcl: vclCover,
+  hoppy: hoppyCover,
+  't3-tea-bridge': teaCover,
+  'data-award': dataCover,
+};
 
 const projectThemes: Record<string, { kicker: string; headline: string; label: string }> = {
   vcl: { kicker: 'LEARNING EXPERIENCE', headline: '実験を、\nもっと身近に。', label: '化学実験 × Web' },
@@ -37,14 +46,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     <article className={'project-card project-' + project.id}>
       <div className="project-topline"><span>WORK / {String(index + 1).padStart(2, '0')}</span><span>{project.eyebrow}</span></div>
       <a className="work-poster" href={'#/works/' + project.id} aria-label={project.title + 'の制作内容を見る'}>
-        <div className="poster-decoration" aria-hidden="true" />
+        <img className="poster-cover" src={projectCovers[project.id]} alt="" loading="lazy" decoding="async" /><div className="poster-shade" aria-hidden="true" />
         <span className="poster-kicker">{projectThemes[project.id]?.kicker ?? project.eyebrow}</span>
         <div className="poster-title">{projectThemes[project.id]?.headline ?? project.title}</div>
-        {project.id === 'vcl' && <div className="poster-vcl-images"><img src={lab} alt="VCLの実際の3D実験画面" loading="lazy" /><img src={prototype} alt="AprilTagを使ったVCLの試作物" loading="lazy" /></div>}
-        {project.id === 'hoppy' && <div className="poster-wordmark" aria-hidden="true">Hoppy<span>↗</span></div>}
-        {project.id === 't3-tea-bridge' && <div className="poster-wordmark tea-wordmark" aria-hidden="true">Tea<br />Bridge<span>↗</span></div>}
-        {project.id === 'data-award' && <div className="poster-year" aria-hidden="true">2040<span>→</span></div>}
-        <span className="poster-label">{projectThemes[project.id]?.label ?? project.title}</span>
+        <span className="poster-art-credit">CONCEPT ILLUSTRATION / AI GENERATED</span><span className="poster-label">{projectThemes[project.id]?.label ?? project.title}</span>
         <span className="poster-arrow"><ArrowUpRight aria-hidden="true" /></span>
       </a>
       <div className="project-card-content">
