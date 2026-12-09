@@ -5,19 +5,24 @@ import hobby from '../assets/hoppy-community.png';
 
 export function HeroSection() {
   return (
-    <section id="top" className="studio-hero" aria-labelledby="hero-title">
-      <div className="hero-shell">
-        <div className="hero-meta"><span><i /> WEB DEVELOPMENT PORTFOLIO</span><span>OSAKA, JAPAN / 2026</span></div>
-        <div className="hero-headline">
-          <h1 id="hero-title"><span>使う人から考え、</span><span>動くものを<span className="hero-accent">つくる。</span></span></h1>
-          <div className="hero-note"><p>HAL大阪でWeb開発を学んでいます。企画から実装、検証まで。人の困りごとを、実際に触れられる形にします。</p><a href="#works" className="hero-cta">作品を見る <ArrowDown aria-hidden="true" /></a></div>
+    <section id="top" className="folio-hero" aria-labelledby="hero-title">
+      <div className="folio-hero-inner">
+        <div className="folio-meta"><span>WEB DEVELOPMENT / OSAKA</span><span>PORTFOLIO 2026</span></div>
+        <div className="folio-scene">
+          <div className="folio-copy">
+            <h1 id="hero-title"><span>アイデアを、</span><span>動くものに。</span></h1>
+            <p>HAL大阪でWeb開発を学んでいます。<br />使う人を考え、つくって、試す。</p>
+            <a className="folio-cta" href="#works">制作したものを見る <ArrowDown aria-hidden="true" /></a>
+          </div>
+          <div className="folio-collage" aria-label="主な制作作品">
+            <div className="collage-type" aria-hidden="true">MAKE<br/>IT REAL.</div>
+            <a className="collage-screen collage-stage" href="#/works/stage-builder"><img src={stage} alt="舞台模型ビルダーの3D配置画面" fetchPriority="high" /><span>舞台模型ビルダー <ArrowUpRight aria-hidden="true" /></span></a>
+            <a className="collage-screen collage-lab" href="#/works/vcl"><img src={lab} alt="VCLの3D化学実験画面" fetchPriority="high" /><span>Virtual Chemistry Lab <ArrowUpRight aria-hidden="true" /></span></a>
+            <a className="collage-screen collage-hoppy" href="#/works/hoppy"><img src={hobby} alt="Hoppyのコミュニティ画面" /><span>Hoppy <ArrowUpRight aria-hidden="true" /></span></a>
+            <span className="collage-stamp" aria-hidden="true">IDEA<br/>↓<br/>REALITY</span>
+          </div>
         </div>
-        <div className="hero-exhibits" aria-label="主な制作作品">
-          <a className="hero-exhibit exhibit-stage" href="#/works/stage-builder"><div className="exhibit-media"><img src={stage} alt="舞台模型ビルダーの3D設計画面" fetchPriority="high" /></div><span><small>01 / 3D DESIGN</small><strong>舞台模型ビルダー</strong><ArrowUpRight aria-hidden="true" /></span></a>
-          <a className="hero-exhibit exhibit-vcl" href="#/works/vcl"><div className="exhibit-media"><img src={lab} alt="VCLの3D化学実験画面" fetchPriority="high" /></div><span><small>02 / INTERACTION</small><strong>Virtual Chemistry Lab</strong><ArrowUpRight aria-hidden="true" /></span></a>
-          <a className="hero-exhibit exhibit-hoppy" href="#/works/hoppy"><div className="exhibit-media"><img src={hobby} alt="Hoppyのコミュニティ投稿画面" /></div><span><small>03 / WEB SERVICE</small><strong>Hoppy</strong><ArrowUpRight aria-hidden="true" /></span></a>
-        </div>
-        <div className="hero-foot"><span>DESIGN · DEVELOP · TEST</span><a href="#works">SCROLL TO EXPLORE <ArrowDown aria-hidden="true" /></a></div>
+        <div className="folio-end"><span>企画・UI設計・開発・検証</span><a href="#works">SCROLL <ArrowDown aria-hidden="true" /></a></div>
       </div>
     </section>
   );

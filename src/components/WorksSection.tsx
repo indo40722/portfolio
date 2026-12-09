@@ -10,6 +10,9 @@ import tea from '../assets/t3-tea-bridge.png';
 import teaOps from '../assets/t3-operations.png';
 import omoi from '../assets/omoi-thumbnail.webp';
 import perspective from '../assets/perspective-thumbnail.webp';
+import prototypeFront from '../assets/vcl-apriltag-printed-front.jpg';
+import prototypeBack from '../assets/vcl-apriltag-printed-back.jpg';
+import microcontroller from '../assets/vcl-microcontroller-prototype.jpg';
 
 const visuals: Record<string, { src: string; alt: string; second?: string; secondAlt?: string; concept?: boolean }> = {
   vcl: { src: vclScreen, alt: 'VCLの3D実験画面', second: vclLibrary, secondAlt: '実験ライブラリ画面' },
@@ -26,10 +29,14 @@ export function WorksSection() {
   return (
     <section id="works" className="studio-works" aria-labelledby="works-title">
       <div className="section-shell">
-        <div className="works-heading"><div><p className="eyebrow">01 / SELECTED WORKS</p><h2 id="works-title">制作した<br className="mobile-break" />もの<span>.</span></h2></div><div className="works-heading-note"><span>{String(projects.length).padStart(2,'0')} PROJECTS</span><p>Webアプリ、3D表現、ものづくり。<br />それぞれの課題と、形にするまでの過程。</p></div></div>
+        <div className="works-heading"><div><p className="eyebrow">制作事例 / SELECTED WORKS</p><h2 id="works-title">Works<span>.</span></h2></div><div className="works-heading-note"><span>{String(projects.length).padStart(2,'0')} PROJECTS</span><p>Webアプリから、実物につながるものづくりまで。</p></div></div>
         <div className="studio-projects">
           {projects.map((project,index) => <ProjectFeature key={project.id} project={project} index={index} />)}
         </div>
+        <section className="making-section" aria-labelledby="making-title">
+          <div className="making-copy"><p className="eyebrow">VCL / BEHIND THE PROJECT</p><h3 id="making-title">つくるまでの<br/>試行錯誤。</h3><p>手の認識、マーカー、マイコン。入力方式を試作して比較し、展示で実際に使いやすい方法を選びました。</p><a href="#/works/vcl" className="making-link">制作過程を見る <ArrowUpRight aria-hidden="true" /></a></div>
+          <div className="making-photos"><figure><img src={prototypeFront} alt="3DプリントしたAprilTagコントローラー試作物の表面" loading="lazy"/><figcaption>01 / 3Dプリント試作</figcaption></figure><figure><img src={prototypeBack} alt="AprilTagコントローラー試作物の裏面" loading="lazy"/><figcaption>02 / 固定方法の検討</figcaption></figure><figure><img src={microcontroller} alt="マイコンと配線を使った入力方式の試作" loading="lazy"/><figcaption>03 / センサーの検証</figcaption></figure></div>
+        </section>
       </div>
     </section>
   );
