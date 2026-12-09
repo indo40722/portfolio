@@ -1,0 +1,80 @@
+/* The Works gallery is the visual reference for the front of the site. */
+#site-header.portfolio-header{display:block;padding:0 var(--gutter);background:var(--paper);color:var(--ink);min-height:0;border-bottom:1px solid #dfddd5;box-shadow:none}
+.header-shell{max-width:1800px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
+.portfolio-header #site-brand{gap:10px;flex:none;min-width:0}
+.portfolio-header #site-brand::before{display:none}
+.portfolio-header #site-brand .brand-symbol{display:flex;align-items:flex-end;gap:3px;width:33px;height:30px;padding:2px 4px;transform:skew(-18deg);flex:none}
+.brand-symbol i{display:block;width:14px;height:26px;background:#193bd2;border-radius:2px}
+.brand-symbol i+ i{width:10px;height:15px;background:#ffdc32}
+.portfolio-header #site-brand .brand-text{display:flex;flex-direction:column;gap:5px}
+.portfolio-header #site-brand strong{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-size:22px;line-height:1;letter-spacing:-.055em;font-weight:900}
+.portfolio-header #site-brand strong span{display:inline;color:var(--blue)}
+.portfolio-header #site-brand small{font:750 9px/1.3 Arial,sans-serif;letter-spacing:.13em;color:#53586a}
+.portfolio-header #site-navigation{gap:clamp(18px,2.2vw,35px);font-size:14px}
+.portfolio-header #site-navigation a:not(.header-github){position:relative;padding:12px 0;font-weight:750;white-space:nowrap}
+.portfolio-header #site-navigation a:not(.header-github)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;border-radius:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.portfolio-header #site-navigation a.nav-current::after,.portfolio-header #site-navigation a:not(.header-github):hover::after{transform:scaleX(1)}
+.portfolio-header #site-navigation .header-github{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--yellow);color:var(--ink);padding:12px 18px;border-radius:8px;font-weight:850;white-space:nowrap;transition:background .2s}
+.portfolio-header #site-navigation .header-github:hover{background:#ffea80;color:var(--ink)}
+.header-github svg{width:16px;height:16px}
+.portfolio-intro{background:var(--paper);padding:clamp(25px,3vw,45px) var(--gutter) 0;color:var(--ink)}
+.intro-meta,.intro-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font:750 11px/1.5 Arial,sans-serif;letter-spacing:.12em;color:#555b6c}
+.intro-meta{padding-bottom:clamp(18px,2.2vw,34px)}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:clamp(25px,4vw,72px);align-items:center}
+.intro-copy{min-width:0;padding:22px 0 30px}
+.intro-copy h1{font-size:clamp(34px,3.75vw,72px);line-height:1.32;letter-spacing:-.065em;font-weight:900;margin:0;text-wrap:balance;animation:rise .6s both}
+.intro-copy h1 span{display:inline;color:var(--blue)}
+.intro-copy p{font-size:clamp(14px,1.2vw,20px);font-weight:650;line-height:1.9;margin:24px 0 28px;color:#343b4c}
+.intro-action{display:inline-flex;align-items:center;gap:28px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;padding:15px 22px;border-radius:8px;transition:background .2s}
+.intro-action:hover{background:var(--blue)}
+.intro-action svg{width:17px;height:17px}
+.intro-preview{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(8px,1vw,15px);min-width:0;min-height:clamp(330px,28vw,500px)}
+.intro-tile{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:clamp(12px,1.5vw,22px);min-width:0;min-height:0;border-radius:14px;overflow:hidden;isolation:isolate;position:relative;color:#fff;transition:translate .2s,box-shadow .2s;animation:rise .6s both}
+.intro-tile:hover{translate:0 -3px;box-shadow:0 10px 20px #1b223229}
+.intro-tile-lab{grid-row:span 2;background:#075573;animation-delay:.06s;gap:25px;justify-content:center}
+.intro-tile-stage{background:#46518a;animation-delay:.13s}
+.intro-tile-omoi{background:linear-gradient(130deg,#ffb583,#f07845 60%,#eb6239);color:#20201d;animation-delay:.2s}
+.intro-tile-label{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-width:0}
+.intro-tile-label small{display:block;font:750 9px/1.4 Arial,sans-serif;letter-spacing:.09em;margin-bottom:5px}
+.intro-tile-label strong{display:block;font-size:clamp(13px,1.45vw,24px);letter-spacing:-.045em;font-weight:850;line-height:1.28;overflow-wrap:anywhere}
+.intro-tile-lab .intro-tile-label strong{font-family:"Arial Black",Arial,sans-serif;font-size:clamp(46px,6vw,105px);line-height:1;letter-spacing:-.08em}
+.intro-tile-label>svg{width:23px;height:23px;border:1px solid currentColor;border-radius:50%;padding:4px;flex:none}
+.intro-image{display:flex;align-items:center;justify-content:center;min-width:0;background:#171b22;border:1px solid #ffffff45;border-radius:7px;padding:4px;box-shadow:0 9px 16px #0002;overflow:hidden}
+.intro-image img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff}
+.intro-tile-lab .intro-image img{aspect-ratio:16/10;background:#171b22}
+.intro-foot{border-bottom:1px solid #d9d8d3;padding:clamp(18px,2.8vw,40px) 0 16px}
+.intro-foot a{display:inline-flex;align-items:center;gap:9px}
+.intro-foot a svg{width:15px;height:15px;color:var(--blue)}
+#works.gallery-section{padding-top:clamp(30px,4vw,65px)}
+@media(max-width:1100px){
+ .portfolio-header #menu-toggle{display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:#eae8e2;border-radius:8px}
+ .portfolio-header #site-navigation{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:16px var(--gutter) 24px;border-top:1px solid #dfddd5;flex-direction:column;align-items:stretch;gap:2px;box-shadow:0 12px 22px #15192612}
+ .portfolio-header #menu-toggle[aria-expanded=true]+#site-navigation{display:flex}
+ .portfolio-header #site-navigation a:not(.header-github){padding:13px 0;border-bottom:1px solid #dfddd5}
+ .portfolio-header #site-navigation a:not(.header-github)::after{right:auto;width:32px;bottom:2px}
+ .portfolio-header #site-navigation .header-github{margin-top:10px;align-self:flex-start}
+ .intro-preview{min-height:300px}
+ .intro-grid{gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .intro-copy h1{font-size:clamp(30px,3.6vw,48px)}
+}
+@media(max-width:700px){
+ .header-shell{min-height:64px;gap:10px}
+ .portfolio-header #site-brand strong{font-size:20px}
+ .portfolio-header #site-brand small{font-size:8px}
+ .intro-meta,.intro-foot{font-size:9px;letter-spacing:.06em}
+ .intro-grid{grid-template-columns:1fr;gap:20px}
+ .intro-copy{padding:4px 0}
+ .intro-copy h1{font-size:clamp(29px,8vw,51px);line-height:1.3}
+ .intro-copy p{font-size:14px;margin:16px 0 20px}
+ .intro-desktop-break{display:none}
+ .intro-preview{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;min-height:0;gap:9px}
+ .intro-tile-lab{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:.55fr 1fr;align-items:center;gap:12px}
+ .intro-tile-lab .intro-tile-label>svg{display:none}
+ .intro-tile-lab .intro-tile-label strong{font-size:clamp(42px,12vw,65px)}
+ .intro-tile{padding:12px;border-radius:11px}
+ .intro-tile-label strong{font-size:15px}
+ .intro-tile-label small{font-size:8px}
+ .intro-tile-label>svg{width:18px;height:18px;padding:3px}
+ .intro-foot{padding:20px 0 12px}
+}
+@media(prefers-reduced-motion:reduce){.intro-copy h1,.intro-tile{animation:none!important;transition:none!important}}
