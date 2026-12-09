@@ -1,3 +1,10 @@
+import perspectiveCover from '../assets/perspective-thumbnail.webp';
+import perspectiveRegister from '../assets/perspective-register.png';
+import perspectiveRate from '../assets/perspective-qr-rate.png';
+import omoiPreview from '../assets/omoi-preview.png';
+import omoiOblique from '../assets/omoi-oblique.png';
+import omoiWorkflow from '../assets/omoi-workflow.png';
+import omoiMobileEdit from '../assets/omoi-mobile-edit.png';
 import {
   BarChart3,
   BadgeCheck,
@@ -152,6 +159,11 @@ export const featuredProjects: Project[] = [
     summary: '見る人が少し横に動くと、広告の奥に隠れた情報を発見できるインタラクティブ広告のプロトタイプです。',
     role: '',
     stack: ['OpenCV', 'MediaPipe', 'Python', 'FastAPI', 'Socket.IO', 'Three.js'],
+    image: { src: perspectiveCover, alt: 'Perspective Adsの作品紹介ビジュアル', caption: '作品紹介ビジュアル（コンセプト）' },
+    gallery: [
+      { src: perspectiveRegister, alt: '広告の3画面を登録する管理機能', caption: '実画面：3つの広告表示内容を登録' },
+      { src: perspectiveRate, alt: 'QRコードの出現率を設定する管理機能', caption: '実画面：QRコードの出現率を調整' },
+    ],
     detail: {
       lead: '一方的に情報を届ける広告に、見る人から働きかける体験をつくる試みです。視点の移動を入力として、画面の奥に広がる3D空間の見え方をリアルタイムに変えます。',
       facts: [
@@ -175,6 +187,14 @@ export const featuredProjects: Project[] = [
     summary: '複数の写真に残った一つの思い出を、日常に置ける立体レイヤーアートへ再構成するプロダクトです。',
     role: '物理出力・3Dプリント用データ変換',
     stack: [],
+    image: { src: omoiPreview, alt: 'omoiのレイヤーアート3Dプレビュー実画面', caption: '実画面：生成されたレイヤーアートの3Dプレビュー' },
+    gallery: [
+      { src: omoiPreview, alt: 'omoiの3Dプレビュー画面', caption: '3Dプレビュー' },
+      { src: omoiOblique, alt: 'レイヤーアートを斜めから確認する画面', caption: '角度を変えてレイヤーの構造を確認' },
+      { src: omoiMobileEdit, alt: 'スマートフォンでレイヤーを微調整する画面', caption: 'モバイルでの2D微調整' },
+      { src: omoiWorkflow, alt: 'レイヤーアート制作の流れ', caption: '写真選択・調整・物理出力への流れ' },
+    ],
+    link: { href: 'https://omoi-506412.web.app/', label: 'omoiのデモを見る' },
     detail: {
       lead: '写真の枚数を増やすのではなく、一つの出来事を日常の中でふと振り返れる形にすることを目指しています。',
       facts: [

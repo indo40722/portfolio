@@ -1,135 +1,66 @@
-import { Fragment, useState } from 'react';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
-import type { Project } from '../content/portfolio';
+import { useState } from 'react';
+import { ArrowLeft, ArrowUpRight, ExternalLink, Trophy } from 'lucide-react';
+import { awardItems, type Project, type ProjectImage } from '../content/portfolio';
+import hoppyCommunity from '../assets/hoppy-community.png';
+import hoppyProfile from '../assets/hoppy-user-profile.png';
+import vclLab from '../assets/vcl-lab-free-mode.png';
+import stage3d from '../assets/stage-real-3d.png';
+import teaSite from '../assets/t3-tea-bridge.png';
+import perspectiveCover from '../assets/perspective-thumbnail.webp';
+import omoiPreview from '../assets/omoi-preview.png';
 
-export function ProjectDetailPage({ project }: { project: Project }) {
-  const ProjectIcon = project.Icon;
-  const galleryImages = project.gallery ?? (project.image ? [project.image] : []);
-  const isPdfLink = project.link?.href.toLowerCase().endsWith('.pdf') ?? false;
-
-  return (
-    <article className="detail-page">
-      <section className="detail-hero" aria-labelledby="detail-title">
-        <a className="back-link" href="#works">
-          <ArrowLeft aria-hidden="true" />
-          作品一覧に戻る
-        </a>
-        <div className="detail-hero-grid">
-          <div>
-            <div className="detail-title-row">
-              <span className="project-icon" aria-hidden="true">
-                <ProjectIcon />
-              </span>
-              <p className="eyebrow">{project.eyebrow}</p>
-            </div>
-            <h1 id="detail-title">{project.title}</h1>
-            <p className="detail-lead">{project.detail.lead}</p>
-          </div>
-          <dl className="detail-facts" aria-label={`${project.title} の概要`}>
-            {project.detail.facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section
-        className={galleryImages.length > 0 ? 'detail-body' : 'detail-body no-gallery'}
-        aria-label={`${project.title} の詳細`}
-      >
-        {galleryImages.length > 0 && <ProjectGallery key={project.id} images={galleryImages} title={project.title} />}
-        <div className="detail-copy">
-          {project.detail.sections.map((section) => (
-            <Fragment key={section.title}>
-              <section className="detail-section">
-                <p className="eyebrow">{section.eyebrow}</p>
-                <h2>{section.title}</h2>
-                <p>{section.body}</p>
-                {section.points && (
-                  <ul className="detail-point-list">
-                    {section.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-              {section.media && <DetailMediaGrid media={section.media} title={section.title} />}
-            </Fragment>
-          ))}
-
-          {project.stack.length > 0 && <section className="detail-section">
-            <p className="eyebrow">技術</p>
-            <h2>制作で使った技術</h2>
-            <ul className="tag-list detail-tags" aria-label={`${project.title} の技術`}>
-              {project.stack.map((stackItem) => (
-                <li key={stackItem}>{stackItem}</li>
-              ))}
-            </ul>
-          </section>}
-
-          {project.link && (
-            <section className="detail-section">
-              <p className="eyebrow">関連資料</p>
-              <h2>{isPdfLink ? '発表資料' : '関連資料'}</h2>
-              {isPdfLink && (
-                <div className="detail-pdf-frame">
-                  <iframe src={project.link.href} title={`${project.title} 発表資料`} loading="lazy" />
-                </div>
-              )}
-              <a className="project-link detail-external-link" href={project.link.href} target="_blank" rel="noreferrer">
-                <ExternalLink aria-hidden="true" />
-                {project.link.label}
-              </a>
-            </section>
-          )}
-        </div>
-      </section>
-    </article>
-  );
+const heroImages:Record<string,ProjectImage[]> = {
+  'perspective-ads':[{src:perspectiveCover,alt:'Perspective Adsの作品紹介ビジュアル',caption:'作品紹介ビジュアル（コンセプト）'}],
+  omoi:[{src:omoiPreview,alt:'omoiの実際の3Dプレビュー画面',caption:'3Dプレビュー実画面'}],
+  hoppy:[{src:hoppyCommunity,alt:'Hoppyのコミュニティ実画面'},{src:hoppyProfile,alt:'Hoppyのプロフィール実画面'}],
+  vcl:[{src:vclLab,alt:'VCLの化学実験画面'}],
+  'stage-builder':[{src:stage3d,alt:'舞台模型ビルダーの3D設計画面'}],
+  't3-tea-bridge':[{src:teaSite,alt:'Tea BridgeのWebサイト実画面'}],
+};
+const projectAwards:Record<string,string[]> = {
+  'perspective-ads':['Perspective Ads'],
+  omoi:['omoi'],hoppy:['Hoppy'],vcl:['VCL / Virtual Chemistry Lab','VCL プロトタイプ'],
+  't3-tea-bridge':['Tea Bridge','Tea Bridge / T3'],'data-award':['豊島区の2040年問題']
+};
+const primaryRecognition:Record<string,{event:string;prize:string}> = {
+  'perspective-ads':{event:'技育展2026',prize:'SHIFT賞'},
+  omoi:{event:'Tornado 2026',prize:'NTTレゾナントテクノロジー賞（チーム）'},
+  hoppy:{event:'Webシステム学内コンペ',prize:'銀賞'},
+  vcl:{event:'HAL EVENT WEEK',prize:'金賞'},
+  'stage-builder':{event:'技育博2026 Vol.2',prize:'出展'},
+  't3-tea-bridge':{event:'テラッカソン10th',prize:'個人賞・チーム賞'},
+};
+export function ProjectDetailPage({project}:{project:Project}){
+ const gallery=project.gallery??(project.image?[project.image]:[]);
+ const heroes=heroImages[project.id]??(project.image?[project.image]:[]);
+ const recognition=primaryRecognition[project.id];
+ const awards=awardItems.filter(a=>projectAwards[project.id]?.includes(a.project));
+ const isPdf=project.link?.href.toLowerCase().endsWith('.pdf')??false;
+ return <article className={'case-page case-'+project.id}>
+  <div className="case-top section-shell"><a className="case-back" href="#works"><ArrowLeft aria-hidden="true"/>作品一覧に戻る</a></div>
+  <section className="case-hero" aria-labelledby="case-title"><div className="case-hero-inner section-shell">
+   <div className="case-hero-copy"><p className="case-kicker">SELECTED PROJECT / {project.id.toUpperCase()}</p>
+    <h1 id="case-title">{project.id==='perspective-ads'?<><span className="title-word">Perspective</span>{' '}<span className="title-word">Ads</span></>:project.title}</h1><p className="case-summary">{project.summary}</p>
+    {recognition&&<div className="case-medal"><Trophy aria-hidden="true"/><div><small>{recognition.event}</small><strong>{recognition.prize}</strong></div></div>}
+    {project.link&&!isPdf&&<a className="case-button" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true"/></a>}
+   </div>
+   {heroes.length>0?<div className={'case-hero-media'+(heroes.length>1?' two-images':'')}>{heroes.map((im,i)=><figure key={im.src} className={'case-hero-image image-'+i}><img src={im.src} alt={im.alt} fetchPriority={i===0?'high':'auto'}/>{im.caption&&<figcaption>{im.caption}</figcaption>}</figure>)}</div>:<div className="case-symbol" aria-hidden="true"><project.Icon/></div>}
+  </div></section>
+  <div className="case-body section-shell">
+   <section className="case-overview"><div><CaseHeading label="01 / OVERVIEW" title="概要"/><p>{project.detail.lead}</p>{project.role&&<div className="case-role"><small>担当</small><strong>{project.role}</strong></div>}</div>
+    <dl className="case-facts">{project.detail.facts.map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+   </section>
+   {gallery.length>0&&<section className="case-gallery-section"><CaseHeading label="02 / SCREENS" title="作品・主要画面"/><ProjectGallery key={project.id} images={gallery}/></section>}
+   <section className="case-process"><CaseHeading label="03 / DESIGN & DEVELOPMENT" title="制作のポイント"/><div className="case-process-list">{project.detail.sections.map((s,i)=><section className="case-process-card" key={s.title}><div className="case-step"><span>{String(i+1).padStart(2,'0')}</span><small>{s.eyebrow}</small></div><h3>{s.title}</h3><p>{s.body}</p>{s.points&&<ul>{s.points.map(point=><li key={point}>{point}</li>)}</ul>}{s.media&&<div className="case-process-media">{s.media.map(im=><figure key={im.src}><img src={im.src} alt={im.alt} loading="lazy"/>{im.caption&&<figcaption>{im.caption}</figcaption>}</figure>)}</div>}</section>)}</div></section>
+   {awards.length>0&&<section className="case-awards"><CaseHeading label="04 / RECOGNITION" title="受賞実績"/><div className="case-award-list">{awards.map(a=><article key={a.date+a.prize+a.project}><Trophy aria-hidden="true"/><div><small>{a.contest} / {a.date}</small><h3>{a.prize}</h3><p>{a.project}</p></div></article>)}</div></section>}
+   {project.stack.length>0&&<section className="case-tech"><CaseHeading label="05 / TECHNOLOGY" title="使用技術"/><ul className="case-tag-list">{project.stack.map(item=><li key={item}>{item}</li>)}</ul></section>}
+   {project.link&&<section className="case-related"><CaseHeading label="LINKS" title="関連資料"/>{isPdf&&<iframe src={project.link.href} title={project.title+'の発表資料'} loading="lazy"/>}<a className="case-button" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true"/></a></section>}
+  </div>
+  <footer className="case-footer"><div className="section-shell"><div><p className="eyebrow">MORE PROJECTS</p><h2>ほかの作品を見る。</h2></div><a href="#works" className="case-button">作品一覧へ<ArrowUpRight aria-hidden="true"/></a></div></footer>
+ </article>;
 }
-
-function DetailMediaGrid({ media, title }: { media: NonNullable<Project['detail']['sections'][number]['media']>; title: string }) {
-  return (
-    <div className="detail-process-media" aria-label={`${title} の検証画像`}>
-      {media.map((image) => (
-        <figure key={image.src}>
-          <img src={image.src} alt={image.alt} />
-          {image.caption && <figcaption>{image.caption}</figcaption>}
-        </figure>
-      ))}
-    </div>
-  );
-}
-
-function ProjectGallery({ images, title }: { images: NonNullable<Project['gallery']>; title: string }) {
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const activeImage = images[activeImageIndex];
-
-  return (
-    <aside className="detail-gallery" aria-label={`${title} の画像`}>
-      <figure className="detail-main-image">
-        <img src={activeImage.src} alt={activeImage.alt} />
-        {activeImage.caption && <figcaption>{activeImage.caption}</figcaption>}
-      </figure>
-      {images.length > 1 && (
-        <div className="detail-thumbnail-list" aria-label="画像を切り替える">
-          {images.map((image, imageIndex) => (
-            <button
-              className="detail-thumbnail"
-              type="button"
-              key={`${image.alt}-${imageIndex}`}
-              aria-label={`${imageIndex + 1}枚目の画像を表示`}
-              aria-pressed={activeImageIndex === imageIndex}
-              onClick={() => setActiveImageIndex(imageIndex)}
-            >
-              <img src={image.src} alt="" />
-            </button>
-          ))}
-        </div>
-      )}
-    </aside>
-  );
+function CaseHeading({label,title}:{label:string;title:string}){return <div className="case-heading"><p className="eyebrow">{label}</p><h2>{title}</h2></div>}
+function ProjectGallery({images}:{images:ProjectImage[]}){
+ const [index,setIndex]=useState(0);const active=images[index];
+ return <div className="case-gallery"><figure className="case-main-shot"><img src={active.src} alt={active.alt} loading="lazy"/><figcaption>{active.caption??active.alt}</figcaption></figure>{images.length>1&&<div className="case-thumbnails" aria-label="表示する画像を切り替える">{images.map((im,i)=><button type="button" key={im.src+i} aria-pressed={index===i} aria-label={im.caption??im.alt} onClick={()=>setIndex(i)}><img src={im.src} alt="" loading="lazy"/><span>{im.caption??im.alt}</span></button>)}</div>}</div>;
 }

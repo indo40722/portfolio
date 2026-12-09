@@ -52,7 +52,7 @@ function Work({project}:{project:Project}){
     <a href={'#/works/'+project.id} className="gallery-card">
       <div className="gallery-copy">
         <span className="gallery-kicker">{category[project.id]??project.eyebrow}</span>
-        <h3>{project.id==='vcl'?'VCL':project.title}</h3>
+        <h3>{project.id==='perspective-ads'?<><span className="title-word">Perspective</span>{' '}<span className="title-word">Ads</span></>:project.id==='vcl'?'VCL':project.title}</h3>
         {project.id==='vcl'&&<p className="gallery-subtitle">Virtual Chemistry Lab</p>}
         <p className="gallery-summary">{project.summary}</p>
         <span className="gallery-go"><span>作品を見る</span><ArrowUpRight aria-hidden="true"/></span>
