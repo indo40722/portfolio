@@ -2,7 +2,7 @@ import { awardItems } from '../content/portfolio';
 import { ArrowUpRight } from 'lucide-react';
 
 const activities = [
-  { event: '技育展2026', result: '決勝出場', project: 'Perspective Ads', id: 'perspective-ads' },
+  { event: '技育展2026', result: '決勝出場・SHIFT賞', project: 'Perspective Ads', id: 'perspective-ads' },
   { event: '技育博2026 Vol.2', result: '出展', project: '舞台模型ビルダー', id: 'stage-builder' },
   { event: 'Tornado 2026', result: '最終発表', project: 'omoi', id: 'omoi' },
   { event: 'HAL EVENT WEEK', result: '展示・発表', project: 'VCL', id: 'vcl' },

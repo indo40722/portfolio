@@ -63,7 +63,9 @@
 ### Perspective Ads
 
 - Detail: https://indo40722.github.io/portfolio/#/works/perspective-ads
-- 発表: 技育展2026 決勝大会。
+- 発表: 技育展2026 決勝大会（2026年11月28日）。
+- 成果: スポンサー賞（株式会社SHIFT）。
+- 公式発表: https://x.com/geek_pjt/status/2126634786177569092
 
 ### 学生データ分析AWARD 2025
 
@@ -80,6 +82,7 @@
 
 | Date | Contest | Result | Project |
 | --- | --- | --- | --- |
+| 2026.11.28 | 技育展2026 決勝大会 | SHIFT賞（スポンサー賞） | Perspective Ads |
 | 2026.09 | Tornado 2026 | NTTレゾナントテクノロジー賞（チーム） | omoi |
 | 2026.08.26-28 | メディアリンク株式会社 3daysインターンシップ内ハッカソン | チーム1位 | Voice × AI 音声要約アプリ |
 | 2026.05.30-31 | テラッカソン10th / kakeruXテーマ | 個人賞 | Tea Bridge |

@@ -148,7 +148,7 @@ export const featuredProjects: Project[] = [
   {
     id: 'perspective-ads',
     title: 'Perspective Ads',
-    eyebrow: '技育展2026 決勝出場',
+    eyebrow: '技育展2026 / SHIFT賞',
     summary: '見る人が少し横に動くと、広告の奥に隠れた情報を発見できるインタラクティブ広告のプロトタイプです。',
     role: '',
     stack: ['OpenCV', 'MediaPipe', 'Python', 'FastAPI', 'Socket.IO', 'Three.js'],
@@ -156,6 +156,7 @@ export const featuredProjects: Project[] = [
       lead: '一方的に情報を届ける広告に、見る人から働きかける体験をつくる試みです。視点の移動を入力として、画面の奥に広がる3D空間の見え方をリアルタイムに変えます。',
       facts: [
         { label: '発表', value: '技育展2026 決勝大会' },
+        { label: '受賞', value: 'スポンサー賞（株式会社SHIFT）' },
         { label: '形式', value: '動作するプロトタイプ' },
         { label: '入力', value: 'Webカメラによる視点推定' },
       ],
@@ -566,6 +567,12 @@ export const featuredProjects: Project[] = [
 ];
 
 export const awardItems: AwardItem[] = [
+  {
+    date: '2026.11.28',
+    contest: '技育展2026 決勝大会',
+    prize: 'SHIFT賞（スポンサー賞）',
+    project: 'Perspective Ads',
+  },
   {
     date: '2026.09',
     contest: 'Tornado 2026',
