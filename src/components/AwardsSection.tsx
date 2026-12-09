@@ -7,22 +7,21 @@ const activities = [
   { event: 'Tornado 2026', result: '最終発表', project: 'omoi', id: 'omoi' },
   { event: 'HAL EVENT WEEK', result: '展示・発表', project: 'VCL', id: 'vcl' },
 ];
-
+const links:Record<string,string>={'Perspective Ads':'perspective-ads','omoi':'omoi','Hoppy':'hoppy','VCL / Virtual Chemistry Lab':'vcl','Tea Bridge':'t3-tea-bridge','Tea Bridge / T3':'t3-tea-bridge','豊島区の2040年問題':'data-award'};
 export function AwardsSection(){
-  return <section id="awards" className="showcase-awards balanced-awards" aria-labelledby="awards-title">
+  return <section id="awards" className="recognition-section" aria-labelledby="awards-title">
     <div className="section-shell">
-      <div className="showcase-heading award-heading"><div><p className="eyebrow">ACHIEVEMENTS / 受賞・実績</p><h2 id="awards-title">Awards<span>.</span></h2></div><p>学内外のコンテスト、ハッカソン、発表を通して<br/>制作したプロダクトへの評価。</p></div>
-      <div className="award-year-groups">
-        {['2026','2025','2024'].map(year=><div key={year} className="award-year-group">
-          <h3 className="award-year">{year}</h3>
-          <ol className="balanced-award-list" aria-label={year+'年の受賞歴'}>{awardItems.filter(a=>a.date.startsWith(year)).map(a=><li className="balanced-award-row" key={a.date+a.contest+a.prize+a.project}>
-            <div><p className="award-event">{a.contest}</p><h4>{a.project}</h4></div><div className="award-result"><strong>{a.prize}</strong><time>{a.date}</time></div>
-          </li>)}</ol>
-        </div>)}
+      <div className="gallery-heading"><div><p className="eyebrow">02 / RECOGNITION</p><h2 id="awards-title">Awards<span>.</span></h2></div><p>受賞・発表実績<br/>学内外での制作活動と、その評価。</p></div>
+      <div className="recognition-body">
+        <div className="recognition-intro"><strong>{String(awardItems.length).padStart(2,'0')}</strong><p>受賞実績</p><span>2024 — 2026</span><small>チーム賞・個人賞を含む</small></div>
+        <div className="recognition-list">
+          {awardItems.map(a=><article key={a.date+a.contest+a.prize+a.project} className={'recognition-row'+(a.project==='Perspective Ads'?' recognition-shift':a.project==='omoi'?' recognition-omoi':'')}>
+            <time>{a.date}</time><div><p>{a.contest}</p>{links[a.project]?<a href={'#/works/'+links[a.project]}>{a.project} <ArrowUpRight aria-hidden="true"/></a>:<h3>{a.project}</h3>}</div><strong>{a.prize}</strong>
+          </article>)}
+        </div>
       </div>
-      <div className="activity-section"><div className="activity-heading"><p className="eyebrow">EXHIBITION / PRESENTATION</p><h3>発表・出展</h3></div><div className="activity-grid">
-        {activities.map(a=><a key={a.id} className="activity-item" href={'#/works/'+a.id}><span>{a.result}</span><strong>{a.event}</strong><p>{a.project}</p><ArrowUpRight aria-hidden="true"/></a>)}
-      </div></div>
+      <div className="exhibit-title"><h3>発表・出展</h3><span>EXHIBITIONS</span></div>
+      <div className="exhibit-grid">{activities.map(a=><a key={a.id} href={'#/works/'+a.id}><span>{a.result}</span><strong>{a.event}</strong><p>{a.project}</p><ArrowUpRight aria-hidden="true"/></a>)}</div>
     </div>
   </section>;
 }
