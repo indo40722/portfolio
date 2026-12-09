@@ -2,23 +2,17 @@ import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { featuredProjects, type Project } from '../content/portfolio';
 import { SectionHeading } from './SectionHeading';
-import vclCover from '../assets/cover-vcl.png';
-import hoppyCover from '../assets/cover-hoppy.png';
-import teaCover from '../assets/cover-tea.png';
-import dataCover from '../assets/cover-data.png';
+import vclScreen from '../assets/vcl-lab-free-mode.png';
+import vclLibrary from '../assets/vcl-select-mode.png';
+import hoppyScreen from '../assets/hoppy-community.png';
+import hoppyProfile from '../assets/hoppy-user-profile.png';
+import teaScreen from '../assets/t3-tea-bridge.png';
+import teaOperations from '../assets/t3-operations.png';
 
-const projectCovers: Record<string, string> = {
-  vcl: vclCover,
-  hoppy: hoppyCover,
-  't3-tea-bridge': teaCover,
-  'data-award': dataCover,
-};
-
-const projectThemes: Record<string, { kicker: string; headline: string; label: string }> = {
-  vcl: { kicker: 'LEARNING EXPERIENCE', headline: '実験を、\nもっと身近に。', label: '化学実験 × Web' },
-  hoppy: { kicker: 'RENTAL × COMMUNITY', headline: '好きなことを、\nもっと気軽に。', label: '趣味道具レンタル' },
-  't3-tea-bridge': { kicker: 'TEA × BUSINESS', headline: '抹茶の調達を、\nわかりやすく。', label: '抹茶の調達支援' },
-  'data-award': { kicker: 'DATA × SOCIETY', headline: '2040年の\n豊島区を考える。', label: 'データ分析・提案' },
+const projectScreens: Record<string, { primary: string; secondary: string; alt: string; secondaryAlt: string }> = {
+  vcl: { primary: vclScreen, secondary: vclLibrary, alt: 'VCLの3D実験画面', secondaryAlt: 'VCLの実験ライブラリ' },
+  hoppy: { primary: hoppyScreen, secondary: hoppyProfile, alt: 'Hoppyのコミュニティ投稿画面', secondaryAlt: 'Hoppyのユーザープロフィール画面' },
+  't3-tea-bridge': { primary: teaScreen, secondary: teaOperations, alt: 'Tea Bridgeの理念ページ', secondaryAlt: 'Tea Bridgeの商談管理画面' },
 };
 
 export function WorksSection() {
@@ -46,10 +40,19 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     <article className={'project-card project-' + project.id}>
       <div className="project-topline"><span>WORK / {String(index + 1).padStart(2, '0')}</span><span>{project.eyebrow}</span></div>
       <a className="work-poster" href={'#/works/' + project.id} aria-label={project.title + 'の制作内容を見る'}>
-        <img className="poster-cover" src={projectCovers[project.id]} alt="" loading="lazy" decoding="async" /><div className="poster-shade" aria-hidden="true" />
-        <span className="poster-kicker">{projectThemes[project.id]?.kicker ?? project.eyebrow}</span>
-        <div className="poster-title">{projectThemes[project.id]?.headline ?? project.title}</div>
-        <span className="poster-label">{projectThemes[project.id]?.label ?? project.title}</span>
+        {projectScreens[project.id] ? (
+          <div className="screen-composition">
+            <div className="screen-primary"><img src={projectScreens[project.id].primary} alt={projectScreens[project.id].alt} loading="lazy" decoding="async" /></div>
+            <div className="screen-secondary"><img src={projectScreens[project.id].secondary} alt={projectScreens[project.id].secondaryAlt} loading="lazy" decoding="async" /></div>
+          </div>
+        ) : (
+          <div className="data-editorial">
+            <span>STUDENT DATA ANALYSIS AWARD / 2025</span>
+            <strong>2040<span>.</span></strong>
+            <p>豊島区の未来を考える</p>
+            <div className="data-result">準優勝 <small>3人チーム / 1泊2日</small></div>
+          </div>
+        )}
         <span className="poster-arrow"><ArrowUpRight aria-hidden="true" /></span>
       </a>
       <div className="project-card-content">
