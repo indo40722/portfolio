@@ -4,6 +4,7 @@ import App from './App';
 import './studio.css';
 import './folio.css';
 import './case-studies.css';
+import './motion.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element #root was not found.');

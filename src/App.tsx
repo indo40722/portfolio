@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useScrollReveal } from './hooks/useScrollReveal';
 import { AwardsSection } from './components/AwardsSection';
 import { CertificationsSection } from './components/CertificationsSection';
 import { ContactSection } from './components/ContactSection';
@@ -13,6 +14,7 @@ import { featuredProjects } from './content/portfolio';
 function App() {
   const [activeProjectId, setActiveProjectId] = useState(getProjectIdFromHash);
   const activeProject = featuredProjects.find((project) => project.id === activeProjectId);
+  useScrollReveal(activeProject?.id ?? 'home');
 
   useEffect(() => {
     function handleHashChange() {

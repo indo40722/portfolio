@@ -1,0 +1,19 @@
+/* Scroll-driven entrance motion. No permanent hidden state. */
+@keyframes portfolio-scroll-enter {
+  from { opacity: 0; translate: 0 22px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.scroll-reveal-enter {
+  animation: portfolio-scroll-enter 560ms cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms) both;
+}
+.scroll-reveal-enter:focus-within { animation: none; }
+@media (max-width:700px) {
+  @keyframes portfolio-scroll-enter {
+    from { opacity: 0; translate: 0 14px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  .scroll-reveal-enter { animation-duration: 430ms; animation-delay: 0ms; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .scroll-reveal-enter { animation: none !important; }
+}
