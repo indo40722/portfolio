@@ -121,9 +121,9 @@ export const featuredProjects: Project[] = [
   {
     id: 'stage-builder',
     title: '舞台模型ビルダー',
-    eyebrow: '3D設計・模型出力',
+    eyebrow: '技育博2026 Vol.2 出展',
     summary: '平台、階段、手すりなどの舞台部材をブラウザ上で配置し、平面図や3Dプリント用データへつなぐツールです。',
-    role: '',
+    role: '個人開発・企画・設計・実装',
     stack: [],
     image: { src: stage3d, alt: '舞台模型ビルダーの3D配置画面', caption: '舞台部材を配置し、立体形状と配置チェックを確認する実画面' },
     gallery: [
@@ -133,6 +133,7 @@ export const featuredProjects: Project[] = [
     detail: {
       lead: '舞台の形や高さを、作り始める前に立体で共有するためのツールです。寸法付きの定型部品を組み合わせ、印刷用データまでつなげます。',
       facts: [
+        { label: '出展', value: '技育博2026 Vol.2' },
         { label: '部材', value: '35種類' },
         { label: '縮尺', value: '1/60・1/30・1/25' },
         { label: '出力', value: 'STL / 3MF / A3平面図PDF' },
@@ -147,14 +148,14 @@ export const featuredProjects: Project[] = [
   {
     id: 'perspective-ads',
     title: 'Perspective Ads',
-    eyebrow: '技育展2026',
+    eyebrow: '技育展2026 決勝出場',
     summary: '見る人が少し横に動くと、広告の奥に隠れた情報を発見できるインタラクティブ広告のプロトタイプです。',
     role: '',
     stack: ['OpenCV', 'MediaPipe', 'Python', 'FastAPI', 'Socket.IO', 'Three.js'],
     detail: {
       lead: '一方的に情報を届ける広告に、見る人から働きかける体験をつくる試みです。視点の移動を入力として、画面の奥に広がる3D空間の見え方をリアルタイムに変えます。',
       facts: [
-        { label: '発表', value: '技育展2026' },
+        { label: '発表', value: '技育展2026 決勝大会' },
         { label: '形式', value: '動作するプロトタイプ' },
         { label: '入力', value: 'Webカメラによる視点推定' },
       ],
@@ -169,13 +170,15 @@ export const featuredProjects: Project[] = [
   {
     id: 'omoi',
     title: 'omoi',
-    eyebrow: 'プロダクト企画・MVP',
+    eyebrow: 'Tornado 2026 / NTTレゾナントテクノロジー賞',
     summary: '複数の写真に残った一つの思い出を、日常に置ける立体レイヤーアートへ再構成するプロダクトです。',
-    role: '',
+    role: '物理出力・3Dプリント用データ変換',
     stack: [],
     detail: {
       lead: '写真の枚数を増やすのではなく、一つの出来事を日常の中でふと振り返れる形にすることを目指しています。',
       facts: [
+        { label: '受賞', value: 'Tornado 2026 / NTTレゾナントテクノロジー賞（チーム）' },
+        { label: '担当', value: '物理出力・3Dプリント用データ変換' },
         { label: '名称', value: 'Our Memories, One Image' },
         { label: '対象', value: '子育て世代・家族' },
         { label: '形式', value: '立体レイヤーアート' },
@@ -511,9 +514,9 @@ export const featuredProjects: Project[] = [
   {
     id: 'data-award',
     title: '学生データ分析AWARD 2025',
-    eyebrow: '2026年3月7日-8日 / 準優勝',
+    eyebrow: 'データ分析・課題提案',
     summary:
-      '初対面の3人で豊島区の2040年問題を分析し、準優勝しました。',
+      '初対面の3人で豊島区の2040年問題を分析し、防災と定住に関する提案をまとめました。',
     role:
       '資料・データ整理、論点整理、発表構成',
     stack: ['ChatGPT', 'Claude Code', 'NotebookLM', 'Open Data', 'Presentation'],
@@ -563,6 +566,12 @@ export const featuredProjects: Project[] = [
 ];
 
 export const awardItems: AwardItem[] = [
+  {
+    date: '2026.09',
+    contest: 'Tornado 2026',
+    prize: 'NTTレゾナントテクノロジー賞（チーム）',
+    project: 'omoi',
+  },
   {
     date: '2026.08.26-28',
     contest: 'メディアリンク株式会社 3daysインターンシップ内ハッカソン',

@@ -16,7 +16,7 @@ const visual: Record<string,{src:string;alt:string;second?:string;secondAlt?:str
   'perspective-ads':{src:perspective,alt:'Perspective Adsの作品紹介ビジュアル'},
   omoi:{src:omoi,alt:'omoiの作品紹介ビジュアル'},
 };
-const order=['vcl','stage-builder','hoppy','t3-tea-bridge','perspective-ads','omoi','data-award'];
+const order=['vcl','omoi','stage-builder','hoppy','t3-tea-bridge','perspective-ads','data-award'];
 const projects=[...featuredProjects].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
 export function WorksSection(){
   return <section id="works" className="showcase-works" aria-labelledby="works-title">
@@ -31,7 +31,7 @@ function Work({project,index}:{project:Project;index:number}){
   return <article className={'showcase-work work-'+project.id+(compact?' work-compact':'')}>
     <a href={'#/works/'+project.id} className="work-cover">
       <div className="work-copy"><span className="work-label">{project.eyebrow}</span><h3>{project.id==='vcl'?'VCL':project.title}</h3>{project.id==='vcl'&&<p className="work-subtitle">Virtual Chemistry Lab</p>}<p className="work-summary">{project.summary}</p><span className="work-go"><ArrowUpRight aria-hidden="true"/></span></div>
-      {v ? <div className="work-visual"><div className="work-screen"><img src={v.src} alt={v.alt} loading="lazy" decoding="async"/></div>{v.second&&<div className="work-screen work-screen-secondary"><img src={v.second} alt={v.secondAlt??''} loading="lazy" decoding="async"/></div>}</div> : <div className="work-data"><strong>2040</strong><span>準優勝</span></div>}
+      {v ? <div className="work-visual"><div className="work-screen"><img src={v.src} alt={v.alt} loading="lazy" decoding="async"/></div>{v.second&&<div className="work-screen work-screen-secondary"><img src={v.second} alt={v.secondAlt??''} loading="lazy" decoding="async"/></div>}</div> : <div className="work-data" aria-hidden="true"><span>DATA ANALYSIS</span><strong>2040</strong><span>豊島区の未来</span></div>}
     </a>
   </article>;
 }

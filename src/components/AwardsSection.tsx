@@ -1,15 +1,28 @@
 import { awardItems } from '../content/portfolio';
-import { ArrowUpRight, Trophy } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+
+const activities = [
+  { event: '技育展2026', result: '決勝出場', project: 'Perspective Ads', id: 'perspective-ads' },
+  { event: '技育博2026 Vol.2', result: '出展', project: '舞台模型ビルダー', id: 'stage-builder' },
+  { event: 'Tornado 2026', result: '最終発表', project: 'omoi', id: 'omoi' },
+  { event: 'HAL EVENT WEEK', result: '展示・発表', project: 'VCL', id: 'vcl' },
+];
 
 export function AwardsSection(){
-  const selected = [awardItems[4],awardItems[3],awardItems[5],awardItems[0]];
-  return <section id="awards" className="showcase-awards" aria-labelledby="awards-title">
+  return <section id="awards" className="showcase-awards balanced-awards" aria-labelledby="awards-title">
     <div className="section-shell">
-      <div className="showcase-heading award-heading"><div><p className="eyebrow">ACHIEVEMENTS / 受賞・実績</p><h2 id="awards-title">Awards<span>.</span></h2></div><p>学内コンテスト、ハッカソン、データ分析。<br/>制作と発表を通じて得た評価。</p></div>
-      <div className="award-highlights">{selected.map(a=><article key={a.project} className="award-highlight"><Trophy aria-hidden="true"/><strong>{a.prize}</strong><h3>{a.project}</h3><p>{a.contest}</p><time>{a.date}</time></article>)}</div>
-      <div className="all-awards-heading"><h3>受賞歴一覧</h3><span>{awardItems.length}件</span></div>
-      <ol className="award-list" aria-label="受賞歴">{awardItems.map(a=><li className="award-row" key={a.date+a.contest+a.prize+a.project}><time>{a.date}</time><div><p>{a.contest}</p><h3>{a.project}</h3></div><strong>{a.prize}</strong></li>)}</ol>
-      <div className="exhibition-note"><div><p className="eyebrow">EXHIBITION / PRESENTATION</p><h3>発表・展示</h3></div><a href="#/works/perspective-ads">技育展2026 / Perspective Ads <ArrowUpRight aria-hidden="true"/></a><a href="#/works/vcl">HAL EVENT WEEK / VCL <ArrowUpRight aria-hidden="true"/></a></div>
+      <div className="showcase-heading award-heading"><div><p className="eyebrow">ACHIEVEMENTS / 受賞・実績</p><h2 id="awards-title">Awards<span>.</span></h2></div><p>学内外のコンテスト、ハッカソン、発表を通して<br/>制作したプロダクトへの評価。</p></div>
+      <div className="award-year-groups">
+        {['2026','2025','2024'].map(year=><div key={year} className="award-year-group">
+          <h3 className="award-year">{year}</h3>
+          <ol className="balanced-award-list" aria-label={year+'年の受賞歴'}>{awardItems.filter(a=>a.date.startsWith(year)).map(a=><li className="balanced-award-row" key={a.date+a.contest+a.prize+a.project}>
+            <div><p className="award-event">{a.contest}</p><h4>{a.project}</h4></div><div className="award-result"><strong>{a.prize}</strong><time>{a.date}</time></div>
+          </li>)}</ol>
+        </div>)}
+      </div>
+      <div className="activity-section"><div className="activity-heading"><p className="eyebrow">EXHIBITION / PRESENTATION</p><h3>発表・出展</h3></div><div className="activity-grid">
+        {activities.map(a=><a key={a.id} className="activity-item" href={'#/works/'+a.id}><span>{a.result}</span><strong>{a.event}</strong><p>{a.project}</p><ArrowUpRight aria-hidden="true"/></a>)}
+      </div></div>
     </div>
   </section>;
 }

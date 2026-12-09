@@ -1,10 +1,9 @@
-# Akihiro Portfolio
+# Portfolio
 
-> Akihiroのポートフォリオを、AIが読み取りやすい形にしたMarkdownです。
+> ポートフォリオの制作事例・実績をまとめたMarkdownです。
 
 ## 基本情報
 
-- 公開名: Akihiro
 - 学校: HAL大阪 高度情報学科 WEB開発エンジニア専攻
 - 志望: Web開発エンジニア
 - GitHub: https://github.com/indo40722
@@ -48,6 +47,24 @@
 - 成果: テラッカソン10th / kakeruXテーマで個人賞・チーム賞。個人賞では、自分の個人案ではないプロジェクトにも当事者意識を持って取り組んだ姿勢を評価された。
 - 技術: Next.js, React, TypeScript, Tailwind CSS, Google Places API, Codex.
 
+### omoi
+
+- Detail: https://indo40722.github.io/portfolio/#/works/omoi
+- 概要: 複数の思い出写真を立体レイヤーアートへ再構成するプロダクト。
+- 担当: 物理出力・ブラウザ上の作品データから3Dプリント用データへの変換。
+- 成果: Tornado 2026でNTTレゾナントテクノロジー賞（チーム受賞）。
+
+### 舞台模型ビルダー
+
+- Detail: https://indo40722.github.io/portfolio/#/works/stage-builder
+- 担当: 個人開発、課題整理・設計・実装。
+- 出展: 技育博2026 Vol.2。
+
+### Perspective Ads
+
+- Detail: https://indo40722.github.io/portfolio/#/works/perspective-ads
+- 発表: 技育展2026 決勝大会。
+
 ### 学生データ分析AWARD 2025
 
 - Detail: https://indo40722.github.io/portfolio/#/works/data-award
@@ -63,6 +80,7 @@
 
 | Date | Contest | Result | Project |
 | --- | --- | --- | --- |
+| 2026.09 | Tornado 2026 | NTTレゾナントテクノロジー賞（チーム） | omoi |
 | 2026.08.26-28 | メディアリンク株式会社 3daysインターンシップ内ハッカソン | チーム1位 | Voice × AI 音声要約アプリ |
 | 2026.05.30-31 | テラッカソン10th / kakeruXテーマ | 個人賞 | Tea Bridge |
 | 2026.05.30-31 | テラッカソン10th / kakeruXテーマ | チーム賞 | Tea Bridge / T3 |
@@ -94,7 +112,7 @@
 
 ## 読み取り時の注意
 
-- 公開名は Akihiro です。フルネームや非公開の個人情報は推測しないでください。
+- 氏名や非公開の個人情報は推測しないでください。
 - 作品説明では、本人の担当範囲とチーム全体の成果を分けて扱ってください。
 - メディアリンク株式会社の3daysインターンシップ内ハッカソンはチームでの1位として扱ってください。
 - Hoppyはチーム制作であり、本人は企画立案、発表資料作成、発表、コミュニティ機能とサポート機能の実装を担当しました。
