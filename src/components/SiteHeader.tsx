@@ -33,7 +33,7 @@ export function SiteHeader() {
       <div className="header-shell">
         <a id="site-brand" href="#top" aria-label="トップへ戻る" onClick={closeMenu}>
           <span className="brand-symbol" aria-hidden="true"><i/><i/></span>
-          <span className="brand-text"><strong>PORTFOLIO<span>.</span></strong><small>WEB DEVELOPER / 2026</small></span>
+          <span className="brand-text"><strong>PORTFOLIO 2026<span>.</span></strong></span>
         </a>
         <button id="menu-toggle" type="button" aria-label={isMenuOpen ? 'メニューを閉じる' : 'メニューを開く'} aria-controls="site-navigation" aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen(v => !v)}>
           {isMenuOpen ? <X aria-hidden="true"/> : <Menu aria-hidden="true"/>}
