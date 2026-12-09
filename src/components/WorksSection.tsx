@@ -49,7 +49,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <img className="poster-cover" src={projectCovers[project.id]} alt="" loading="lazy" decoding="async" /><div className="poster-shade" aria-hidden="true" />
         <span className="poster-kicker">{projectThemes[project.id]?.kicker ?? project.eyebrow}</span>
         <div className="poster-title">{projectThemes[project.id]?.headline ?? project.title}</div>
-        <span className="poster-art-credit">CONCEPT ILLUSTRATION / AI GENERATED</span><span className="poster-label">{projectThemes[project.id]?.label ?? project.title}</span>
+        <span className="poster-label">{projectThemes[project.id]?.label ?? project.title}</span>
         <span className="poster-arrow"><ArrowUpRight aria-hidden="true" /></span>
       </a>
       <div className="project-card-content">

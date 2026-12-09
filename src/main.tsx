@@ -4,6 +4,7 @@ import App from './App';
 import './styles.css';
 import './editorial.css';
 import './illustrated.css';
+import './portfolio-opening.css';
 
 const rootElement = document.getElementById('root');
 
