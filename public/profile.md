@@ -53,16 +53,23 @@
 - 概要: 複数の思い出写真を立体レイヤーアートへ再構成するプロダクト。
 - 担当: 物理出力・ブラウザ上の作品データから3Dプリント用データへの変換。
 - 成果: Tornado 2026でNTTレゾナントテクノロジー賞（チーム受賞）。
+- 本人担当の技術: Python, FastAPI, Pydantic, Pillow, NumPy, 三角形メッシュ生成、STL、PDF/JPEG出力。Artwork Dataと透過素材を実寸変換し、レイヤー部品・番号付き台座・印刷データを生成する物理出力エンジン。
+- チーム全体の技術: React, TypeScript, Vite, Three.js, Firebase等。
 
 ### 舞台模型ビルダー
 
 - Detail: https://indo40722.github.io/portfolio/#/works/stage-builder
 - 担当: 個人開発、課題整理・設計・実装。
 - 出展: 技育博2026 Vol.2。
+- 技術: JavaScript, HTML/CSS, Vite, Three.js, Python, Supabase, PDF.js, Manifold, Playwright。
+- 設計: 実寸の定型部品カタログと配置データを正本に、3D表示、平面図、STL/3MF出力を再生成。Supabase認証・本人限定RLS、図面補正、配置チェックを実装。
+- デモ: https://butai-model-builder-2026.vercel.app
 
 ### Perspective Ads
 
 - Detail: https://indo40722.github.io/portfolio/#/works/perspective-ads
+- 担当: 個人制作。企画・設計・実装・発表資料作成・発表まで一人で担当。
+- 技術: OpenCV, MediaPipe, Python, FastAPI, Socket.IO, Three.js。
 - 発表: 技育展2026 決勝大会（2026年11月28日）。
 - 成果: スポンサー賞（株式会社SHIFT）。
 - 公式発表: https://x.com/geek_pjt/status/2126634786177569092
