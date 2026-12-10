@@ -1,7 +1,7 @@
 name: Prototype build and browser checks
 on:
   push:
-    branches: ['design/omoi-case-study-prototype']
+    branches: ['design/omoi-case-study-prototype', 'design/omoi-reference-match']
 permissions:
   contents: read
 jobs:
@@ -33,6 +33,7 @@ jobs:
             await page.locator('.omoi-editorial').waitFor();
             await page.locator('.omoi-editorial img').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode();}});
             await page.screenshot({path:'screenshots/'+name+'.png',fullPage:true});
+            await page.screenshot({path:'screenshots/'+name+'-viewport.png'});
             await page.getByRole('button',{name:'体験設計',exact:true}).click();
             if(await page.locator('#omoi-experience').evaluate(el=>document.activeElement!==el))throw Error('TOC focus failed');
             if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Horizontal overflow '+name);
