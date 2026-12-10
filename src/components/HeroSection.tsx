@@ -9,7 +9,7 @@ export function HeroSection() {
       <div className="hero-color-field" aria-hidden="true"/>
       <div className="section-shell editorial-hero-grid">
         <div className="editorial-hero-copy">
-          <p className="hero-career-label">印藤旭弘 ／ 2028年卒 ／ Webエンジニア志望</p>
+          <p className="hero-career-label">2028年卒 ／ Webエンジニア志望</p>
           <h1 id="hero-title"><span className="hero-line">使う人から考え、</span><span className="hero-line"><em>動くもの</em>をつくる。</span></h1>
           <p>HAL大阪でWeb開発を学んでいます。<br/>企画・設計・開発・検証を通じて、<br/>アイデアを実際に動くプロダクトへ。</p>
 
