@@ -1,0 +1,49 @@
+name: Prototype build and browser checks
+on:
+  push:
+    branches: ['design/omoi-case-study-prototype']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false @playwright/test
+      - run: npx playwright install --with-deps chromium
+      - name: Check desktop and mobile
+        run: |
+          npm run preview -- --port 4173 &
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import { mkdir } from 'node:fs/promises';
+          await mkdir('screenshots',{recursive:true});
+          const browser=await chromium.launch();
+          for(const [name,width,height] of [['desktop',1440,900],['mobile',390,844]]){
+            const page=await browser.newPage({viewport:{width,height}});
+            const errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            await page.goto('http://127.0.0.1:4173/#/works/omoi',{waitUntil:'networkidle'});
+            await page.locator('.omoi-editorial').waitFor();
+            await page.locator('.omoi-editorial img').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode();}});
+            await page.screenshot({path:'screenshots/'+name+'.png',fullPage:true});
+            await page.getByRole('button',{name:'体験設計',exact:true}).click();
+            if(await page.locator('#omoi-experience').evaluate(el=>document.activeElement!==el))throw Error('TOC focus failed');
+            if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Horizontal overflow '+name);
+            if(errors.length)throw Error(errors.join('\n'));
+            console.log(name+' passed');
+            await page.close();
+          }
+          await browser.close();
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prototype-screenshots
+          path: screenshots/

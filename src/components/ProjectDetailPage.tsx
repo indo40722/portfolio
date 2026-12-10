@@ -1,3 +1,4 @@
+import './omoi-prototype.css';
 import { useState } from 'react';
 import { ArrowLeft, ArrowUpRight, ExternalLink, Trophy } from 'lucide-react';
 import { awardItems, type Project, type ProjectImage } from '../content/portfolio';
@@ -47,6 +48,25 @@ export function ProjectDetailPage({project}:{project:Project}){
  const diagram=diagrams[project.id];
  const awards=awardItems.filter(a=>projectAwards[project.id]?.includes(a.project));
  const isPdf=project.link?.href.toLowerCase().endsWith('.pdf')??false;
+ if(project.id==='omoi' && diagram) return <article className="case-page case-omoi omoi-editorial">
+  <div className="omoi-shell omoi-back"><a className="case-back" href="#works"><ArrowLeft aria-hidden="true"/>作品一覧に戻る</a></div>
+  <header className="omoi-shell omoi-hero">
+   <div><p className="omoi-label">SELECTED PROJECT / {project.production}</p><h1>{project.title}</h1><p className="omoi-lead">{project.summary}</p>{recognition&&<p className="omoi-recognition"><Trophy aria-hidden="true"/><span>{recognition.event}<br/><strong>{recognition.prize}</strong></span></p>}</div>
+   <figure><img src={heroes[0].src} alt={heroes[0].alt} fetchPriority="high"/><figcaption>{heroes[0].caption}</figcaption></figure>
+  </header>
+  <div className="omoi-shell omoi-metadata"><div><p className="omoi-label">MY ROLE / 担当</p><strong>{project.role}</strong></div><dl>{project.detail.facts.map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl></div>
+  <nav className="omoi-shell omoi-index" aria-label="ページ内目次">{[['overview','概要'],['experience','体験設計'],['system','システム'],['development','担当・実装'],['recognition','受賞'],['technology','技術'],['links','デモ']].map(([id,label])=><button type="button" key={id} onClick={()=>{const el=document.getElementById('omoi-'+id);el?.focus({preventScroll:true});el?.scrollIntoView({block:'start'});}}>{label}</button>)}</nav>
+  <div className="omoi-shell omoi-content">
+   <section id="omoi-overview" tabIndex={-1} className="omoi-chapter omoi-intro"><div><p className="omoi-label">01 / OVERVIEW</p><h2>{project.detail.sections[0].title}</h2></div><div><p>{project.detail.lead}</p><p>{project.detail.sections[0].body}</p></div></section>
+   <section id="omoi-experience" tabIndex={-1} className="omoi-chapter"><p className="omoi-label">02 / EXPERIENCE</p><h2>{project.detail.sections[1].title}</h2><p className="omoi-reading">{project.detail.sections[1].body}</p><div className="omoi-gallery">{gallery.map((im,i)=><figure key={im.src}><a href={im.src} target="_blank" rel="noreferrer" aria-label={(im.caption??im.alt)+'を拡大表示'}><img src={im.src} alt={im.alt} loading="lazy" decoding="async"/></a><figcaption><span>{String(i+1).padStart(2,'0')}</span>{im.caption??im.alt}</figcaption></figure>)}</div></section>
+   <section id="omoi-system" tabIndex={-1} className="omoi-chapter"><p className="omoi-label">03 / SYSTEM</p><h2>{project.detail.sections[2].title}</h2><p className="omoi-reading">{project.detail.sections[2].body}</p><figure className="omoi-diagram"><a href={diagram.src} target="_blank" rel="noreferrer"><img src={diagram.src} alt={diagram.alt} loading="lazy" decoding="async"/></a><figcaption>{diagram.caption} <a href={diagram.src} target="_blank" rel="noreferrer">図を拡大する ↗</a></figcaption></figure></section>
+   <section id="omoi-development" tabIndex={-1} className="omoi-chapter"><p className="omoi-label">04 / DEVELOPMENT</p><h2>担当・実装・検証</h2><div className="omoi-development">{project.detail.sections.slice(3).map(s=><section key={s.title}><div><p className="omoi-label">{s.eyebrow}</p><h3>{s.title}</h3></div><div><p>{s.body}</p>{s.points&&<ul>{s.points.map(point=><li key={point}>{point}</li>)}</ul>}</div></section>)}</div></section>
+   <section id="omoi-recognition" tabIndex={-1} className="omoi-chapter"><p className="omoi-label">05 / RECOGNITION</p><h2>受賞実績</h2>{awards.map(a=><div className="omoi-award" key={a.date+a.prize+a.project}><Trophy aria-hidden="true"/><div><p>{a.contest} / {a.date}</p><h3>{a.prize}</h3><p>{a.project}</p></div></div>)}</section>
+   <section id="omoi-technology" tabIndex={-1} className="omoi-chapter"><p className="omoi-label">06 / TECHNOLOGY</p><h2>チーム全体の使用技術</h2><ul className="omoi-stack">{project.stack.map(item=><li key={item}>{item}</li>)}</ul></section>
+   {project.link&&<section id="omoi-links" tabIndex={-1} className="omoi-chapter omoi-links"><div><p className="omoi-label">07 / LINKS</p><h2>関連資料</h2></div><a className="case-button" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true"/></a></section>}
+  </div>
+  <footer className="omoi-shell omoi-footer"><div><p className="omoi-label">MORE PROJECTS</p><h2>ほかの作品を見る。</h2></div><a href="#works" className="case-button">作品一覧へ<ArrowUpRight aria-hidden="true"/></a></footer>
+ </article>;
  return <article className={'case-page case-'+project.id}>
   <div className="case-top section-shell"><a className="case-back" href="#works"><ArrowLeft aria-hidden="true"/>作品一覧に戻る</a></div>
   <section className="case-hero" aria-labelledby="case-title"><div className="case-hero-inner section-shell">
