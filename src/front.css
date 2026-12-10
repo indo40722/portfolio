@@ -96,3 +96,7 @@
 @keyframes opening-tablet{from{opacity:0;translate:-30px 45px;rotate:-9deg;scale:.85}to{opacity:1;translate:0 0;rotate:0deg;scale:1}}
 @media(max-width:700px){.opening-signature{gap:12px}.opening-mark i{background:var(--blue)}.opening-word{color:var(--ink)}.opening-word span{color:var(--blue)}.opening-active .hero-color-field::before{animation-duration:.5s}}
 @media(prefers-reduced-motion:reduce){.opening-signature{display:none}.opening-active .hero-color-field::before,.opening-active .hero-color-field::after,.opening-active .hero-line,.opening-active .editorial-hero-copy h1 em::after,.opening-active .hero-laptop,.opening-active .hero-tablet{animation:none!important}}
+
+/* Career label: clear Japanese information above the hero headline. */
+.editorial-hero-copy .hero-career-label{color:var(--blue);font-size:clamp(12px,1.05vw,17px);font-weight:800;line-height:1.5;letter-spacing:.02em;margin:0 0 14px}
+@media(max-width:700px){.editorial-hero-copy .hero-career-label{font-size:13px;margin:0 0 10px}}
