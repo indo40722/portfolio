@@ -11,6 +11,8 @@
 
 ## 概要
 
+2028年卒、Webエンジニア志望。高校演劇部での舞台装置・脚本・活動運営の経験から、デジタル技術で身近な課題を解決したいと考えWeb開発を学び始めました。舞台模型ビルダーはその経験に基づく個人開発です。
+
 チーム開発では、使う人の迷いや不安を見つけ、画面体験・機能設計・進行管理へ落とし込むことを大切にしています。VCLでは体験型の学習システム、Hoppyでは趣味道具の貸し借りを支えるWebサービスを制作しました。メディアリンク株式会社の3daysインターンシップ内ハッカソンでは、チームで1位を獲得しました。
 
 ## 代表制作
@@ -116,9 +118,12 @@
 
 ## 技術
 
-- Frontend: React, TypeScript, Next.js, HTML, CSS, Tailwind CSS, Responsive UI.
-- Backend / API: Node.js, Socket.IO, Python, Flask, Form Handling, Google Places API.
-- Database / Design: DB設計, JOIN, Docs, Test Plan.
+- Frontend: HTML, CSS, JavaScript, TypeScript, React, Next.js, Vite, Tailwind CSS.
+- Backend / API: Python, Flask, FastAPI, Pydantic, Node.js, Socket.IO, Google Places API.
+- Database / Auth: SQL, MySQL / MariaDB, DB設計, Supabase, RLS.
+- 3D / Output: Three.js, Manifold, PDF.js, STL / 3MF, 2D Canvas.
+- Image processing: OpenCV, MediaPipe, Pillow, NumPy.
+- Design / Quality: Git / GitHub, Playwright, Test Plan, Docs, GitHub Actions.
 
 ## 読み取り時の注意
 

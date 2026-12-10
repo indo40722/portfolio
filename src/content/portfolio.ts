@@ -75,6 +75,7 @@ export type ProjectDetail = {
 
 export type Project = {
   id: string;
+  production: '個人制作' | 'チーム制作';
   title: string;
   eyebrow: string;
   summary: string;
@@ -92,6 +93,7 @@ export type Project = {
 
 export type SkillGroup = {
   title: string;
+  projects: string[];
   description: string;
   items: string[];
   Icon: LucideIcon;
@@ -127,6 +129,7 @@ export const navigationItems = [
 export const featuredProjects: Project[] = [
   {
     id: 'stage-builder',
+    production: '個人制作',
     title: '舞台模型ビルダー',
     eyebrow: '技育博2026 Vol.2 出展',
     summary: '平台、階段、手すりなどの舞台部材をブラウザ上で配置し、平面図や3Dプリント用データへつなぐツールです。',
@@ -158,6 +161,7 @@ export const featuredProjects: Project[] = [
   },
   {
     id: 'perspective-ads',
+    production: '個人制作',
     title: 'Perspective Ads',
     eyebrow: '技育展2026 / SHIFT賞',
     summary: '見る人が少し横に動くと、広告の奥に隠れた情報を発見できるインタラクティブ広告のプロトタイプです。',
@@ -188,6 +192,7 @@ export const featuredProjects: Project[] = [
   },
   {
     id: 'omoi',
+    production: 'チーム制作',
     title: 'omoi',
     eyebrow: 'Tornado 2026 / NTTレゾナントテクノロジー賞',
     summary: '複数の写真に残った一つの思い出を、日常に置ける立体レイヤーアートへ再構成するプロダクトです。',
@@ -224,6 +229,7 @@ export const featuredProjects: Project[] = [
 
   {
     id: 'vcl',
+    production: 'チーム制作',
     title: 'VCL / Virtual Chemistry Lab',
     eyebrow: '学内コンテスト 金賞',
     summary:
@@ -365,6 +371,7 @@ export const featuredProjects: Project[] = [
   },
   {
     id: 'hoppy',
+    production: 'チーム制作',
     title: 'Hoppy',
     eyebrow: 'Webシステム学内コンペ 銀賞',
     summary:
@@ -456,6 +463,7 @@ export const featuredProjects: Project[] = [
   },
   {
     id: 't3-tea-bridge',
+    production: 'チーム制作',
     title: 'Tea Bridge / T3',
     eyebrow: 'テラッカソン10th 個人賞・チーム賞',
     summary:
@@ -543,6 +551,7 @@ export const featuredProjects: Project[] = [
   },
   {
     id: 'data-award',
+    production: 'チーム制作',
     title: '学生データ分析AWARD 2025',
     eyebrow: 'データ分析・課題提案',
     summary:
@@ -687,22 +696,46 @@ export const strengths = [
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: '画面づくり',
-    description: '画面体験、コンポーネント分割、操作の分かりやすさを重視します。',
-    items: ['React', 'TypeScript', 'Next.js', 'HTML', 'CSS', 'Tailwind CSS', 'Responsive UI'],
+    title: 'フロントエンド',
+    description: '操作画面と状態管理、コンポーネント設計。',
+    items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Vite', 'Tailwind CSS'],
+    projects: ['stage-builder', 't3-tea-bridge'],
     Icon: Code2,
   },
   {
-    title: 'サーバー・API',
-    description: '機能ごとの責務分割と、画面から使いやすいAPI設計に関心があります。',
-    items: ['Node.js', 'Socket.IO', 'Python', 'Flask', 'Form Handling', 'Google Places API'],
+    title: 'バックエンド・API',
+    description: 'Web機能、API、リアルタイム通信。',
+    items: ['Python', 'Flask', 'FastAPI', 'Pydantic', 'Node.js', 'Socket.IO', 'Google Places API'],
+    projects: ['omoi', 'hoppy', 'vcl', 'perspective-ads', 't3-tea-bridge'],
     Icon: Network,
   },
   {
-    title: 'データベース',
-    description: '後から変更しにくい土台ほど、先に整理してから実装します。',
-    items: ['DB設計', 'JOIN', 'Docs', 'Test Plan'],
+    title: 'データベース・認証',
+    description: 'データ設計と利用者ごとのアクセス制御。',
+    items: ['SQL', 'MySQL / MariaDB', 'DB設計', 'Supabase', 'RLS'],
+    projects: ['hoppy', 'stage-builder'],
     Icon: Database,
+  },
+  {
+    title: '3D・データ出力',
+    description: '画面上の形状を図面や物理部品へつなぐ。',
+    items: ['Three.js', 'Manifold', 'PDF.js', 'STL / 3MF', '2D Canvas'],
+    projects: ['stage-builder', 'omoi', 'vcl'],
+    Icon: Boxes,
+  },
+  {
+    title: '画像処理・認識',
+    description: 'カメラ入力、画像の輪郭や座標の処理。',
+    items: ['OpenCV', 'MediaPipe', 'Pillow', 'NumPy'],
+    projects: ['perspective-ads', 'omoi'],
+    Icon: BrainCircuit,
+  },
+  {
+    title: '設計・品質管理',
+    description: '要件・仕様の整理、実装と出力の検証。',
+    items: ['Git / GitHub', 'Playwright', 'Test Plan', 'Docs', 'GitHub Actions'],
+    projects: ['stage-builder', 'hoppy', 'vcl'],
+    Icon: BadgeCheck,
   },
 ];
 

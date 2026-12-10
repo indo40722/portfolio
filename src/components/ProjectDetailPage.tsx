@@ -9,6 +9,16 @@ import teaSite from '../assets/t3-tea-bridge.png';
 import perspectiveCover from '../assets/perspective-thumbnail.webp';
 import omoiPreview from '../assets/omoi-preview.png';
 
+import stageDiagram from '../assets/stage-system-diagram.png';
+import omoiDiagram from '../assets/omoi-system-diagram.png';
+import perspectiveDiagram from '../assets/perspective-system-diagram.png';
+
+const diagrams: Record<string, ProjectImage> = {
+  'stage-builder': {src:stageDiagram,alt:'部品カタログと配置データを共通の入力として、3D表示、平面図、STLと3MF出力、Supabase保存、配置チェックを行う機能概要図。',caption:'機能構成の概要。3D表示・平面図・印刷出力は順番に変換するのではなく、共通の部品カタログと配置データを参照します。'},
+  omoi: {src:omoiDiagram,alt:'Artwork Dataと透過画像をPythonの物理出力エンジンで解析し、実寸変換、輪郭・メッシュ生成を行い、STL部品と台座、写真用PDF・JPEGを出力する機能概要図。',caption:'本人担当はバックエンドの物理出力。STLと写真印刷用データは共通の入力から生成する別々の出力です。画面表示やクラウドはチーム全体の構成です。'},
+  'perspective-ads': {src:perspectiveDiagram,alt:'Webカメラから視点を推定し、座標変換とOff-Axis ProjectionによりThree.jsで視点に応じた広告を描画する機能概要図。',caption:'視点推定から描画までの体験と機能の概要。探索行動の発生や通常広告との効果比較は今後の検証課題です。'},
+};
+
 const heroImages:Record<string,ProjectImage[]> = {
   'perspective-ads':[{src:perspectiveCover,alt:'Perspective Adsの作品紹介ビジュアル',caption:'作品紹介ビジュアル（コンセプト）'}],
   omoi:[{src:omoiPreview,alt:'omoiの実際の3Dプレビュー画面',caption:'3Dプレビュー実画面'}],
@@ -34,6 +44,7 @@ export function ProjectDetailPage({project}:{project:Project}){
  const gallery=project.gallery??(project.image?[project.image]:[]);
  const heroes=heroImages[project.id]??(project.image?[project.image]:[]);
  const recognition=primaryRecognition[project.id];
+ const diagram=diagrams[project.id];
  const awards=awardItems.filter(a=>projectAwards[project.id]?.includes(a.project));
  const isPdf=project.link?.href.toLowerCase().endsWith('.pdf')??false;
  return <article className={'case-page case-'+project.id}>
@@ -58,9 +69,16 @@ export function ProjectDetailPage({project}:{project:Project}){
     </div>
    </section>}
    {gallery.length>0&&<section className="case-gallery-section"><CaseHeading label="02 / SCREENS" title="作品・主要画面"/><ProjectGallery key={project.id} images={gallery}/></section>}
+   {diagram&&<section className="case-architecture" aria-label="システム構成">
+    <CaseHeading label="SYSTEM OVERVIEW" title="システムの仕組み"/>
+    <figure className="case-diagram">
+      <a href={diagram.src} target="_blank" rel="noreferrer" aria-label={project.title+'の構成図を拡大表示（新しいタブ）'}><img src={diagram.src} alt={diagram.alt} width={1448} height={1086} loading="lazy" decoding="async"/></a>
+      <figcaption><p>{diagram.caption}</p><a href={diagram.src} target="_blank" rel="noreferrer">図を拡大する <ExternalLink aria-hidden="true"/></a></figcaption>
+    </figure>
+   </section>}
    <section className="case-process"><CaseHeading label="03 / DESIGN & DEVELOPMENT" title="制作のポイント"/><div className="case-process-list">{project.detail.sections.map((s,i)=><section className="case-process-card" key={s.title}><div className="case-step"><span>{String(i+1).padStart(2,'0')}</span><small>{s.eyebrow}</small></div><h3>{s.title}</h3><p>{s.body}</p>{s.points&&<ul>{s.points.map(point=><li key={point}>{point}</li>)}</ul>}{s.media&&<div className="case-process-media">{s.media.map(im=><figure key={im.src}><img src={im.src} alt={im.alt} loading="lazy"/>{im.caption&&<figcaption>{im.caption}</figcaption>}</figure>)}</div>}</section>)}</div></section>
    {awards.length>0&&<section className="case-awards"><CaseHeading label="04 / RECOGNITION" title="受賞実績"/><div className="case-award-list">{awards.map(a=><article key={a.date+a.prize+a.project}><Trophy aria-hidden="true"/><div><small>{a.contest} / {a.date}</small><h3>{a.prize}</h3><p>{a.project}</p></div></article>)}</div></section>}
-   {project.stack.length>0&&<section className="case-tech"><CaseHeading label="05 / TECHNOLOGY" title="使用技術"/><ul className="case-tag-list">{project.stack.map(item=><li key={item}>{item}</li>)}</ul></section>}
+   {project.stack.length>0&&<section className="case-tech"><CaseHeading label="05 / TECHNOLOGY" title={project.id==='omoi'?'チーム全体の使用技術':'使用技術'}/><ul className="case-tag-list">{project.stack.map(item=><li key={item}>{item}</li>)}</ul></section>}
    {project.link&&<section className="case-related"><CaseHeading label="LINKS" title="関連資料"/>{isPdf&&<iframe src={project.link.href} title={project.title+'の発表資料'} loading="lazy"/>}<a className="case-button" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true"/></a></section>}
   </div>
   <footer className="case-footer"><div className="section-shell"><div><p className="eyebrow">MORE PROJECTS</p><h2>ほかの作品を見る。</h2></div><a href="#works" className="case-button">作品一覧へ<ArrowUpRight aria-hidden="true"/></a></div></footer>

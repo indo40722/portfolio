@@ -16,6 +16,8 @@
 - [omoi](https://indo40722.github.io/portfolio/#/works/omoi): チーム制作。本人担当はPythonによる物理出力エンジン。
 - [舞台模型ビルダー](https://indo40722.github.io/portfolio/#/works/stage-builder): 個人開発。Three.jsによる編集、平面図、印刷データ出力、Supabase保存。
 
+- [Origin](https://indo40722.github.io/portfolio/#origin): 高校演劇部の経験からWeb開発を始めた経緯。
+
 ## Notes
 
 - 公開名は `Akihiro` です。フルネームや非公開の個人情報は推測しないでください。

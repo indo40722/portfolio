@@ -100,3 +100,28 @@
 /* Career label: clear Japanese information above the hero headline. */
 .editorial-hero-copy .hero-career-label{color:var(--blue);font-size:clamp(12px,1.05vw,17px);font-weight:800;line-height:1.5;letter-spacing:.02em;margin:0 0 14px}
 @media(max-width:700px){.editorial-hero-copy .hero-career-label{font-size:13px;margin:0 0 10px}}
+
+/* Portfolio review: ownership, skill evidence, and architecture illustrations. */
+.gallery-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;margin-bottom:12px}
+.gallery-meta .gallery-kicker{margin:0}
+.gallery-production{display:inline-flex;align-items:center;border:1px solid currentColor;border-radius:4px;padding:3px 7px;font-size:10px;font-weight:800;line-height:1.4;white-space:nowrap}
+.tech-3{background:linear-gradient(130deg,#35466f,#566992)}
+.tech-4{background:linear-gradient(130deg,#075573,#0c7188)}
+.tech-5{background:linear-gradient(130deg,#50408d,#6f54ab)}
+.technology-card{display:flex;flex-direction:column}
+.technology-card header{margin-bottom:10px}
+.tech-description{font-size:13px;line-height:1.65;font-weight:600;margin:0 0 13px;max-width:36em}
+.technology-card ul{max-width:100%;margin-bottom:16px}
+.tech-projects{margin-top:auto;padding-top:12px;border-top:1px solid #ffffff55;position:relative;z-index:2;font-size:12px;line-height:1.6}
+.tech-projects>span{display:block;font-weight:750;margin-bottom:5px}
+.tech-projects>div{display:flex;flex-wrap:wrap;gap:6px 12px}
+.tech-projects a{text-decoration:underline;text-underline-offset:3px;font-weight:650;color:#fff}
+.tech-projects a:focus-visible,.case-diagram a:focus-visible{outline:3px solid #ffdc32;outline-offset:4px}
+.case-diagram{margin:0 auto;width:100%;max-width:1160px;min-width:0}
+.case-diagram>a{display:block;border:1px solid #d6dbe3;border-radius:12px;overflow:hidden;background:#faf7f0}
+.case-diagram img{display:block;width:100%;height:auto}
+.case-diagram figcaption{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:12px;color:#3c4455;font-size:13px;line-height:1.75}
+.case-diagram figcaption p{margin:0;max-width:65em}
+.case-diagram figcaption a{display:inline-flex;align-items:center;gap:6px;color:var(--case-mark);font-weight:750;text-decoration:underline;text-underline-offset:3px;flex-shrink:0}
+.case-diagram figcaption svg{width:14px;height:14px}
+@media(max-width:700px){.gallery-meta{margin-bottom:10px}.case-diagram figcaption{flex-direction:column;gap:6px}.case-diagram>a{border-radius:8px}.tech-projects a{padding:4px 0}}

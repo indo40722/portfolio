@@ -51,7 +51,7 @@ function Work({project}:{project:Project}){
   return <article className={'gallery-project project-'+project.id}>
     <a href={'#/works/'+project.id} className="gallery-card">
       <div className="gallery-copy">
-        <span className="gallery-kicker">{category[project.id]??project.eyebrow}</span>
+        <div className="gallery-meta"><span className="gallery-kicker">{category[project.id]??project.eyebrow}</span><span className="gallery-production">{project.production}</span></div>
         <h3>{project.id==='perspective-ads'?<><span className="title-word">Perspective</span>{' '}<span className="title-word">Ads</span></>:project.id==='vcl'?'VCL':project.title}</h3>
         {project.id==='vcl'&&<p className="gallery-subtitle">Virtual Chemistry Lab</p>}
         {project.id==='data-award'&&<span className="data-award-result">準優勝 <small>チーム受賞</small></span>}
