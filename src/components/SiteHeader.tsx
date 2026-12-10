@@ -31,9 +31,9 @@ export function SiteHeader() {
   return (
     <header id="site-header" className="portfolio-header">
       <div className="header-shell">
-        <a id="site-brand" href="#top" aria-label="トップへ戻る" onClick={closeMenu}>
+        <a id="site-brand" href="#top" aria-label="印藤旭弘のポートフォリオ：トップへ戻る" onClick={closeMenu}>
           <span className="brand-symbol" aria-hidden="true"><i/><i/></span>
-          <span className="brand-text"><strong>PORTFOLIO 2026<span>.</span></strong></span>
+          <span className="brand-text"><strong>印藤旭弘</strong><small>PORTFOLIO 2026</small></span>
         </a>
         <button id="menu-toggle" type="button" aria-label={isMenuOpen ? 'メニューを閉じる' : 'メニューを開く'} aria-controls="site-navigation" aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen(v => !v)}>
           {isMenuOpen ? <X aria-hidden="true"/> : <Menu aria-hidden="true"/>}
