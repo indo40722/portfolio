@@ -1,3 +1,6 @@
+import theatre from '../assets/origin-theatre.png';
+import stage from '../assets/origin-stage-builder.png';
+
 export function OriginSection() {
   return (
     <section id="origin" className="origin-section" aria-labelledby="origin-title">
@@ -8,6 +11,8 @@ export function OriginSection() {
             <h2 id="origin-title">Origin<span>.</span></h2>
           </div>
         </div>
+        <div className="origin-layout">
+          <div className="origin-copy">
         <h3 className="origin-headline"><span>演劇から始まった、</span><span>ものづくり。</span></h3>
         <div className="origin-story">
           <p>高校時代、演劇部で役者や脚本執筆、舞台装置の準備などを経験しました。</p>
@@ -20,6 +25,20 @@ export function OriginSection() {
           <li>WEB DEVELOPMENT</li>
           <li>PRODUCTS</li>
         </ol>
+          </div>
+          <div className="origin-collage">
+            <figure className="origin-theatre-photo">
+              <img src={theatre} alt="緑色の照明とスモークに包まれた高校時代の演劇活動の舞台" width={500} height={500} loading="lazy" decoding="async" />
+              <figcaption>高校時代の演劇活動</figcaption>
+            </figure>
+            <figure className="origin-project-photo">
+              <a href="#/works/stage-builder" aria-label="舞台模型ビルダーの作品詳細を見る">
+                <img src={stage} alt="平台や階段を3D画面で組み立てた舞台模型ビルダーの実画面" width={1920} height={1200} loading="lazy" decoding="async" />
+                <figcaption>舞台模型ビルダー <span aria-hidden="true">↗</span></figcaption>
+              </a>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
   );
