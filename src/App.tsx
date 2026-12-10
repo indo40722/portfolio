@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useScrollReveal } from './hooks/useScrollReveal';
 import { AwardsSection } from './components/AwardsSection';
+import { OriginSection } from './components/OriginSection';
 import { CertificationsSection } from './components/CertificationsSection';
 import { ContactSection } from './components/ContactSection';
 import { HeroSection } from './components/HeroSection';
@@ -53,6 +54,7 @@ function App() {
             <HeroSection />
             <WorksSection />
             <AwardsSection />
+            <OriginSection />
             <StrengthsSection />
             <CertificationsSection />
             <SkillsSection />

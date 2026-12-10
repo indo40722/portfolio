@@ -119,7 +119,7 @@ export type AwardItem = {
 export const navigationItems = [
   { label: '作品', href: '#works' },
   { label: '受賞', href: '#awards' },
-  { label: 'プロフィール', href: '#strengths' },
+  { label: 'プロフィール', href: '#origin' },
   { label: '資格', href: '#certifications' },
   { label: '技術', href: '#skills' },
 ];

@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 const targets = [
   '.gallery-heading', '.gallery-project',
   '.recognition-intro', '.recognition-row', '.exhibit-title', '.exhibit-grid > a',
-  '.profile-section .section-heading', '.profile-card', '.credential-card', '.technology-card',
+  '.origin-headline', '.profile-section .section-heading', '.profile-card', '.credential-card', '.technology-card',
   '.contact-inner > div',
   '.case-overview > div', '.case-facts > div', '.case-heading', '.case-gallery',
   '.case-process-card', '.case-award-list > article', '.case-tag-list', '.case-related iframe',
