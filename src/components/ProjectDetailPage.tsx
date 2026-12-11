@@ -1,5 +1,5 @@
 import './omoi-prototype.css';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, ExternalLink, Trophy } from 'lucide-react';
 import { awardItems, type Project, type ProjectImage } from '../content/portfolio';
 import hoppyCommunity from '../assets/hoppy-community.png';
@@ -113,9 +113,24 @@ function ProjectGallery({images}:{images:ProjectImage[]}){
 function PresentationPlayer(){
  const [playing,setPlaying]=useState(false);
  const [thumbnailFailed,setThumbnailFailed]=useState(false);
- return <div className="presentation-video">
-  {playing ? <div className="presentation-player"><iframe src="https://www.youtube.com/embed/LirAmve0kX4?start=8757&end=8937&rel=0&playsinline=1&autoplay=1" title="技育展2026決勝大会 INDO LAB Perspective Adsのプレゼンテーション" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/></div> :
-   <button className="presentation-cover" type="button" onClick={()=>setPlaying(true)} aria-label="発表動画をページ内で再生">
+ const [frameWidth,setFrameWidth]=useState(0);
+ const host=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  const element=host.current;
+  if(!element)return;
+  const measure=()=>setFrameWidth(Math.floor(element.getBoundingClientRect().width));
+  measure();
+  const observer=new ResizeObserver(measure);
+  observer.observe(element);
+  return ()=>observer.disconnect();
+ },[]);
+ const startPlayback=()=>{
+  if(host.current)setFrameWidth(Math.floor(host.current.getBoundingClientRect().width));
+  setPlaying(true);
+ };
+ return <div className="presentation-video" ref={host}>
+  {playing&&frameWidth>0 ? <div className="presentation-player"><iframe width={frameWidth} height={Math.max(220,Math.round(frameWidth*9/16))} style={{width:frameWidth,minWidth:frameWidth,maxWidth:frameWidth}} src="https://www.youtube.com/embed/LirAmve0kX4?start=8757&end=8937&rel=0&playsinline=1&autoplay=1" title="技育展2026決勝大会 INDO LAB Perspective Adsのプレゼンテーション" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/></div> :
+   <button className="presentation-cover" type="button" onClick={startPlayback} aria-label="発表動画をページ内で再生">
     <img src={thumbnailFailed?perspectiveCover:'https://i.ytimg.com/vi/LirAmve0kX4/hqdefault.jpg'} alt="" loading="eager" onError={()=>setThumbnailFailed(true)}/>
     <span className="presentation-play"><span aria-hidden="true">▶</span> 発表動画を再生</span>
    </button>}

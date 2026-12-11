@@ -42,6 +42,20 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Verify embedded video layout
+        run: |
+          npm run preview -- --port 4173 &
+          node scripts/check-presentation.mjs
+      - name: Save browser verification screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: presentation-check
+          path: presentation-check/
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
