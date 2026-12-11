@@ -110,20 +110,14 @@ function ProjectGallery({images}:{images:ProjectImage[]}){
  return <div className="case-gallery"><figure className="case-main-shot"><img src={active.src} alt={active.alt} loading="lazy"/><figcaption>{active.caption??active.alt}</figcaption></figure>{images.length>1&&<div className="case-thumbnails" aria-label="表示する画像を切り替える">{images.map((im,i)=><button type="button" key={im.src+i} aria-pressed={index===i} aria-label={im.caption??im.alt} onClick={()=>setIndex(i)}><img src={im.src} alt="" loading="lazy"/><span>{im.caption??im.alt}</span></button>)}</div>}</div>;
 }
 
-const presentationUrl = 'https://www.youtube.com/watch?v=LirAmve0kX4&t=8757s';
 function PresentationPlayer(){
  const [playing,setPlaying]=useState(false);
+ const [thumbnailFailed,setThumbnailFailed]=useState(false);
  return <div className="presentation-video">
-  <a className="presentation-cover presentation-mobile-cover" href={presentationUrl} target="_blank" rel="noreferrer" aria-label="YouTubeで発表動画を見る（2時間25分57秒から）">
-   <img src="https://i.ytimg.com/vi/LirAmve0kX4/hqdefault.jpg" alt="" loading="eager" onError={e=>{e.currentTarget.onerror=null;if(e.currentTarget.getAttribute('src')!==perspectiveCover)e.currentTarget.src=perspectiveCover;}}/>
-   <span className="presentation-play"><span aria-hidden="true">▶</span> YouTubeで再生</span>
-  </a>
-  <div className="presentation-desktop-player">
-   {playing ? <div className="presentation-player"><iframe src="https://www.youtube-nocookie.com/embed/LirAmve0kX4?start=8757&end=8937&rel=0&playsinline=1&autoplay=1" title="技育展2026決勝大会 INDO LAB Perspective Adsのプレゼンテーション" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/></div> :
+  {playing ? <div className="presentation-player"><iframe src="https://www.youtube.com/embed/LirAmve0kX4?start=8757&end=8937&rel=0&playsinline=1&autoplay=1" title="技育展2026決勝大会 INDO LAB Perspective Adsのプレゼンテーション" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/></div> :
    <button className="presentation-cover" type="button" onClick={()=>setPlaying(true)} aria-label="発表動画をページ内で再生">
-    <img src="https://i.ytimg.com/vi/LirAmve0kX4/hqdefault.jpg" alt="" loading="eager" onError={e=>{if(e.currentTarget.getAttribute('src')!==perspectiveCover)e.currentTarget.src=perspectiveCover;}}/>
+    <img src={thumbnailFailed?perspectiveCover:'https://i.ytimg.com/vi/LirAmve0kX4/hqdefault.jpg'} alt="" loading="eager" onError={()=>setThumbnailFailed(true)}/>
     <span className="presentation-play"><span aria-hidden="true">▶</span> 発表動画を再生</span>
    </button>}
-  </div>
  </div>;
 }

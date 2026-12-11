@@ -19,8 +19,7 @@
 .presentation-caption .case-button{margin:0;background:var(--case-mark);color:white;flex:none}
 @media(max-width:700px){.presentation-caption{align-items:flex-start;flex-direction:column;gap:12px;padding-top:12px}.presentation-caption p{font-size:12px}}
 
-/* Presentation: show a clickable cover before loading third-party playback.
-   On narrow screens use the official watch page rather than an undersized embed. */
+/* Click-to-load inline playback on desktop and mobile. */
 .case-page .presentation-video{min-width:0}
 .case-page .presentation-cover{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;overflow:hidden;border:0;border-radius:10px;background:#25264d;color:#fff;text-decoration:none;cursor:pointer;padding:0}
 .case-page .presentation-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
@@ -29,5 +28,4 @@
 .case-page .presentation-cover:focus-visible{outline:3px solid var(--case-mark);outline-offset:4px}
 .case-page .presentation-player{min-height:200px;position:relative}
 .case-page .presentation-player iframe{position:absolute;inset:0;width:100%;height:100%}
-.case-page .presentation-mobile-cover{display:none}
-@media(max-width:700px){.case-page .presentation-mobile-cover{display:flex}.case-page .presentation-desktop-player{display:none}.case-page .case-presentation .case-heading h2{font-size:clamp(22px,5.6vw,30px);overflow-wrap:anywhere}}
+@media(max-width:700px){.case-page .presentation-player,.case-page .presentation-cover{min-height:220px}.case-page .case-presentation .case-heading h2{font-size:clamp(22px,5.6vw,30px);overflow-wrap:anywhere}}
