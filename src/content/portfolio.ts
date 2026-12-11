@@ -612,6 +612,12 @@ export const awardItems: AwardItem[] = [
     project: 'Perspective Ads',
   },
   {
+    date: '2026.10.05',
+    contest: 'U22作品学内コンペ',
+    prize: '銀賞',
+    project: 'HAL大阪（学内）',
+  },
+  {
     date: '2026.09',
     contest: 'Tornado 2026',
     prize: 'NTTレゾナントテクノロジー賞（チーム）',
