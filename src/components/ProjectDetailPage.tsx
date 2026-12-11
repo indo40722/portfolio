@@ -89,6 +89,13 @@ export function ProjectDetailPage({project}:{project:Project}){
      <div className="presentation-caption"><div><strong>INDO LAB / Perspective Ads</strong><p>公式配信アーカイブ・発表区間 2:25:57 – 2:28:57（約3分）</p></div><a className="case-button" href="https://www.youtube.com/watch?v=LirAmve0kX4&amp;t=8757s" target="_blank" rel="noreferrer">YouTubeで見る <ExternalLink aria-hidden="true"/></a></div>
     </div>
    </section>}
+   {project.id==='vcl'&&<section className="case-presentation" aria-label="VCLの作品動画">
+    <CaseHeading label="VIDEO / VIRTUAL CHEMISTRY LAB" title="VCLの作品動画"/>
+    <div className="presentation-panel">
+     <PresentationPlayer key="vcl-video" videoId="tIwCEH7rwcs" title="VCL / Virtual Chemistry Labの作品動画" fallbackImage={vclLab}/>
+     <div className="presentation-caption"><div><strong>VCL / Virtual Chemistry Lab</strong><p>作品動画</p></div><a className="case-button" href="https://www.youtube.com/watch?v=tIwCEH7rwcs" target="_blank" rel="noreferrer">YouTubeで見る <ExternalLink aria-hidden="true"/></a></div>
+    </div>
+   </section>}
    {project.id==='vcl'&&<section className="case-vcl-demo"><CaseHeading label="PROTOTYPE / INPUT TEST" title="Joy-Conと3D表示の連携検証"/><video controls playsInline preload="metadata" src={vclJoyconDemo} aria-label="Joy-Conの傾きに合わせて試験管の向きが変化する実機検証動画"/><p>Joy-Con Dashboardでの入力検証（約14秒）。</p></section>}
    {gallery.length>0&&<section className="case-gallery-section"><CaseHeading label="02 / SCREENS" title="作品・主要画面"/><ProjectGallery key={project.id} images={gallery}/></section>}
    {diagram&&<section className="case-architecture" aria-label="システム構成">
@@ -112,7 +119,7 @@ function ProjectGallery({images}:{images:ProjectImage[]}){
  return <div className="case-gallery"><figure className="case-main-shot"><img src={active.src} alt={active.alt} loading="lazy"/><figcaption>{active.caption??active.alt}</figcaption></figure>{images.length>1&&<div className="case-thumbnails" aria-label="表示する画像を切り替える">{images.map((im,i)=><button type="button" key={im.src+i} aria-pressed={index===i} aria-label={im.caption??im.alt} onClick={()=>setIndex(i)}><img src={im.src} alt="" loading="lazy"/><span>{im.caption??im.alt}</span></button>)}</div>}</div>;
 }
 
-function PresentationPlayer(){
+function PresentationPlayer({videoId='LirAmve0kX4',title='技育展2026決勝大会 INDO LAB Perspective Adsのプレゼンテーション',fallbackImage=perspectiveCover}:{videoId?:string;title?:string;fallbackImage?:string}){
  const [playing,setPlaying]=useState(false);
  const [thumbnailFailed,setThumbnailFailed]=useState(false);
  const [frameWidth,setFrameWidth]=useState(0);
@@ -131,9 +138,9 @@ function PresentationPlayer(){
   setPlaying(true);
  };
  return <div className="presentation-video" ref={host}>
-  {playing&&frameWidth>0 ? <div className="presentation-player"><iframe width={frameWidth} height={Math.max(220,Math.round(frameWidth*9/16))} style={{width:frameWidth,minWidth:frameWidth,maxWidth:frameWidth}} src="https://www.youtube.com/embed/LirAmve0kX4?start=8757&end=8937&rel=0&playsinline=1&autoplay=1" title="技育展2026決勝大会 INDO LAB Perspective Adsのプレゼンテーション" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/></div> :
+  {playing&&frameWidth>0 ? <div className="presentation-player"><iframe width={frameWidth} height={Math.max(220,Math.round(frameWidth*9/16))} style={{width:frameWidth,minWidth:frameWidth,maxWidth:frameWidth}} src={`https://www.youtube.com/embed/${videoId}?${videoId==='LirAmve0kX4'?'start=8757&end=8937&':''}rel=0&playsinline=1&autoplay=1`} title={title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/></div> :
    <button className="presentation-cover" type="button" onClick={startPlayback} aria-label="発表動画をページ内で再生">
-    <img src={thumbnailFailed?perspectiveCover:'https://i.ytimg.com/vi/LirAmve0kX4/hqdefault.jpg'} alt="" loading="eager" onError={()=>setThumbnailFailed(true)}/>
+    <img src={thumbnailFailed?fallbackImage:`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt="" loading="eager" onError={()=>setThumbnailFailed(true)}/>
     <span className="presentation-play"><span aria-hidden="true">▶</span> 発表動画を再生</span>
    </button>}
  </div>;
