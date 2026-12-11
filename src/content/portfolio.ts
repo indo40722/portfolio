@@ -1,3 +1,11 @@
+import vclJoyconHolder from '../assets/vcl-joycon-holder.jpeg';
+import vclMarkerGripSide from '../assets/vcl-marker-grip-side.jpeg';
+import vclMarkerGripFront from '../assets/vcl-marker-grip-front.jpeg';
+import vclMarkerGripVariants from '../assets/vcl-marker-grip-variants.jpeg';
+import vclMarkerCubeConcept from '../assets/vcl-marker-cube-concept.webp';
+import vclLettering from '../assets/vcl-lettering.webp';
+import vclNfcTag from '../assets/vcl-nfc-tag.jpeg';
+import vclNfcGuide from '../assets/vcl-nfc-guide.png';
 import perspectiveCover from '../assets/perspective-thumbnail.webp';
 import perspectiveRegister from '../assets/perspective-register.png';
 import perspectiveRate from '../assets/perspective-qr-rate.png';
@@ -357,12 +365,24 @@ export const featuredProjects: Project[] = [
           title: '入力デバイスを実物にして、画面との連携を確かめる',
           body: 'Joy-Conを収める容器型の部品や、マーカーを取り付けるグリップなど、入力デバイスの形状も試作しました。Joy-Con Dashboardでは、手元のJoy-Conの傾きに応じて画面上の試験管の向きが変化することを実機で確認しました。',
           points: ['Joy-Con用ホルダーの試作', 'マーカー付きグリップの形状検討', 'Joy-Conと3D表示の連携検証'],
+          media: [
+            { src: vclJoyconHolder, alt: "Joy-Conを収めた容器型ホルダーの試作", caption: "Joy-Conを容器型の部品に取り付けた試作物" },
+            { src: vclMarkerGripSide, alt: "マーカー用グリップの側面", caption: "マーカーを取り付けるグリップの形状試作" },
+            { src: vclMarkerGripFront, alt: "マーカー用グリップの正面", caption: "白黒パターンを取り付けたグリップの正面" },
+            { src: vclMarkerGripVariants, alt: "大きさの異なるグリップ試作物", caption: "サイズの異なるマーカー付きグリップの試作" },
+            { src: vclMarkerCubeConcept, alt: "オレンジ色のマーカー付き容器用部品の検討イメージ", caption: "マーカー配置の検討イメージ（実物写真ではない）" },
+          ],
         },
         {
           eyebrow: '展示準備',
           title: '展示物と投票への導線も検討する',
           body: 'VCLの立体文字や、スマートフォンをNFCタグにかざして投票サイトへ進むための案内資料を用意しました。アプリの画面だけでなく、展示会場での体験も検討しています。',
           points: ['VCLの立体文字', 'NFCタグと投票サイトへの案内資料'],
+          media: [
+            { src: vclLettering, alt: "VCLの立体文字", caption: "展示用のVCL立体文字" },
+            { src: vclNfcTag, alt: "NFCタグの実物", caption: "投票サイトへの導線として用意したNFCタグ" },
+            { src: vclNfcGuide, alt: "HEWイベントNFCタグ運用ガイド", caption: "スマートフォンで投票サイトを開くための案内資料" },
+          ],
         },
         {
           eyebrow: '展示',

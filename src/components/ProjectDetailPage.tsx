@@ -1,3 +1,4 @@
+import vclJoyconDemo from '../assets/vcl-joycon-demo.mp4?url';
 import './omoi-prototype.css';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, ExternalLink, Trophy } from 'lucide-react';
@@ -88,6 +89,7 @@ export function ProjectDetailPage({project}:{project:Project}){
      <div className="presentation-caption"><div><strong>INDO LAB / Perspective Ads</strong><p>公式配信アーカイブ・発表区間 2:25:57 – 2:28:57（約3分）</p></div><a className="case-button" href="https://www.youtube.com/watch?v=LirAmve0kX4&amp;t=8757s" target="_blank" rel="noreferrer">YouTubeで見る <ExternalLink aria-hidden="true"/></a></div>
     </div>
    </section>}
+   {project.id==='vcl'&&<section className="case-vcl-demo"><CaseHeading label="PROTOTYPE / INPUT TEST" title="Joy-Conと3D表示の連携検証"/><video controls playsInline preload="metadata" src={vclJoyconDemo} aria-label="Joy-Conの傾きに合わせて試験管の向きが変化する実機検証動画"/><p>Joy-Con Dashboardでの入力検証（約14秒）。</p></section>}
    {gallery.length>0&&<section className="case-gallery-section"><CaseHeading label="02 / SCREENS" title="作品・主要画面"/><ProjectGallery key={project.id} images={gallery}/></section>}
    {diagram&&<section className="case-architecture" aria-label="システム構成">
     <CaseHeading label="SYSTEM OVERVIEW" title="システムの仕組み"/>

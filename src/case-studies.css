@@ -30,3 +30,6 @@
 .case-page .presentation-player{position:relative;display:block;width:100%;max-width:100%;min-width:0;min-height:220px;box-sizing:border-box;contain:layout paint;overflow:hidden}
 .case-page .presentation-player iframe{position:absolute;top:0;left:0;display:block;height:100%;border:0;box-sizing:border-box}
 @media(max-width:700px){.case-page .presentation-player,.case-page .presentation-cover{width:100%;max-width:100%;min-width:0;aspect-ratio:auto;height:220px;height:clamp(220px,calc((100vw - 48px)*.5625),380px);min-height:220px}.case-page .case-presentation .case-heading h2{font-size:clamp(22px,5.6vw,30px);overflow-wrap:anywhere}}
+
+.case-vcl-demo{min-width:0;max-width:100%}.case-vcl-demo video{display:block;width:100%;max-width:960px;height:auto;background:#10121b;border-radius:10px;margin:0 auto}.case-vcl-demo p{margin:12px auto 0;max-width:960px;font-size:14px;line-height:1.7}.case-vcl .case-process-media img{height:auto;max-height:420px;object-fit:contain}.case-vcl .case-process-media figure{min-width:0}.case-vcl .case-process-media figcaption{overflow-wrap:anywhere}
+@media(max-width:700px){.case-vcl .case-process-media{grid-template-columns:minmax(0,1fr)}.case-vcl .case-process-media img{max-height:340px}}
