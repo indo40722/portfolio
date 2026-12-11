@@ -28,7 +28,7 @@ export function OriginSection() {
           </div>
           <div className="origin-collage">
             <figure className="origin-theatre-photo">
-              <img src={theatre} alt="緑色の照明とスモークに包まれた高校時代の演劇活動の舞台" width={500} height={500} loading="lazy" decoding="async" />
+              <img src={theatre} alt="緑色の照明とスモークに包まれた高校時代の演劇活動の舞台" width={500} height={500} loading="eager" decoding="async" />
               <figcaption>高校時代の演劇活動</figcaption>
             </figure>
             <figure className="origin-project-photo">
