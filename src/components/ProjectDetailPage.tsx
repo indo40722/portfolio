@@ -52,26 +52,26 @@ export function ProjectDetailPage({project}:{project:Project}){
  if(project.id==='omoi' && diagram) return <article className="case-page case-omoi omoi-editorial">
   <div className="omoi-shell omoi-back"><a className="case-back" href="#works"><ArrowLeft aria-hidden="true"/>作品一覧に戻る</a></div>
   <header className="omoi-shell omoi-hero">
-   <div><p className="omoi-label">SELECTED PROJECT / {project.production}</p><h1>{project.title}</h1><p className="omoi-lead">{project.summary}</p>{recognition&&<p className="omoi-recognition"><Trophy aria-hidden="true"/><span>{recognition.event}<br/><strong>{recognition.prize}</strong></span></p>}</div>
+   <div><p className="omoi-label">{project.production}</p><h1>{project.title}</h1><p className="omoi-lead">{project.summary}</p>{recognition&&<p className="omoi-recognition"><Trophy aria-hidden="true"/><span>{recognition.event}<br/><strong>{recognition.prize}</strong></span></p>}</div>
    <figure><img src={heroes[0].src} alt={heroes[0].alt} fetchPriority="high"/><figcaption>{heroes[0].caption}</figcaption></figure>
   </header>
-  <div className="omoi-shell omoi-metadata"><div><p className="omoi-label">MY ROLE / 担当</p><strong>{project.role}</strong></div><dl>{project.detail.facts.map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl></div>
+  <div className="omoi-shell omoi-metadata"><div><p className="omoi-label">担当</p><strong>{project.role}</strong></div><dl>{project.detail.facts.map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl></div>
   <nav className="omoi-shell omoi-index" aria-label="ページ内目次">{[['overview','概要'],['experience','体験設計'],['system','システム'],['development','担当・実装'],['recognition','受賞'],['technology','技術'],['links','デモ']].map(([id,label])=><button type="button" key={id} onClick={()=>{const el=document.getElementById('omoi-'+id);el?.focus({preventScroll:true});el?.scrollIntoView({block:'start'});}}>{label}</button>)}</nav>
   <div className="omoi-shell omoi-content">
-   <section id="omoi-overview" tabIndex={-1} className="omoi-chapter omoi-intro"><div><p className="omoi-label">01 / OVERVIEW</p><h2>{project.detail.sections[0].title}</h2></div><div><p>{project.detail.lead}</p><p>{project.detail.sections[0].body}</p></div></section>
-   <section id="omoi-experience" tabIndex={-1} className="omoi-chapter"><p className="omoi-label">02 / EXPERIENCE</p><h2>{project.detail.sections[1].title}</h2><p className="omoi-reading">{project.detail.sections[1].body}</p><div className="omoi-gallery">{gallery.map((im,i)=><figure key={im.src}><a href={im.src} target="_blank" rel="noreferrer" aria-label={(im.caption??im.alt)+'を拡大表示'}><img src={im.src} alt={im.alt} loading="lazy" decoding="async"/></a><figcaption><span>{String(i+1).padStart(2,'0')}</span>{im.caption??im.alt}</figcaption></figure>)}</div></section>
-   <section id="omoi-system" tabIndex={-1} className="omoi-chapter"><p className="omoi-label">03 / SYSTEM</p><h2>{project.detail.sections[2].title}</h2><p className="omoi-reading">{project.detail.sections[2].body}</p><figure className="omoi-diagram"><a href={diagram.src} target="_blank" rel="noreferrer"><img src={diagram.src} alt={diagram.alt} loading="lazy" decoding="async"/></a><figcaption>{diagram.caption} <a href={diagram.src} target="_blank" rel="noreferrer">図を拡大する ↗</a></figcaption></figure></section>
-   <section id="omoi-development" tabIndex={-1} className="omoi-chapter"><p className="omoi-label">04 / DEVELOPMENT</p><h2>担当・実装・検証</h2><div className="omoi-development">{project.detail.sections.slice(3).map(s=><section key={s.title}><div><p className="omoi-label">{s.eyebrow}</p><h3>{s.title}</h3></div><div><p>{s.body}</p>{s.points&&<ul>{s.points.map(point=><li key={point}>{point}</li>)}</ul>}</div></section>)}</div></section>
-   <section id="omoi-recognition" tabIndex={-1} className="omoi-chapter"><p className="omoi-label">05 / RECOGNITION</p><h2>受賞実績</h2>{awards.map(a=><div className="omoi-award" key={a.date+a.prize+a.project}><Trophy aria-hidden="true"/><div><p>{a.contest} / {a.date}</p><h3>{a.prize}</h3><p>{a.project}</p></div></div>)}</section>
-   <section id="omoi-technology" tabIndex={-1} className="omoi-chapter"><p className="omoi-label">06 / TECHNOLOGY</p><h2>チーム全体の使用技術</h2><ul className="omoi-stack">{project.stack.map(item=><li key={item}>{item}</li>)}</ul></section>
-   {project.link&&<section id="omoi-links" tabIndex={-1} className="omoi-chapter omoi-links"><div><p className="omoi-label">07 / LINKS</p><h2>関連資料</h2></div><a className="case-button" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true"/></a></section>}
+   <section id="omoi-overview" tabIndex={-1} className="omoi-chapter omoi-intro"><div><h2>{project.detail.sections[0].title}</h2></div><div><p>{project.detail.lead}</p><p>{project.detail.sections[0].body}</p></div></section>
+   <section id="omoi-experience" tabIndex={-1} className="omoi-chapter"><h2>{project.detail.sections[1].title}</h2><p className="omoi-reading">{project.detail.sections[1].body}</p><div className="omoi-gallery">{gallery.map((im,i)=><figure key={im.src}><a href={im.src} target="_blank" rel="noreferrer" aria-label={(im.caption??im.alt)+'を拡大表示'}><img src={im.src} alt={im.alt} loading="lazy" decoding="async"/></a><figcaption><span>{String(i+1).padStart(2,'0')}</span>{im.caption??im.alt}</figcaption></figure>)}</div></section>
+   <section id="omoi-system" tabIndex={-1} className="omoi-chapter"><h2>{project.detail.sections[2].title}</h2><p className="omoi-reading">{project.detail.sections[2].body}</p><figure className="omoi-diagram"><a href={diagram.src} target="_blank" rel="noreferrer"><img src={diagram.src} alt={diagram.alt} loading="lazy" decoding="async"/></a><figcaption>{diagram.caption} <a href={diagram.src} target="_blank" rel="noreferrer">図を拡大する ↗</a></figcaption></figure></section>
+   <section id="omoi-development" tabIndex={-1} className="omoi-chapter"><h2>担当・実装・検証</h2><div className="omoi-development">{project.detail.sections.slice(3).map(s=><section key={s.title}><div><p className="omoi-label">{s.eyebrow}</p><h3>{s.title}</h3></div><div><p>{s.body}</p>{s.points&&<ul>{s.points.map(point=><li key={point}>{point}</li>)}</ul>}</div></section>)}</div></section>
+   <section id="omoi-recognition" tabIndex={-1} className="omoi-chapter"><h2>受賞実績</h2>{awards.map(a=><div className="omoi-award" key={a.date+a.prize+a.project}><Trophy aria-hidden="true"/><div><p>{a.contest} / {a.date}</p><h3>{a.prize}</h3><p>{a.project}</p></div></div>)}</section>
+   <section id="omoi-technology" tabIndex={-1} className="omoi-chapter"><h2>チーム全体の使用技術</h2><ul className="omoi-stack">{project.stack.map(item=><li key={item}>{item}</li>)}</ul></section>
+   {project.link&&<section id="omoi-links" tabIndex={-1} className="omoi-chapter omoi-links"><div><h2>関連資料</h2></div><a className="case-button" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true"/></a></section>}
   </div>
-  <footer className="omoi-shell omoi-footer"><div><p className="omoi-label">MORE PROJECTS</p><h2>ほかの作品を見る。</h2></div><a href="#works" className="case-button">作品一覧へ<ArrowUpRight aria-hidden="true"/></a></footer>
+  <footer className="omoi-shell omoi-footer"><div><h2>ほかの作品を見る。</h2></div><a href="#works" className="case-button">作品一覧へ<ArrowUpRight aria-hidden="true"/></a></footer>
  </article>;
  return <article className={'case-page case-'+project.id}>
   <div className="case-top section-shell"><a className="case-back" href="#works"><ArrowLeft aria-hidden="true"/>作品一覧に戻る</a></div>
   <section className="case-hero" aria-labelledby="case-title"><div className="case-hero-inner section-shell">
-   <div className="case-hero-copy"><p className="case-kicker">SELECTED PROJECT / {project.id.toUpperCase()}</p>
+   <div className="case-hero-copy">
     <h1 id="case-title">{project.id==='perspective-ads'?<><span className="title-word">Perspective</span>{' '}<span className="title-word">Ads</span></>:project.title}</h1><p className="case-summary">{project.summary}</p>
     {recognition&&<div className="case-medal"><Trophy aria-hidden="true"/><div><small>{recognition.event}</small><strong>{recognition.prize}</strong></div></div>}
     {project.link&&!isPdf&&<a className="case-button" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true"/></a>}
@@ -79,41 +79,41 @@ export function ProjectDetailPage({project}:{project:Project}){
    {heroes.length>0?<div className={'case-hero-media'+(heroes.length>1?' two-images':'')}>{heroes.map((im,i)=><figure key={im.src} className={'case-hero-image image-'+i}><img src={im.src} alt={im.alt} fetchPriority={i===0?'high':'auto'}/>{im.caption&&<figcaption>{im.caption}</figcaption>}</figure>)}</div>:<div className="case-symbol" aria-hidden="true"><project.Icon/></div>}
   </div></section>
   <div className="case-body section-shell">
-   <section className="case-overview"><div><CaseHeading label="01 / OVERVIEW" title="概要"/><p>{project.detail.lead}</p>{project.role&&<div className="case-role"><small>担当</small><strong>{project.role}</strong></div>}</div>
+   <section className="case-overview"><div><CaseHeading title="概要"/><p>{project.detail.lead}</p>{project.role&&<div className="case-role"><small>担当</small><strong>{project.role}</strong></div>}</div>
     <dl className="case-facts">{project.detail.facts.map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
    </section>
    {project.id==='perspective-ads'&&<section className="case-presentation" aria-label="技育展2026 決勝大会の発表動画">
-    <CaseHeading label="PRESENTATION / GEEK EXHIBITION 2026" title="技育展2026 決勝大会の発表"/>
+    <CaseHeading title="技育展2026 決勝大会の発表"/>
     <div className="presentation-panel">
      <PresentationPlayer/>
      <div className="presentation-caption"><div><strong>INDO LAB / Perspective Ads</strong><p>公式配信アーカイブ・発表区間 2:25:57 – 2:28:57（約3分）</p></div><a className="case-button" href="https://www.youtube.com/watch?v=LirAmve0kX4&amp;t=8757s" target="_blank" rel="noreferrer">YouTubeで見る <ExternalLink aria-hidden="true"/></a></div>
     </div>
    </section>}
    {project.id==='vcl'&&<section className="case-presentation" aria-label="VCLの作品動画">
-    <CaseHeading label="VIDEO / VIRTUAL CHEMISTRY LAB" title="VCLの作品動画"/>
+    <CaseHeading title="VCLの作品動画"/>
     <div className="presentation-panel">
      <PresentationPlayer key="vcl-video" videoId="tIwCEH7rwcs" title="VCL / Virtual Chemistry Labの作品動画" fallbackImage={vclLab}/>
      <div className="presentation-caption"><div><strong>VCL / Virtual Chemistry Lab</strong><p>作品動画</p></div><a className="case-button" href="https://www.youtube.com/watch?v=tIwCEH7rwcs" target="_blank" rel="noreferrer">YouTubeで見る <ExternalLink aria-hidden="true"/></a></div>
     </div>
    </section>}
-   {project.id==='vcl'&&<section className="case-vcl-demo"><CaseHeading label="PROTOTYPE / INPUT TEST" title="Joy-Conと3D表示の連携検証"/><video controls playsInline preload="metadata" src={vclJoyconDemo} aria-label="Joy-Conの傾きに合わせて試験管の向きが変化する実機検証動画"/><p>Joy-Con Dashboardでの入力検証（約14秒）。</p></section>}
-   {gallery.length>0&&<section className="case-gallery-section"><CaseHeading label="02 / SCREENS" title="作品・主要画面"/><ProjectGallery key={project.id} images={gallery}/></section>}
+   {project.id==='vcl'&&<section className="case-vcl-demo"><CaseHeading title="Joy-Conと3D表示の連携検証"/><video controls playsInline preload="metadata" src={vclJoyconDemo} aria-label="Joy-Conの傾きに合わせて試験管の向きが変化する実機検証動画"/><p>Joy-Con Dashboardでの入力検証（約14秒）。</p></section>}
+   {gallery.length>0&&<section className="case-gallery-section"><CaseHeading title="作品・主要画面"/><ProjectGallery key={project.id} images={gallery}/></section>}
    {diagram&&<section className="case-architecture" aria-label="システム構成">
-    <CaseHeading label="SYSTEM OVERVIEW" title="システムの仕組み"/>
+    <CaseHeading title="システムの仕組み"/>
     <figure className="case-diagram">
       <a href={diagram.src} target="_blank" rel="noreferrer" aria-label={project.title+'の構成図を拡大表示（新しいタブ）'}><img src={diagram.src} alt={diagram.alt} width={1448} height={1086} loading="lazy" decoding="async"/></a>
       <figcaption><p>{diagram.caption}</p><a href={diagram.src} target="_blank" rel="noreferrer">図を拡大する <ExternalLink aria-hidden="true"/></a></figcaption>
     </figure>
    </section>}
-   <section className="case-process"><CaseHeading label="03 / DESIGN & DEVELOPMENT" title="制作のポイント"/><div className="case-process-list">{project.detail.sections.map((s,i)=><section className="case-process-card" key={s.title}><div className="case-step"><span>{String(i+1).padStart(2,'0')}</span><small>{s.eyebrow}</small></div><h3>{s.title}</h3><p>{s.body}</p>{s.points&&<ul>{s.points.map(point=><li key={point}>{point}</li>)}</ul>}{s.media&&<div className="case-process-media">{s.media.map(im=><figure key={im.src}><img src={im.src} alt={im.alt} loading="lazy"/>{im.caption&&<figcaption>{im.caption}</figcaption>}</figure>)}</div>}</section>)}</div></section>
-   {awards.length>0&&<section className="case-awards"><CaseHeading label="04 / RECOGNITION" title="受賞実績"/><div className="case-award-list">{awards.map(a=><article key={a.date+a.prize+a.project}><Trophy aria-hidden="true"/><div><small>{a.contest} / {a.date}</small><h3>{a.prize}</h3><p>{a.project}</p></div></article>)}</div></section>}
-   {project.stack.length>0&&<section className="case-tech"><CaseHeading label="05 / TECHNOLOGY" title={project.id==='omoi'?'チーム全体の使用技術':'使用技術'}/><ul className="case-tag-list">{project.stack.map(item=><li key={item}>{item}</li>)}</ul></section>}
-   {project.link&&<section className="case-related"><CaseHeading label="LINKS" title="関連資料"/>{isPdf&&<iframe src={project.link.href} title={project.title+'の発表資料'} loading="lazy"/>}<a className="case-button" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true"/></a></section>}
+   <section className="case-process"><CaseHeading title="制作のポイント"/><div className="case-process-list">{project.detail.sections.map((s,i)=><section className="case-process-card" key={s.title}><div className="case-step"><span>{String(i+1).padStart(2,'0')}</span><small>{s.eyebrow}</small></div><h3>{s.title}</h3><p>{s.body}</p>{s.points&&<ul>{s.points.map(point=><li key={point}>{point}</li>)}</ul>}{s.media&&<div className="case-process-media">{s.media.map(im=><figure key={im.src}><img src={im.src} alt={im.alt} loading="lazy"/>{im.caption&&<figcaption>{im.caption}</figcaption>}</figure>)}</div>}</section>)}</div></section>
+   {awards.length>0&&<section className="case-awards"><CaseHeading title="受賞実績"/><div className="case-award-list">{awards.map(a=><article key={a.date+a.prize+a.project}><Trophy aria-hidden="true"/><div><small>{a.contest} / {a.date}</small><h3>{a.prize}</h3><p>{a.project}</p></div></article>)}</div></section>}
+   {project.stack.length>0&&<section className="case-tech"><CaseHeading title={project.id==='omoi'?'チーム全体の使用技術':'使用技術'}/><ul className="case-tag-list">{project.stack.map(item=><li key={item}>{item}</li>)}</ul></section>}
+   {project.link&&<section className="case-related"><CaseHeading title="関連資料"/>{isPdf&&<iframe src={project.link.href} title={project.title+'の発表資料'} loading="lazy"/>}<a className="case-button" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true"/></a></section>}
   </div>
-  <footer className="case-footer"><div className="section-shell"><div><p className="eyebrow">MORE PROJECTS</p><h2>ほかの作品を見る。</h2></div><a href="#works" className="case-button">作品一覧へ<ArrowUpRight aria-hidden="true"/></a></div></footer>
+  <footer className="case-footer"><div className="section-shell"><div><h2>ほかの作品を見る。</h2></div><a href="#works" className="case-button">作品一覧へ<ArrowUpRight aria-hidden="true"/></a></div></footer>
  </article>;
 }
-function CaseHeading({label,title}:{label:string;title:string}){return <div className="case-heading"><p className="eyebrow">{label}</p><h2>{title}</h2></div>}
+function CaseHeading({title}:{title:string}){return <div className="case-heading"><h2>{title}</h2></div>}
 function ProjectGallery({images}:{images:ProjectImage[]}){
  const [index,setIndex]=useState(0);const active=images[index];
  return <div className="case-gallery"><figure className="case-main-shot"><img src={active.src} alt={active.alt} loading="lazy"/><figcaption>{active.caption??active.alt}</figcaption></figure>{images.length>1&&<div className="case-thumbnails" aria-label="表示する画像を切り替える">{images.map((im,i)=><button type="button" key={im.src+i} aria-pressed={index===i} aria-label={im.caption??im.alt} onClick={()=>setIndex(i)}><img src={im.src} alt="" loading="lazy"/><span>{im.caption??im.alt}</span></button>)}</div>}</div>;

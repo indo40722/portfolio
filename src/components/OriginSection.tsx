@@ -7,7 +7,6 @@ export function OriginSection() {
       <div className="section-shell">
         <div className="gallery-heading">
           <div>
-            <p className="eyebrow">03 / MY ORIGIN</p>
             <h2 id="origin-title">Origin<span>.</span></h2>
           </div>
         </div>

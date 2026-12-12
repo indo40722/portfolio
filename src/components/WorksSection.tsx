@@ -21,15 +21,6 @@ const visuals: Record<string, Visual> = {
 };
 const order=['perspective-ads','omoi','hoppy','vcl','stage-builder','t3-tea-bridge','data-award'];
 const projects=[...featuredProjects].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
-const category:Record<string,string>={
-  'perspective-ads':'INTERACTIVE ADVERTISING',
-  omoi:'AI × PHYSICAL OUTPUT',
-  hoppy:'COMMUNITY / WEB APP',
-  vcl:'INTERACTIVE LEARNING',
-  'stage-builder':'3D DESIGN TOOL',
-  't3-tea-bridge':'BUSINESS / WEB SERVICE',
-  'data-award':'DATA ANALYSIS',
-};
 const recognition:Record<string,{event:string;name:string}>={
   'perspective-ads':{event:'技育展2026',name:'SHIFT賞'},
   omoi:{event:'Tornado 2026',name:'NTTレゾナントテクノロジー賞'},
@@ -41,7 +32,7 @@ const recognition:Record<string,{event:string;name:string}>={
 export function WorksSection(){
   return <section id="works" className="gallery-section" aria-labelledby="works-title">
     <div className="section-shell">
-      <div className="gallery-heading"><div><p className="eyebrow">01 / SELECTED PROJECTS</p><h2 id="works-title">Works<span>.</span></h2></div><p>企画から設計、開発まで。<br/>課題を見つけ、形にしたプロダクト。</p></div>
+      <div className="gallery-heading"><div><h2 id="works-title">Works<span>.</span></h2></div><p>企画から設計、開発まで。<br/>課題を見つけ、形にしたプロダクト。</p></div>
       <div className="project-gallery">{projects.map(p=><Work key={p.id} project={p}/>)}</div>
     </div>
   </section>;
@@ -51,7 +42,7 @@ function Work({project}:{project:Project}){
   return <article className={'gallery-project project-'+project.id}>
     <a href={'#/works/'+project.id} className="gallery-card">
       <div className="gallery-copy">
-        <div className="gallery-meta"><span className="gallery-kicker">{category[project.id]??project.eyebrow}</span><span className="gallery-production">{project.production}</span></div>
+        <div className="gallery-meta"><span className="gallery-production">{project.production}</span></div>
         <h3>{project.id==='perspective-ads'?<><span className="title-word">Perspective</span>{' '}<span className="title-word">Ads</span></>:project.id==='vcl'?'VCL':project.title}</h3>
         {project.id==='vcl'&&<p className="gallery-subtitle">Virtual Chemistry Lab</p>}
         {project.id==='data-award'&&<span className="data-award-result">準優勝 <small>チーム受賞</small></span>}
