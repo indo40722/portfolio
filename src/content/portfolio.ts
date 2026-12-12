@@ -785,6 +785,7 @@ export const certificationGroups: CertificationGroup[] = [
       { name: 'AWS Certified AI Practitioner', status: '合格' },
       { name: 'Google Cloud Digital Leader', status: '合格' },
       { name: 'AZ-900: Microsoft Azure Fundamentals', status: '合格' },
+      { name: 'AI-901: Microsoft Azure AI Fundamentals', status: '合格' },
     ],
     Icon: BrainCircuit,
   },
