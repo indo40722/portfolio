@@ -49,6 +49,7 @@ export function ProjectDetailPage({project}:{project:Project}){
  const diagram=diagrams[project.id];
  const awards=awardItems.filter(a=>projectAwards[project.id]?.includes(a.project));
  const isPdf=project.link?.href.toLowerCase().endsWith('.pdf')??false;
+ if(project.id==='perspective-ads' && diagram) return <PerspectiveStory project={project} diagram={diagram} awards={awards}/>;
  if(project.id==='omoi' && diagram) return <article className="case-page case-omoi omoi-editorial">
   <div className="omoi-shell omoi-back"><a className="case-back" href="#works"><ArrowLeft aria-hidden="true"/>作品一覧に戻る</a></div>
   <header className="omoi-shell omoi-hero">
@@ -144,4 +145,49 @@ function PresentationPlayer({videoId='LirAmve0kX4',title='技育展2026決勝大
     <span className="presentation-play"><span aria-hidden="true">▶</span> 発表動画を再生</span>
    </button>}
  </div>;
+}
+
+/** Dedicated editorial case study. The shared site header and other projects are unchanged. */
+function PerspectiveStory({project,diagram,awards}:{project:Project;diagram:ProjectImage;awards:typeof awardItems}){
+ const [view,setView]=useState(0);
+ const gallery=project.gallery??[];
+ const jumpToExperience=()=>{const el=document.getElementById('pa-experience');el?.focus({preventScroll:true});el?.scrollIntoView({block:'start'});};
+ return <article className="case-page case-perspective-ads pa-story">
+  <div className="pa-shell pa-top"><a className="case-back" href="#works"><ArrowLeft aria-hidden="true"/>作品一覧に戻る</a><span>INDO LAB / CASE STUDY 2026</span></div>
+  <header className="pa-hero">
+   <div className="pa-shell pa-hero-grid">
+    <div className="pa-hero-copy"><p className="pa-kicker">PERSPECTIVE ADS / 2026</p><h1>街中の広告って、<br/>普段どれくらい<br/>見ていますか？</h1><p className="pa-hero-sub">一歩ずれると、広告の奥が見える。</p><button type="button" className="pa-action" onClick={jumpToExperience}>作品の仕組みを体験する <ArrowUpRight aria-hidden="true"/></button><p className="pa-honor"><Trophy aria-hidden="true"/> 技育展2026 決勝大会 / SHIFT賞受賞</p></div>
+    <figure className="pa-hero-visual"><img src={perspectiveCover} alt="商品広告が空間に並ぶPerspective Adsのコンセプトビジュアル" fetchPriority="high"/><figcaption>Perspective Ads — 作品コンセプト</figcaption></figure>
+   </div>
+  </header>
+  <section className="pa-shell pa-chapter pa-observation" aria-labelledby="pa-observation-title">
+   <div><p className="pa-kicker">01 / MY EXPERIENCE</p><h2 id="pa-observation-title">正直、僕自身、<br/>街中の広告を<br/><em>全然見ていませんでした。</em></h2><p>ほかの人はどうなんだろうと思い、大阪のなんばで通行人を観察しました。広告を見ずに通り過ぎる人が多いように感じました。</p></div>
+   <div className="pa-field"><span>FIELD OBSERVATION</span><strong>約1<span>時間</span></strong><p>大阪・なんばで通行人を観察</p><small>人数や割合は計測していません。</small><div className="pa-field-lines" aria-hidden="true"><i/><i/><i/><i/><i/></div></div>
+  </section>
+  <section className="pa-problem">
+   <div className="pa-shell pa-chapter pa-split"><div><p className="pa-kicker">02 / PROBLEM</p><h2>広告って、<br/><em>一方通行</em>じゃないか？</h2><p>見るだけじゃなく、自分から関われたら、もっと面白い。そう考えました。</p></div><div className="pa-oneway" role="img" aria-label="広告から見る人へ一方向に情報が流れるという問題意識"><div className="pa-sign">AD</div><div className="pa-arrows" aria-hidden="true">→ → →</div><svg viewBox="0 0 64 80" aria-hidden="true"><circle cx="32" cy="19" r="15" fill="currentColor"/><path d="M9 80V61a23 23 0 0 1 46 0v19Z" fill="currentColor"/></svg></div></div>
+  </section>
+  <section className="pa-shell pa-chapter pa-inspiration">
+   <div><p className="pa-kicker">03 / INSPIRATION</p><h2>自分から関われたら、<br/>もっと面白い。</h2><p>ヒントになったのは、シンガポールのマクドナルドの参加型広告。画面に向かって叫ぶと広告が反応し、アイスがもらえるというものです。</p><a className="pa-source" href="https://www.tiktok.com/@yukianggia/video/7138740136858193178" target="_blank" rel="noreferrer">先行事例の映像を見る（TikTok）<ExternalLink aria-hidden="true"/></a><small className="pa-note">映像出典：TikTok @yukianggia / McDonald's Singapore「Scream for Ice Cream」</small></div>
+   <div className="pa-barrier"><span className="pa-kicker">BUT...</span><h3>でも、街中で叫ぶのは、<br/>ハードルがある。</h3><ul>{['騒音','視線','勇気','恥ずかしさ'].map(x=><li key={x}>{x}</li>)}</ul><p>もっと自然な動きで参加できないか。</p></div>
+  </section>
+  <section className="pa-idea">
+   <div className="pa-shell pa-chapter pa-split"><div><p className="pa-kicker">04 / IDEA</p><h2>声も、タッチも、<br/>いらない。<br/>少し動くだけで<br/>参加できる。</h2><p>そこで開発したのが、Perspective Adsです。</p></div><div className="pa-brand"><strong>Perspective <em>Ads</em></strong><p>一歩ずれると、広告の奥が見える。</p><span className="pa-brand-line" aria-hidden="true"/></div></div>
+  </section>
+  <section id="pa-experience" tabIndex={-1} className="pa-shell pa-chapter pa-experience">
+   <div className="pa-experience-head"><div><p className="pa-kicker">05 / EXPERIENCE</p><h2>見る広告から、<br/><em>探す広告へ。</em></h2></div><p>正面では通常の広告。見る位置を変えると奥にある情報や特典を発見できます。スライダーを動かして仕組みを試してみてください。</p></div>
+   <div className="pa-demo"><div className="pa-demo-stage" aria-hidden="true"><div className="pa-demo-grid"/><div className="pa-demo-back" style={{transform:'translateX('+(-view*0.12)+'px)'}}><small>DISCOVER</small><strong>隠れた<br/>情報・特典</strong><span>✦</span></div><div className="pa-demo-front" style={{transform:'translateX('+(-view*1.05)+'px)'}}><span>PERSPECTIVE</span><strong>AD</strong><small>一歩ずれると、広告の奥が見える。</small></div></div><div className="pa-demo-controls"><label htmlFor="pa-view">見る位置を変える</label><input id="pa-view" type="range" min="-100" max="100" value={view} onChange={e=>setView(Number(e.target.value))}/><div className="pa-demo-labels"><span>左から見る</span><button type="button" onClick={()=>setView(0)}>正面に戻す</button><span>右から見る</span></div><p aria-live="polite">{Math.abs(view)>45?'奥の情報が見えてきました。':'正面からは広告が見えています。'}</p><small>仕組みを説明するための簡易体験。実際の作品はWebカメラで顔の位置を推定します。特典の発行は行いません。</small></div></div>
+   <div className="pa-metadata"><div><p className="pa-kicker">PROJECT OVERVIEW</p><p>{project.detail.lead}</p><strong>{project.role}</strong></div><dl>{project.detail.facts.map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl></div>
+  </section>
+  <section className="pa-system"><div className="pa-shell pa-chapter"><p className="pa-kicker">06 / SYSTEM</p><h2>人の動きが、広告を変える。</h2><p>顔の位置や大きさを検出し、見る人の位置に応じて広告を変化させます。</p><ol className="pa-flow">{[['01','カメラ入力','Webカメラで顔の動きを取得'],['02','位置推定','顔の位置・大きさを検出'],['03','広告の表示','視点に応じて見え方を変える']].map(([n,t,d])=><li key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  <div className="pa-system-detail"><figure><a href={diagram.src} target="_blank" rel="noreferrer" aria-label="試作の構成図を拡大表示"><img src={diagram.src} alt={diagram.alt} loading="lazy" decoding="async"/></a><figcaption>試作の構成図（拡大表示可能）。探索行動の発生や効果比較は今後の検証課題です。</figcaption></figure><div><h3>使用技術・実装構成</h3><p>ポートフォリオ掲載の試作構成</p><ul className="pa-tech">{project.stack.map(t=><li key={t}>{t}</li>)}</ul><p>決勝発表資料で紹介したブラウザ構成</p><ul className="pa-tech">{['React','MediaPipe','Web Worker','Supabase','Vercel','PWA'].map(t=><li key={t}>{t}</li>)}</ul><a className="pa-source" href="https://github.com/indo40722/Perspective-Ads" target="_blank" rel="noreferrer">作品リポジトリ <ExternalLink aria-hidden="true"/></a></div></div></div></section>
+  <section className="pa-shell pa-chapter pa-management"><p className="pa-kicker">07 / DEVELOPMENT</p><h2>広告の制作から、公開まで。</h2><p>広告の画像・文章、QR特典の出現確率を管理画面から設定できる構成にしました。</p>{gallery.length>0&&<div className="pa-real-gallery">{gallery.map(im=><figure key={im.src}><a href={im.src} target="_blank" rel="noreferrer" aria-label={(im.caption??im.alt)+'を拡大表示'}><img src={im.src} alt={im.alt} loading="lazy" decoding="async"/></a><figcaption>{im.caption??im.alt}</figcaption></figure>)}</div>}
+  <div className="pa-development"><h3>制作のポイント</h3>{project.detail.sections.map((s,i)=><div className="pa-dev-row" key={s.title}><span>0{i+1}</span><div><small>{s.eyebrow}</small><h4>{s.title}</h4><p>{s.body}</p></div></div>)}</div>
+  <div className="pa-validation"><h3>複数人を想定した動作確認</h3><p>決勝発表では、3人がほぼ同じ距離にいる場面での共通表示や、誰かが近づく場面での表示切り替え、顔の遮蔽などを取り上げました。動作確認はAI生成の人物動画7本を入力して行ったもので、実際の通行人・実カメラによる効果検証ではありません。発表で使用した検出枠付き映像は説明用です。</p></div>
+  </section>
+  <section className="pa-future"><div className="pa-shell pa-chapter"><p className="pa-kicker">08 / POSSIBILITY</p><p className="pa-future-question">今日は何か、隠れているかも。</p><h2>広告を自分から覗く、<br/><em>新しい習慣。</em></h2><p>ゲームのログインボーナスをヒントに、街中でも「今日は何か隠れているかも」と、つい広告を覗いてしまう体験を目指しています。広告で同様の習慣が生まれるかは、今後の検証課題です。</p><p className="pa-closing">普通に見ても伝わる。<br/>気になれば、新しい発見がある。</p><a className="pa-source" href="https://business.mistplay.com/resources/global-mobile-gaming-market-trends" target="_blank" rel="noreferrer">着想の参考：Mistplayのモバイルゲーム調査 <ExternalLink aria-hidden="true"/></a></div></section>
+  <section className="pa-shell pa-chapter pa-presentation" aria-label="技育展2026 決勝大会の発表動画"><p className="pa-kicker">09 / PRESENTATION &amp; AWARD</p><h2>技育展2026 決勝大会</h2><div className="presentation-panel"><PresentationPlayer/><div className="presentation-caption"><div><strong>INDO LAB / Perspective Ads</strong><p>公式配信アーカイブ・発表区間 2:25:57 – 2:28:57（約3分）</p></div><a className="case-button" href="https://www.youtube.com/watch?v=LirAmve0kX4&amp;t=8757s" target="_blank" rel="noreferrer">YouTubeで見る <ExternalLink aria-hidden="true"/></a></div></div>
+  {awards.map(a=><div key={a.date+a.prize+a.project} className="pa-award"><Trophy aria-hidden="true"/><div><p>{a.contest} / {a.date}</p><h3>{a.prize}</h3><span>{a.project}</span></div></div>)}</section>
+  <footer className="pa-footer"><div className="pa-shell"><div><p className="pa-kicker">NEXT PROJECT</p><h2>ほかの作品を見る。</h2></div><a href="#works" className="pa-action">作品一覧へ <ArrowUpRight aria-hidden="true"/></a></div></footer>
+ </article>;
 }
