@@ -20,8 +20,11 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium webkit
       - name: Capture desktop and mobile, test interactions
+        env:
+          VITE_BASE_PATH: /portfolio/
         run: |
           npm run preview -- --port 4173 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/portfolio/ >/dev/null && break; sleep 1; done
           node scripts/check-perspective-editorial.mjs
       - name: Preserve screenshots
         if: always()
