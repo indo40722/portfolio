@@ -1,0 +1,40 @@
+name: VCL case study preview
+on:
+  push:
+    branches: ['design/vcl-case-study']
+  pull_request:
+    paths:
+      - 'src/components/VclStory.tsx'
+      - 'src/components/vcl-story.css'
+      - 'src/components/ProjectDetailPage.tsx'
+      - 'scripts/check-vcl-story.mjs'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+        env:
+          VITE_BASE_PATH: /portfolio/
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Test VCL desktop and mobile interactions
+        env:
+          VITE_BASE_PATH: /portfolio/
+        run: |
+          npm run preview -- --port 4173 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/portfolio/ >/dev/null && break; sleep 1; done
+          node scripts/check-vcl-story.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vcl-preview
+          path: vcl-preview/
