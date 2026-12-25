@@ -1,5 +1,5 @@
 /* Hoppy only. Keep the common portfolio shell and every other case page unchanged. */
-.hoppy-story {
+.case-page.hoppy-story {
   --hp-paper: #faf8f4;
   --hp-ink: #252522;
   --hp-muted: #5e5c57;
