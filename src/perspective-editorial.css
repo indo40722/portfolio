@@ -1,6 +1,6 @@
 /* Perspective Ads: experience-first editorial layout. Only this project is affected. */
 .pa-story{--pa-paper:#f2eee6;--pa-ink:#20201f;--pa-orange:#ee5416;--pa-red:#a6380d}
-.pa-story .pa-shell{width:min(calc(100% - 72px),1520px)}
+.pa-story .pa-shell{width:min(calc(100% - 72px),1740px)}
 .pa-story .pa-chapter{padding-block:clamp(64px,7vw,120px)}
 .pa-story h2{font-size:clamp(30px,3.4vw,60px)}
 .pa-story .pa-kicker{font-size:12px;letter-spacing:.13em}
