@@ -1,5 +1,5 @@
-import vclJoyconDemo from '../assets/vcl-joycon-demo.mp4?url';
 import './omoi-prototype.css';
+import { VclStory } from './VclStory';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, ExternalLink, Trophy } from 'lucide-react';
 import { awardItems, type Project, type ProjectImage } from '../content/portfolio';
@@ -52,6 +52,7 @@ export function ProjectDetailPage({project}:{project:Project}){
  const awards=awardItems.filter(a=>projectAwards[project.id]?.includes(a.project));
  const isPdf=project.link?.href.toLowerCase().endsWith('.pdf')??false;
  if(project.id==='perspective-ads' && diagram) return <PerspectiveStory project={project} diagram={diagram} awards={awards}/>;
+ if(project.id==='vcl') return <VclStory project={project} awards={awards} presentation={<PresentationPlayer key="vcl-video" videoId="tIwCEH7rwcs" title="VCL / Virtual Chemistry Labの作品動画" fallbackImage={vclLab}/>}/>;
  if(project.id==='omoi' && diagram) return <OmoiStory project={project} diagram={diagram} awards={awards} hero={heroes[0]}/>;
  return <article className={'case-page case-'+project.id}>
   <div className="case-top section-shell"><a className="case-back" href="#works"><ArrowLeft aria-hidden="true"/>作品一覧に戻る</a></div>
@@ -74,14 +75,6 @@ export function ProjectDetailPage({project}:{project:Project}){
      <div className="presentation-caption"><div><strong>INDO LAB / Perspective Ads</strong><p>公式配信アーカイブ・発表区間 2:25:57 – 2:28:57（約3分）</p></div><a className="case-button" href="https://www.youtube.com/watch?v=LirAmve0kX4&amp;t=8757s" target="_blank" rel="noreferrer">YouTubeで見る <ExternalLink aria-hidden="true"/></a></div>
     </div>
    </section>}
-   {project.id==='vcl'&&<section className="case-presentation" aria-label="VCLの作品動画">
-    <CaseHeading title="VCLの作品動画"/>
-    <div className="presentation-panel">
-     <PresentationPlayer key="vcl-video" videoId="tIwCEH7rwcs" title="VCL / Virtual Chemistry Labの作品動画" fallbackImage={vclLab}/>
-     <div className="presentation-caption"><div><strong>VCL / Virtual Chemistry Lab</strong><p>作品動画</p></div><a className="case-button" href="https://www.youtube.com/watch?v=tIwCEH7rwcs" target="_blank" rel="noreferrer">YouTubeで見る <ExternalLink aria-hidden="true"/></a></div>
-    </div>
-   </section>}
-   {project.id==='vcl'&&<section className="case-vcl-demo"><CaseHeading title="Joy-Conと3D表示の連携検証"/><video controls playsInline preload="metadata" src={vclJoyconDemo} aria-label="Joy-Conの傾きに合わせて試験管の向きが変化する実機検証動画"/><p>Joy-Con Dashboardでの入力検証（約14秒）。</p></section>}
    {gallery.length>0&&<section className="case-gallery-section"><CaseHeading title="作品・主要画面"/><ProjectGallery key={project.id} images={gallery}/></section>}
    {diagram&&<section className="case-architecture" aria-label="システム構成">
     <CaseHeading title="システムの仕組み"/>
