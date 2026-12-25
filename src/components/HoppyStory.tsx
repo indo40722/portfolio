@@ -19,7 +19,7 @@ const sections = [
 
 const screens = [
   { src: community, width: 1920, height: 1080, alt: 'Hoppyの体験投稿詳細。写真、いいね、コメントを表示', label: '体験投稿', caption: '経験者の投稿から道具の使い方や体験を知る。' },
-  { src: questions, width: 1887, height: 1311, alt: 'HoppyのQ&A画面資料。質問、回答、回答入力欄', label: 'Q&A', caption: '趣味や道具の疑問を相談できる質問・回答画面の資料。' },
+  { src: questions, width: 1981, height: 1376, alt: 'HoppyのQ&A画面資料。質問、回答、回答入力欄', label: 'Q&A', caption: '趣味や道具の疑問を相談できる質問・回答画面の資料。' },
   { src: profile, width: 1920, height: 1080, alt: 'Hoppyのプロフィール。公開中の商品、投稿、フォロー状態', label: 'プロフィール', caption: '利用者の出品商品や公開投稿をまとめて確認する。' },
   { src: listing, width: 1920, height: 1080, alt: 'Hoppyの出品確認。商品画像、レンタル価格、購入価格、商品説明', label: '出品確認', caption: '登録する商品情報を確認するチーム制作の画面。' },
   { src: overview, width: 1200, height: 675, alt: 'Hoppyの概要資料。レンタル、検索・出品、コミュニティの3つの機能', label: 'サービス概要', caption: '制作時の発表資料。チーム全体のサービス構成。' },
@@ -157,7 +157,7 @@ export function HoppyStory({ project }: { project: Project }) {
           <ChapterTitle number="06" label="RESULT" title="受賞・使用技術・関連資料" />
           {awards.map(award => <div className="hoppy-result-award" key={award.date + award.prize}><strong>{award.prize}</strong><div><h3>{award.contest}</h3><p>{award.date} / チーム受賞</p></div><Trophy aria-hidden="true" /></div>)}
           <div className="hoppy-tech"><h3>チーム全体の使用技術</h3><ul>{technology.map(item => <li key={item}>{item}</li>)}</ul></div>
-          {project.link && <div className="hoppy-resource"><div><h3>Lessons Learned / 発表資料</h3><p>制作時の計画、成果、振り返りをまとめた資料。</p></div><a className="hoppy-action" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true" /></a></div>}
+          {project.link && <div className="hoppy-resource"><div><h3>Hoppyの発表資料</h3><p>企画・制作時の発表資料。</p></div><a className="hoppy-action" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true" /></a></div>}
         </section>
         <footer className="hoppy-footer"><h2>ほかの作品を見る。</h2><a className="hoppy-action hoppy-action-dark" href="#works">作品一覧へ<ArrowUpRight aria-hidden="true" /></a></footer>
       </div>
