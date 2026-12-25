@@ -185,7 +185,7 @@ function OmoiStory({project,diagram,awards,hero}:{project:Project;diagram:Projec
    <div className="omoi-hero-copy">
     <p className="omoi-label">{project.production.toUpperCase()} / TORNADO 2026</p>
     <h1>{project.title}</h1>
-    <p className="omoi-catch">一枚の写真を飾るのではなく、<br className="omoi-desktop-break"/>一つの思い出を飾る。</p>
+    <p className="omoi-catch"><span>一枚の写真を飾るのではなく、</span><span>一つの思い出を飾る。</span></p>
     <p className="omoi-english">{facts.find(f=>f.label==='名称')?.value}</p>
     <p className="omoi-lead">{project.summary}</p>
     {project.link&&<a className="case-button" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true"/></a>}
