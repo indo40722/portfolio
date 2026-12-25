@@ -1,4 +1,5 @@
 import './omoi-prototype.css';
+import { HoppyStory } from './HoppyStory';
 import { VclStory } from './VclStory';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, ExternalLink, Trophy } from 'lucide-react';
@@ -51,6 +52,7 @@ export function ProjectDetailPage({project}:{project:Project}){
  const diagram=diagrams[project.id];
  const awards=awardItems.filter(a=>projectAwards[project.id]?.includes(a.project));
  const isPdf=project.link?.href.toLowerCase().endsWith('.pdf')??false;
+ if(project.id==='hoppy') return <HoppyStory project={project}/>;
  if(project.id==='perspective-ads' && diagram) return <PerspectiveStory project={project} diagram={diagram} awards={awards}/>;
  if(project.id==='vcl') return <VclStory project={project} awards={awards} presentation={<PresentationPlayer key="vcl-video" videoId="tIwCEH7rwcs" title="VCL / Virtual Chemistry Labの作品動画" fallbackImage={vclLab}/>}/>;
  if(project.id==='omoi' && diagram) return <OmoiStory project={project} diagram={diagram} awards={awards} hero={heroes[0]}/>;
