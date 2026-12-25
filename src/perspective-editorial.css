@@ -1,0 +1,116 @@
+/* Perspective Ads: experience-first editorial layout. Only this project is affected. */
+.pa-story{--pa-paper:#f2eee6;--pa-ink:#20201f;--pa-orange:#ee5416;--pa-red:#a6380d}
+.pa-story .pa-shell{width:min(calc(100% - 72px),1740px)}
+.pa-story .pa-chapter{padding-block:clamp(64px,7vw,120px)}
+.pa-story h2{font-size:clamp(30px,3.4vw,60px)}
+.pa-story .pa-kicker{font-size:12px;letter-spacing:.13em}
+.pa-story .pa-experience-hero{background:#1c1c1b}
+.pa-story .pa-experience-hero::before,.pa-story .pa-experience-hero::after{display:none}
+.pa-story .pa-hero-grid{display:block;min-height:0;padding-block:clamp(44px,6vw,90px)}
+.pa-story .pa-hero-copy{text-align:center;margin:0 auto 32px;max-width:1120px}
+.pa-story .pa-hero-copy h1{font-size:clamp(39px,8.2vw,122px);line-height:.99;letter-spacing:-.075em;overflow-wrap:normal;word-break:normal}
+.pa-story .pa-hero-copy h1 .pa-title-dot{display:inline;color:#ff763f;white-space:normal}
+.pa-story .pa-hero-sub{font-size:clamp(19px,2.5vw,36px);font-weight:750;margin:22px 0 0!important;line-height:1.4}
+.pa-story .pa-hero-description{max-width:48ch;margin:12px auto 0;color:#dedbd5;font-size:16px}
+.pa-story .pa-hero-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px;margin-top:22px}
+.pa-story .pa-hero-actions .pa-honor{margin:0;color:#e7e2d8}
+.pa-story .pa-hero-actions .pa-action{background:#f5efe6;color:#222;padding:12px 18px;font-size:14px}
+.pa-story .pa-hero-experience{max-width:1180px;margin:auto;scroll-margin-top:100px}
+.pa-story .pa-hero-experience:focus-visible{outline:2px solid #ff8450;outline-offset:5px}
+.pa-story .pa-hero-experience .pa-demo{display:block;border:1px solid #66605a;background:#252422}
+.pa-story .pa-hero-experience .pa-demo-stage{height:clamp(340px,43vw,570px);background:radial-gradient(ellipse at 50% 45%,#65574c,#292725 75%);perspective:1000px}
+.pa-story .pa-hero-experience .pa-demo-grid{background:repeating-linear-gradient(90deg,#fff2 0 1px,transparent 1px 60px),repeating-linear-gradient(0deg,#fff2 0 1px,transparent 1px 60px)}
+.pa-story .pa-hero-experience .pa-demo-front,.pa-story .pa-hero-experience .pa-demo-back{width:min(48%,480px);left:50%;margin-left:max(-24%,-240px);top:7%;height:86%;box-shadow:16px 24px 36px #0009;border:1px solid #c5b8aa}
+.pa-story .pa-hero-experience .pa-demo-front img{object-position:center}
+.pa-story .pa-hero-experience .pa-demo-controls{max-width:900px;margin:auto;padding:22px clamp(18px,4vw,58px) 26px;color:#f1eee6;text-align:center}
+.pa-story .pa-hero-experience .pa-demo-controls label{font-size:15px;margin-bottom:10px}
+.pa-story .pa-hero-experience .pa-demo-controls input{accent-color:#ff7840}
+.pa-story .pa-hero-experience .pa-demo-labels button{color:#f1eee6;border-color:#8a8179}
+.pa-story .pa-hero-experience .pa-demo-controls>p{min-height:0;font-size:15px;margin-top:14px}
+.pa-story .pa-hero-experience .pa-demo-controls>small{color:#c6c0b7;font-weight:400}
+.pa-story .pa-project-intro{padding-block:36px;border-bottom:1px solid #cbc5ba}
+.pa-story .pa-project-intro .pa-metadata{margin:0;padding:0;border:0;align-items:start}
+.pa-story .pa-observation{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);grid-template-areas:"photo copy" "photo metric";gap:24px 56px;align-items:start;border-bottom:1px solid #cbc5ba}
+.pa-story .pa-observation-copy{grid-area:copy;grid-column:auto}
+.pa-story .pa-observation-copy h2{font-size:clamp(28px,3vw,50px)}
+.pa-story .pa-field-photo{grid-area:photo;aspect-ratio:5/4;align-self:stretch;border-radius:0}
+.pa-story .pa-field{grid-area:metric;border-top:1px solid #aaa397;padding:16px 0}
+.pa-story .pa-field strong{font-size:clamp(58px,6vw,98px);margin:14px 0}
+.pa-story .pa-problem{background:var(--pa-paper);color:var(--pa-ink);border-bottom:1px solid #cbc5ba}
+.pa-story .pa-problem .pa-kicker,.pa-story .pa-problem em{color:var(--pa-red)}
+.pa-story .pa-problem-inner{text-align:center;padding-block:clamp(46px,5vw,82px)}
+.pa-story .pa-problem h2{font-size:clamp(30px,4vw,64px);text-align:center}
+.pa-story .pa-sign{border-color:#242423}
+.pa-story .pa-arrows{color:var(--pa-red)}
+.pa-story .pa-inspiration-title{max-width:820px;text-align:center;margin:0 auto 36px}
+.pa-story .pa-barrier{border-top:1px solid #aaa397}
+.pa-story .pa-idea{background:#eee7db}
+.pa-story .pa-idea::before{display:none}
+.pa-story .pa-idea-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px)}
+.pa-story .pa-idea-grid>div:first-child{grid-column:2;grid-row:1}
+.pa-story .pa-idea-art{grid-column:1;grid-row:1}
+.pa-story .pa-idea h2{font-size:clamp(32px,4vw,65px)}
+.pa-story .pa-idea-layer{box-shadow:10px 18px 28px #211a1233}
+.pa-story .pa-system{text-align:center}
+.pa-story .pa-system .pa-flow{max-width:1120px;margin:45px auto;gap:24px;text-align:left}
+.pa-story .pa-flow li{border-top:1px solid #77716a}
+.pa-story .pa-flow-illustration{display:block;width:100%;height:clamp(90px,12vw,160px);margin-top:16px;color:#eae5dc}
+.pa-story .pa-flow-accent{stroke:#ff8450}
+.pa-story .pa-system-detail{text-align:left;align-items:start;border-top:1px solid #66615b;padding-top:32px}
+.pa-story .pa-architecture-notes p{max-width:44ch}
+.pa-story .pa-management>h2,.pa-story .pa-management>.pa-kicker,.pa-story .pa-management>p{text-align:center}
+.pa-story .pa-management>p{max-width:64ch;margin-inline:auto}
+.pa-story .pa-real-gallery{gap:24px;margin-top:40px}
+.pa-story .pa-real-gallery a{border:0;padding:0}
+.pa-story .pa-future-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.pa-story .pa-future-grid>div:first-child{grid-column:2;grid-row:1}
+.pa-story .pa-future-photo{grid-column:1;grid-row:1;transform:none;box-shadow:none;border:0;aspect-ratio:5/4}
+.pa-story .pa-presentation>h2,.pa-story .pa-presentation>.pa-kicker{text-align:center}
+.pa-story .pa-award{background:#eee7db;color:#242423;border-top:3px solid var(--pa-orange)}
+@media(max-width:1000px){.pa-story .pa-observation{gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pa-story .pa-hero-copy h1{font-size:clamp(39px,8.2vw,82px)}}
+@media(max-width:760px){
+ .pa-story .pa-shell{width:calc(100% - 36px)}
+ .pa-story .pa-chapter{padding-block:48px}
+ .pa-story .pa-hero-grid{padding-block:36px}
+ .pa-story .pa-hero-copy h1{font-size:clamp(34px,8.5vw,60px);letter-spacing:-.06em}
+ .pa-story .pa-hero-description{font-size:14px}
+ .pa-story .pa-hero-actions{gap:14px}
+ .pa-story .pa-hero-experience .pa-demo-stage{height:clamp(270px,78vw,420px)}
+ .pa-story .pa-hero-experience .pa-demo-front,.pa-story .pa-hero-experience .pa-demo-back{width:57%;margin-left:-28.5%}
+ .pa-story .pa-hero-experience .pa-demo-controls{padding:18px 14px}
+ .pa-story .pa-hero-experience .pa-demo-controls label{font-size:13px}
+ .pa-story .pa-hero-experience .pa-demo-labels{font-size:11px}
+ .pa-story .pa-project-intro{padding-block:28px}
+ .pa-story .pa-observation{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "photo" "metric";gap:22px}
+ .pa-story .pa-field-photo{aspect-ratio:4/3}
+ .pa-story .pa-inspiration-title{margin-bottom:24px}
+ .pa-story .pa-idea-grid,.pa-story .pa-future-grid{display:flex;flex-direction:column;align-items:stretch;gap:24px}
+ .pa-story .pa-idea-art{width:100%}
+ .pa-story .pa-system .pa-flow{gap:12px;margin:28px 0}
+ .pa-story .pa-flow-illustration{height:80px}
+ .pa-story .pa-future-photo{min-height:220px;aspect-ratio:4/3}
+}
+@media(max-width:360px){.pa-story .pa-shell{width:calc(100% - 28px)}.pa-story .pa-hero-copy h1{font-size:32px}.pa-story .pa-system .pa-flow{grid-template-columns:1fr}.pa-story .pa-flow-illustration{height:100px}}
+
+/* Keep the first interaction close to the first screen, rather than making visitors scroll through a title card. */
+.pa-story .pa-hero-grid{padding-block:clamp(28px,3vw,48px)}
+.pa-story .pa-hero-copy{margin-bottom:20px}
+.pa-story .pa-hero-copy .pa-kicker{margin-bottom:12px}
+.pa-story .pa-hero-copy h1{font-size:clamp(39px,6.6vw,108px)}
+.pa-story .pa-hero-sub{margin-top:14px!important;font-size:clamp(19px,2.1vw,30px)}
+.pa-story .pa-hero-description{margin-top:8px}
+.pa-story .pa-hero-actions{margin-top:14px}
+.pa-story .pa-hero-experience .pa-demo-stage{height:clamp(300px,27vw,430px)}
+.pa-story .pa-hero-experience .pa-demo-front,.pa-story .pa-hero-experience .pa-demo-back{width:min(42%,400px);margin-left:max(-21%,-200px)}
+.pa-story .pa-hero-experience .pa-demo-controls{padding-block:14px 18px}
+.pa-story .pa-hero-experience .pa-demo-controls label{margin-bottom:4px}
+.pa-story .pa-hero-experience .pa-demo-controls>p{margin-top:8px}
+@media(max-width:760px){
+ .pa-story .pa-hero-grid{padding-block:25px}
+ .pa-story .pa-hero-copy h1{font-size:clamp(34px,8.5vw,60px)}
+ .pa-story .pa-hero-copy .pa-kicker{margin-bottom:10px}
+ .pa-story .pa-hero-actions{gap:8px 14px}
+ .pa-story .pa-hero-experience .pa-demo-stage{height:clamp(250px,68vw,360px)}
+ .pa-story .pa-hero-experience .pa-demo-front,.pa-story .pa-hero-experience .pa-demo-back{width:57%;margin-left:-28.5%}
+}
+@media(max-width:360px){.pa-story .pa-hero-copy h1{font-size:32px}}
