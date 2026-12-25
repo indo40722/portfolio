@@ -1,7 +1,7 @@
 name: Prototype build and browser checks
 on:
   push:
-    branches: ['design/omoi-case-study-prototype']
+    branches: ['design/omoi-case-study-prototype', 'design/omoi-v06-editorial']
 permissions:
   contents: read
 jobs:
@@ -31,10 +31,21 @@ jobs:
             page.on('pageerror',e=>errors.push(e.message));
             await page.goto('http://127.0.0.1:4173/#/works/omoi',{waitUntil:'networkidle'});
             await page.locator('.omoi-editorial').waitFor();
+            if (!(await page.getByRole('heading',{name:'omoi',exact:true}).isVisible())) throw Error('Missing project title');
+            if (!(await page.locator('.omoi-catch').isVisible())) throw Error('Missing concept');
+            if (await page.locator('.omoi-stack li').count()!==11) throw Error('Missing technology items');
+            if (await page.locator('.omoi-experience-grid figure').count()!==4) throw Error('Missing gallery assets');
+            if (await page.locator('.omoi-points li').count()!==4) throw Error('Missing implementation points');
+            if (await page.locator('.omoi-award').count()!==1) throw Error('Missing award');
+            if (await page.locator('.omoi-links a').getAttribute('href')!=='https://omoi-506412.web.app/') throw Error('Missing demo link');
             await page.locator('.omoi-editorial img').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode();}});
             await page.screenshot({path:'screenshots/'+name+'.png',fullPage:true});
-            await page.getByRole('button',{name:'体験設計',exact:true}).click();
-            if(await page.locator('#omoi-experience').evaluate(el=>document.activeElement!==el))throw Error('TOC focus failed');
+            for (const [name,id] of [['概要','overview'],['体験設計','experience'],['システム','system'],['担当・実装','development'],['受賞','recognition'],['技術','technology'],['デモ','links']]){
+              await page.getByRole('button',{name,exact:true}).click();
+              if(await page.locator('#omoi-'+id).evaluate(el=>document.activeElement!==el))throw Error('TOC focus failed: '+name);
+            }
+            await page.emulateMedia({reducedMotion:'reduce'});
+            if(await page.locator('.omoi-shot a').first().evaluate(el=>getComputedStyle(el).transitionDuration)!=='0s')throw Error('Reduced motion failed');
             if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Horizontal overflow '+name);
             if(errors.length)throw Error(errors.join('\n'));
             console.log(name+' passed');
