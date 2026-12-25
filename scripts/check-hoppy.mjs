@@ -1,0 +1,59 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+const base = 'http://127.0.0.1:4173/portfolio/';
+await mkdir('hoppy-check', {recursive:true});
+const browser = await chromium.launch();
+try {
+  for (const width of [320,390,768,1440]) {
+    const page = await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce',isMobile:width<500,hasTouch:width<500});
+    const errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.goto(base+'#/works/hoppy',{waitUntil:'domcontentloaded'});
+    await page.locator('.hoppy-story').waitFor();
+    await page.evaluate(()=>document.fonts.ready);
+    assert.equal(await page.locator('.hoppy-story h1').textContent(),'Hoppy');
+    assert.equal(await page.locator('.hoppy-story .hoppy-shot').count(),5);
+    assert.equal(await page.locator('.hoppy-story .hoppy-chapter').count(),6);
+    await page.locator('.hoppy-story img').evaluateAll(async images=>{
+      await Promise.all(images.map(img=>{img.loading='eager';return img.decode()}));
+      if(images.some(img=>!img.naturalWidth)) throw Error('Image decode failed');
+    });
+    const geom=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,images:[...document.querySelectorAll('.hoppy-story img')].map(img=>({src:img.getAttribute('src'),width:img.naturalWidth,height:img.naturalHeight,rendered:img.getBoundingClientRect().width}))}));
+    assert(geom.scroll<=geom.viewport+1,JSON.stringify(geom));
+    for(const img of geom.images) assert(img.rendered<=geom.viewport,JSON.stringify(img));
+    const pdf=await page.locator('.hoppy-resource a').getAttribute('href');
+    assert(pdf?.endsWith('.pdf'));
+    const response=await page.request.get(new URL(pdf,base).href,{headers:{Range:'bytes=0-1023'}});
+    assert(response.ok(),'PDF request failed: '+response.status());
+    assert((await response.body()).subarray(0,5).toString()==='%PDF-','PDF signature missing');
+    if(width===1440||width===390) {
+      await page.screenshot({path:'hoppy-check/'+width+'-hero.png'});
+      await page.screenshot({path:'hoppy-check/'+width+'-full.png',fullPage:true});
+    }
+    for(const [index,id] of ['background','experience','role','engineering','lessons','result'].entries()){
+      const button=page.locator('.hoppy-index button').nth(index);
+      await button.focus();
+      await page.keyboard.press('Enter');
+      const section=page.locator('#hoppy-'+id);
+      assert(await section.evaluate(el=>document.activeElement===el),'TOC focus failed '+id);
+      assert(await section.evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.top<innerHeight}),'TOC scroll failed '+id);
+      if(width===1440||width===390) await page.screenshot({path:'hoppy-check/'+width+'-'+id+'.png'});
+    }
+    for(const a of await page.locator('.hoppy-shot a').all()){
+      const href=await a.getAttribute('href');
+      assert(href);
+      const result=await page.request.get(new URL(href,base).href);
+      assert(result.ok()&&result.headers()['content-type'].includes('image/'),'Image link failed '+href);
+    }
+    await page.locator('.hoppy-footer a').click();
+    await page.locator('#works').waitFor();
+    await page.goto(base+'#/works/perspective-ads');
+    await page.locator('.pa-story').waitFor();
+    await page.goto(base+'#/works/omoi');
+    await page.locator('.omoi-editorial').waitFor();
+    assert.deepEqual(errors,[]);
+    console.log('PASS',width,JSON.stringify(geom));
+    await page.close();
+  }
+} finally { await browser.close(); }
