@@ -282,3 +282,8 @@
   .vcl-approved .vcl-prototypes-title .vcl-type-image,.vcl-approved .vcl-learning-title .vcl-type-image {margin-left:auto;}
   .vcl-approved .vcl-limit-title.vcl-type-title {width:190px;max-width:100%;align-self:flex-start;}
 }
+
+/* Keep the approved blue handwritten notes above the overlapping photo edges. */
+@container (min-width:1000px) {
+  .vcl-approved .vcl-type-note {z-index:2;pointer-events:none;}
+}
