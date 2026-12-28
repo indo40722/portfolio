@@ -252,3 +252,9 @@
 .vcl-approved .vcl-hero-photo img {
   clip-path:polygon(0 80%,3% 77%,8% 73%,13% 73%,16% 68%,17% 47%,18% 26%,19% 15%,21% 10%,25% 8%,52% 4%,81% 0%,86% 1%,91% 4%,96% 10%,99% 19%,100% 30%,100% 89%,97% 94%,92% 97%,79% 99%,7% 99%,3% 97%,0 93%);
 }
+
+/* Keep the approved two-line statement intact on desktop Safari as well. */
+@container (min-width:1000px) {
+  .vcl-approved .vcl-background-title {font-size:calc(30.5 * var(--u));}
+  .vcl-approved .vcl-background-title h2 {white-space:nowrap;}
+}
