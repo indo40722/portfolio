@@ -245,3 +245,12 @@
  .p18-barrier{padding-left:11%}
 }
 .p18-award h3{white-space:nowrap}
+
+/* Anchor the diagonal mark at its top, so multiline Japanese titles stay readable. */
+.p18-slash{padding-left:28px}
+.p18-slash:before{top:.10em;bottom:auto;height:min(1.25em,58px);left:15px;width:7px;transform-origin:top left;transform:skewX(-20deg)}
+@media(max-width:820px){
+ .p18-slash{padding-left:25px}
+ .p18-slash:before{left:13px;height:1.18em;width:6px}
+ .pav18 .p18-observe-copy .p18-slash{font-size:clamp(21px,6.45vw,36px)}
+}
