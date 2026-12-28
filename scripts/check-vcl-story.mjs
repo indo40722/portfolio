@@ -5,7 +5,7 @@ await mkdir('vcl-preview', {recursive:true});
 for(const [name,launcher] of [['chromium',chromium],['webkit',webkit]]) {
   const browser=await launcher.launch();
   try {
-    for(const width of [320,390,768,1440]) {
+    for(const width of [320,390,768,1440,1920]) {
       const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
       const errors=[];
       page.on('pageerror',e=>errors.push(e.message));
@@ -20,7 +20,18 @@ for(const [name,launcher] of [['chromium',chromium],['webkit',webkit]]) {
       assert.equal(await page.locator('.vcl-type-title h2').count(),7,'semantic headings remain available');
       assert(await page.getByRole('heading',{name:/実験を、\s*手で理解する。/}).count()===1,'hero accessible heading');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' '+width+' overflow');
-      if(width===390||width===1440) await page.screenshot({path:`vcl-preview/${name}-${width}.png`,fullPage:true,animations:'disabled'});
+      assert(await page.evaluate(()=>{
+        const selectors=['.vcl-outcome','.vcl-responsibility','.vcl-limits','.vcl-links','.vcl-footer'];
+        const bounds=selectors.map(sel=>document.querySelector(sel).getBoundingClientRect());
+        return bounds.every((rect,i)=>i===0||rect.top>=bounds[i-1].bottom-1);
+      }),'closing chapters do not overlap');
+      const poster=await page.locator('.vcl-presentation-tile').boundingBox();
+      assert(poster&&Math.abs(poster.width/poster.height-16/9)<.12,'closing video preserves 16:9');
+      await page.getByRole('button',{name:'HAL EVENT WEEK 金賞の受賞詳細'}).click();
+      await page.getByRole('dialog',{name:'成果・展示制作物'}).waitFor();
+      await page.getByRole('button',{name:'閉じる',exact:true}).click();
+      await page.evaluate(()=>window.scrollTo(0,0));
+      if(width===390||width===1440||width===1920) await page.screenshot({path:`vcl-preview/${name}-${width}.png`,fullPage:true,animations:'disabled'});
       await page.getByRole('button',{name:'操作を体験する'}).click();
       assert(await page.locator('#vcl-experience').evaluate(el=>document.activeElement===el));
       const mix=page.getByRole('button',{name:'振って混ぜる'});
