@@ -241,3 +241,31 @@
  .hoppy-story .hoppy-action { font-size:clamp(16px,1.3vw,32px); }
  .hoppy-story .hoppy-footer .hoppy-action { font-size:clamp(20px,2.1vw,52px); }
 }
+
+/* Keep the hero attached to the site header; group section links as one compact navigation. */
+.hoppy-story .hoppy-hero::before { clip-path:polygon(0 0,100% 0,100% 96%,89% 100%,77% 96%,63% 99%,51% 95%,38% 100%,26% 96%,16% 100%,6% 96%,0 91%); }
+.hoppy-story .hoppy-back { padding-block:12px 0; position:relative; z-index:8; }
+.hoppy-story .hoppy-back a { min-height:32px; }
+.hoppy-story .hoppy-index { justify-content:center; gap:4px 12px; padding-block:12px; border-bottom:1px solid var(--hp-rule); }
+.hoppy-story .hoppy-index button { border-radius:24px; padding:8px 16px; font-size:14px; }
+.hoppy-story .hoppy-index button:hover,.hoppy-story .hoppy-index button:focus-visible { background:var(--hp-yellow); color:var(--hp-ink); text-decoration:none; }
+.hoppy-story .hoppy-gallery-labels { justify-content:center; }
+.hoppy-story .hoppy-gallery-labels button { flex:0 1 auto; }
+@media(min-width:801px) {
+ .hoppy-story .hoppy-hero-inner { min-height:0; padding-block:12px 38px; }
+ .hoppy-story .hoppy-collage { height:clamp(300px,min(32vw,60vh),740px); }
+ .hoppy-story .hoppy-hero h1 { font-size:clamp(90px,min(12vw,22vh),285px); }
+ .hoppy-story .hoppy-headline { font-size:clamp(27px,min(3.2vw,6vh),72px); }
+ .hoppy-story .hoppy-intro { font-size:clamp(15px,1.35vw,30px); }
+ .hoppy-story .hoppy-sticker { max-height:78%; width:auto; max-width:58%; }
+ .hoppy-story .hoppy-camera { width:55%; max-height:65%; object-fit:contain; }
+ .hoppy-story .hoppy-controller { width:36%; max-height:48%; }
+ .hoppy-story .hoppy-headphones { width:36%; max-height:57%; }
+ .hoppy-story .hoppy-guitar { width:48%; max-height:92%; right:0; }
+ .hoppy-story .hoppy-index button { font-size:clamp(14px,1vw,20px); }
+}
+@media(max-width:800px) {
+ .hoppy-story .hoppy-hero-inner { padding-top:20px; }
+ .hoppy-story .hoppy-index { justify-content:center; gap:4px; }
+ .hoppy-story .hoppy-index button { font-size:13px; padding:6px 9px; }
+}
