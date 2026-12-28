@@ -51,6 +51,16 @@ for(const [name,launcher] of [['chromium',chromium],['webkit',webkit]]) {
       await page.getByRole('dialog',{name:'MediaPipe'}).waitFor();
       await page.getByRole('button',{name:'閉じる',exact:true}).click();
       assert(await page.getByRole('dialog').count()===0);
+      assert.equal(await page.locator('.vcl-feature-screen img').count(),1,'one large feature screenshot');
+      const screen=await page.locator('.vcl-feature-screen').boundingBox();
+      const layout=await page.locator('.vcl-layout').boundingBox();
+      assert(screen&&layout&&screen.width/layout.width >= (layout.width>=1000?.60:.80),'feature screenshot uses meaningful available width');
+      for(const feature of ['実験の選択','フリーモード','トロフィー','学習記録','接続ガイド']){
+        await page.getByRole('button',{name:feature,exact:true}).click();
+        await page.locator('.vcl-feature-screen img').evaluate(img=>img.decode());
+        assert.equal(await page.locator('.vcl-feature-description h3').innerText(),feature);
+        assert.equal(await page.getByRole('button',{name:feature+'の画面を拡大する'}).count(),1);
+      }
       await page.getByRole('button',{name:'接続ガイド',exact:true}).click();
       assert.equal(await page.locator('.vcl-gallery-nav button[aria-pressed=true]').innerText(),'接続ガイド');
       await page.getByRole('button',{name:'接続ガイドの画面を拡大する'}).click();
