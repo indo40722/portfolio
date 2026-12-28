@@ -45,11 +45,15 @@ try {
     const next = page.locator('.hoppy-next');
     const prev = page.locator('.hoppy-prev');
     assert.equal(await labels.count(),5);
+    const shotWidth=await page.locator('.hoppy-shot').first().evaluate(el=>el.getBoundingClientRect().width);
+    assert(shotWidth>=width*0.68,'Gallery image too narrow at '+width+': '+shotWidth);
     assert(await prev.isDisabled());
     await next.click();
     await page.waitForFunction(()=>document.querySelectorAll('.hoppy-gallery-labels button')[1]?.getAttribute('aria-pressed')==='true');
     await labels.nth(4).click();
     await page.waitForFunction(()=>document.querySelector('.hoppy-next')?.hasAttribute('disabled'));
+    const lastPosition=await gallery.evaluate(el=>{const slides=el.querySelectorAll('.hoppy-shot');return Math.abs(el.scrollLeft-(slides[4].offsetLeft-slides[0].offsetLeft))});
+    assert(lastPosition<=3,'Last slide does not align: '+lastPosition);
     await gallery.focus();
     await page.keyboard.press('Home');
     await page.waitForFunction(()=>document.querySelector('.hoppy-prev')?.hasAttribute('disabled'));

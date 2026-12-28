@@ -32,7 +32,7 @@
 .hoppy-story .hoppy-headphones { width: 37%; left: 32%; bottom: 0; transform:rotate(9deg); z-index:5; }
 .hoppy-story .hoppy-guitar { width: 49%; right: -9%; top: 14%; transform:rotate(13deg); z-index:2; }
 .hoppy-story .hoppy-collage-arrow { position:absolute; width:30%; height:auto; top:22%; right:13%; transform:rotate(15deg); z-index:1; }
-@media (hover:hover) and (pointer:fine) {
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
  .hoppy-story .hoppy-sticker:hover { transform: translateY(-7px) rotate(0deg); z-index:6; }
 }
 .hoppy-story .hoppy-metrics { display:grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding-block:36px; border-bottom:1px solid var(--hp-rule); }
@@ -154,7 +154,7 @@
  .hoppy-story .hoppy-journey li + li::before { left:-12px; font-size:17px; }
  .hoppy-story .hoppy-journey strong { font-size:clamp(12px,3.6vw,17px); }
  .hoppy-story .hoppy-experience { padding-block:40px 48px; }
- .hoppy-story .hoppy-gallery { --hp-edge:40px; --hp-shot:calc(100% - 80px); gap:12px; }
+ .hoppy-story .hoppy-gallery { --hp-edge:40px; --hp-shot:calc(100vw - 80px); gap:12px; }
  .hoppy-story .hoppy-gallery-arrow { width:34px; height:34px; }
  .hoppy-story .hoppy-gallery-arrow svg { width:18px; }
  .hoppy-story .hoppy-prev { left:5px; }
@@ -181,5 +181,4 @@
 }
 @media(prefers-reduced-motion:reduce) {
  .hoppy-story *, .hoppy-story *::before,.hoppy-story *::after { transition:none !important; scroll-behavior:auto !important; }
- .hoppy-story .hoppy-sticker:hover { translate:none; }
 }
