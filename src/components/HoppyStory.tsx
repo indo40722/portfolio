@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, UsersRound, Headphones, Database, FileCode, Server } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, UsersRound, Headphones, Database, FileCode, Server, X, Maximize2 } from 'lucide-react';
 import type { Project } from '../content/portfolio';
 import { awardItems } from '../content/portfolio';
 import overview from '../assets/hoppy-overview.png';
@@ -65,6 +65,27 @@ function goToSection(id: string) {
 function HoppyGallery() {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [expanded, setExpanded] = useState(0);
+  const lightbox = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const scrollPosition = useRef({ x: 0, y: 0, gallery: 0 });
+  const previousOverflow = useRef('');
+  function openImage(index: number, trigger: HTMLElement) {
+    const dialog = lightbox.current;
+    if (!dialog || dialog.open) return;
+    opener.current = trigger;
+    scrollPosition.current = { x: window.scrollX, y: window.scrollY, gallery: track.current?.scrollLeft ?? 0 };
+    previousOverflow.current = document.body.style.overflow;
+    setExpanded(index);
+    dialog.showModal();
+    document.body.style.overflow = 'hidden';
+  }
+  function restoreGallery() {
+    document.body.style.overflow = previousOverflow.current;
+    opener.current?.focus({ preventScroll: true });
+    if (track.current) track.current.scrollLeft = scrollPosition.current.gallery;
+    window.scrollTo({ left: scrollPosition.current.x, top: scrollPosition.current.y, behavior: 'instant' });
+  }
   function select(index: number) {
     const gallery = track.current;
     if (!gallery) return;
@@ -96,10 +117,10 @@ function HoppyGallery() {
     <div className="hoppy-gallery-shell" aria-label="Hoppyの画面ギャラリー">
       <div className="hoppy-gallery-stage">
         <div className="hoppy-gallery" id="hoppy-screen-track" ref={track} onScroll={syncSelection} onKeyDown={handleKey} tabIndex={0} aria-label="左右キーで画面を選択">
-          {screens.map(screen => <figure className="hoppy-shot" key={screen.src}>
-            <a href={screen.src} target="_blank" rel="noreferrer" aria-label={screen.label + 'の画像を拡大表示（新しいタブ）'}>
+          {screens.map((screen, index) => <figure className="hoppy-shot" key={screen.src}>
+            <button className="hoppy-shot-open" type="button" aria-haspopup="dialog" aria-label={screen.label + 'の画像を拡大表示'} onClick={event => openImage(index, event.currentTarget)}>
               <img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" decoding="async" />
-            </a>
+            </button>
             <figcaption className="hoppy-sr-only">{screen.label}：{screen.caption}</figcaption>
           </figure>)}
         </div>
@@ -112,9 +133,16 @@ function HoppyGallery() {
         </div>
         <div className="hoppy-gallery-caption" aria-live="polite">
           <span><strong>{screens[active].label}</strong>：{screens[active].caption}</span>
-          <a href={screens[active].src} target="_blank" rel="noreferrer">画像を拡大 <ArrowUpRight aria-hidden="true" /></a>
+          <button className="hoppy-enlarge" type="button" aria-haspopup="dialog" onClick={event => openImage(active, event.currentTarget)}>画像を拡大 <Maximize2 aria-hidden="true" /></button>
         </div>
       </div>
+      <dialog ref={lightbox} className="hoppy-lightbox" aria-labelledby="hoppy-lightbox-title" onClose={restoreGallery} onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+        <div className="hoppy-lightbox-panel">
+          <header><h2 id="hoppy-lightbox-title">{screens[expanded].label}</h2><button type="button" className="hoppy-lightbox-close" onClick={() => lightbox.current?.close()} aria-label="拡大画像を閉じる" autoFocus><X aria-hidden="true" />閉じる</button></header>
+          <img src={screens[expanded].src} alt={screens[expanded].alt} width={screens[expanded].width} height={screens[expanded].height} loading="lazy" />
+          <p>{screens[expanded].caption}</p>
+        </div>
+      </dialog>
     </div>
   );
 }

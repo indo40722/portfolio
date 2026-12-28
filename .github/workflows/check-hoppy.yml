@@ -9,7 +9,7 @@ on:
       - 'scripts/check-hoppy.mjs'
       - '.github/workflows/check-hoppy.yml'
   push:
-    branches: ['redesign/hoppy-case-study', 'redesign/hoppy-scrapbook', 'fix/hoppy-visual-fidelity', 'fix/hoppy-hero-navigation', 'fix/hoppy-editorial-composition']
+    branches: ['redesign/hoppy-case-study', 'redesign/hoppy-scrapbook', 'fix/hoppy-visual-fidelity', 'fix/hoppy-hero-navigation', 'fix/hoppy-editorial-composition', 'fix/hoppy-lightbox']
 permissions:
   contents: read
 jobs:
