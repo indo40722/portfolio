@@ -235,3 +235,13 @@
  .p18-footer>.p18-shell{flex-wrap:wrap;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.p18-hero-deck,.p18-hero-art img,.p18-panel,.p18-cta,.p18-hero h1{animation:none!important;transition:none!important}.p18-hero-deck,.p18-hero-art img{transform:none!important}}
+
+/* Visual comparison with v18: keep credits and barrier text off the dark polygon. */
+.pav18 h2,.pav18 h3{font-family:Arial,"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-synthesis:weight}
+@media(min-width:821px){
+ .p18-problem{padding-right:6%}
+ .p18-problem h2{font-size:clamp(25px,2.65vw,38px)}
+ .p18-example-credit{margin-left:22%;padding-top:13px}
+ .p18-barrier{padding-left:11%}
+}
+.p18-award h3{white-space:nowrap}
