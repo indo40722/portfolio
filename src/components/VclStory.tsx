@@ -188,7 +188,7 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
         {[exhibition[0],exhibition[2]].map((im,i)=>im&&<Place key={im.src} x={i?804:578} y={i?29:34} w={i?177:209} h={i?124:120} className={"vcl-award-photo "+(i===0?"vcl-award-photo-main":"")} style={{'--rotation':i?'-7deg':'-3deg'} as CSSProperties}><button type="button" onClick={showOutcome} aria-label={im.alt+'を拡大する'}><img src={im.src} alt={im.alt} loading="lazy"/></button></Place>)}
         </Board>
       <Board name="responsibility" height={120}>
-        <Place x={42} y={22} w={940} h={80} fs={13} className="vcl-role"><button type="button" onClick={showOutcome}><b>担当したこと（チームリーダーとして）</b>{['企画・仕様整理、技術選定','入力方式の検証と設計','システム実装（quests.jsなど）','チームの進行管理、展示準備'].map(t=><span key={t}><Check aria-hidden="true"/>{t}</span>)}</button></Place>
+        <Place x={42} y={22} w={940} h={80} fs={13} className="vcl-role"><button type="button" onClick={showOutcome}><b>担当したこと<small>チームリーダーとして</small></b>{['企画・仕様整理、技術選定','入力方式の検証と設計','システム実装（quests.jsなど）','チームの進行管理、展示準備'].map(t=><span key={t}><Check aria-hidden="true"/>{t}</span>)}</button></Place>
       </Board>
       <Board name="limits" height={146}>
         <Place x={42} y={34} w={205} h={64} fs={17} className="vcl-limit-title vcl-type-title"><TitleArt src={typeLimits}>残された課題</TitleArt></Place>

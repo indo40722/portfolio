@@ -327,3 +327,5 @@
   .vcl-approved .vcl-links {gap:24px;padding-block:26px 32px;}
   .vcl-approved .vcl-footer a {padding-block:16px;}
 }
+
+.vcl-approved .vcl-responsibility .vcl-role b small {display:block;font-size:.76em;font-weight:650;line-height:1.5;margin-top:.24em;}

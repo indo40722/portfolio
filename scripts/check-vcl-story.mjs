@@ -31,6 +31,7 @@ for(const [name,launcher] of [['chromium',chromium],['webkit',webkit]]) {
       await page.getByRole('dialog',{name:'成果・展示制作物'}).waitFor();
       await page.getByRole('button',{name:'閉じる',exact:true}).click();
       await page.evaluate(()=>window.scrollTo(0,0));
+      await page.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();});
       if(width===390||width===1440||width===1920) await page.screenshot({path:`vcl-preview/${name}-${width}.png`,fullPage:true,animations:'disabled'});
       await page.getByRole('button',{name:'操作を体験する'}).click();
       assert(await page.locator('#vcl-experience').evaluate(el=>document.activeElement===el));
