@@ -17,7 +17,6 @@ import tent from '../assets/hoppy-tent.webp';
 import conversation from '../assets/hoppy-conversation.webp';
 import arrowLoop from '../assets/hoppy-arrow-loop.webp';
 import bluePaper from '../assets/hoppy-paper-blue.webp';
-import yellowPaper from '../assets/hoppy-paper-yellow.webp';
 import './hoppy-story.css';
 
 const sections = [
