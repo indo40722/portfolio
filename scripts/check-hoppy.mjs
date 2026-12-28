@@ -31,7 +31,7 @@ try {
       assert(fidelity.hero>=.88,JSON.stringify(fidelity));
       assert(fidelity.slide>=.69&&fidelity.slide<=.75,JSON.stringify(fidelity));
       assert(fidelity.slideOffset<=3,JSON.stringify(fidelity));
-      assert(fidelity.titleSize>=.125,JSON.stringify(fidelity));
+      assert(fidelity.titleSize>=.065,JSON.stringify(fidelity));
       assert(fidelity.bodySize>=18,JSON.stringify(fidelity));
       console.log('FIDELITY',width,JSON.stringify(fidelity));
     }

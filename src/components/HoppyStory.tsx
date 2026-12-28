@@ -121,8 +121,8 @@ export function HoppyStory({ project }: { project: Project }) {
   return (
     <article className="case-page hoppy-story" aria-labelledby="hoppy-title">
       <div className="hoppy-shell">
-        <div className="hoppy-back hoppy-inner"><a href="#works"><ArrowLeft aria-hidden="true" />作品一覧に戻る</a></div>
         <header className="hoppy-hero">
+          <div className="hoppy-back hoppy-inner"><a href="#works"><ArrowLeft aria-hidden="true" />作品一覧に戻る</a></div>
           <div className="hoppy-hero-inner hoppy-inner">
             <div className="hoppy-hero-copy">
               <h1 id="hoppy-title">Hoppy</h1>
@@ -140,11 +140,11 @@ export function HoppyStory({ project }: { project: Project }) {
             </div>
           </div>
         </header>
-        <dl className="hoppy-metrics hoppy-inner">{metrics.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-        <div className="hoppy-role-strip hoppy-inner"><span className="hoppy-kicker">担当</span><strong>{project.role}</strong></div>
         <nav className="hoppy-index hoppy-inner" aria-label="Hoppyのページ内目次">
           {sections.map(([id, label]) => <button key={id} type="button" onClick={() => goToSection(id)}>{label}</button>)}
         </nav>
+        <dl className="hoppy-metrics hoppy-inner">{metrics.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        <div className="hoppy-role-strip hoppy-inner"><span className="hoppy-kicker">担当</span><strong>{project.role}</strong></div>
 
         <section className="hoppy-chapter hoppy-background hoppy-inner" id="hoppy-background" tabIndex={-1}>
           <div className="hoppy-background-copy">
