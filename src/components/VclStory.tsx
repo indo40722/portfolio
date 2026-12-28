@@ -8,6 +8,16 @@ import progress from '../assets/vcl-public-progress.webp';
 import resultImage from '../assets/vcl-result.webp';
 import videoPoster from '../assets/vcl-video-poster.webp';
 import joyconDemo from '../assets/vcl-joycon-demo.mp4?url';
+import typeHero from '../assets/vcl-type-hero.webp';
+import typeBackground from '../assets/vcl-type-background.webp';
+import typeExperience from '../assets/vcl-type-experience.webp';
+import typePrototypes from '../assets/vcl-type-prototypes.webp';
+import typeSystem from '../assets/vcl-type-system.webp';
+import typeLearning from '../assets/vcl-type-learning.webp';
+import typeLimits from '../assets/vcl-type-limits.webp';
+import noteHand from '../assets/vcl-type-note-hand.webp';
+import notePose from '../assets/vcl-type-note-pose.webp';
+import noteMotion from '../assets/vcl-type-note-motion.webp';
 import './vcl-story.css';
 
 // Coordinates correspond to the approved 1024-wide reference, scaled to the actual viewport.
@@ -28,6 +38,15 @@ function Shape({x,y,w,h,view,path,fill}:{x:number;y:number;w:number;h:number;vie
 function Laurel({reverse=false}:{reverse?:boolean}){return <svg viewBox="0 0 32 74" aria-hidden="true" style={{transform:reverse?'scaleX(-1)':undefined}}><path d="M28 69Q1 44 13 4" fill="none" stroke="currentColor" strokeWidth="2.4"/>{[[9,9,30],[6,21,-35],[12,28,20],[7,38,-40],[17,46,20],[14,53,-50],[24,59,30]].map(([x,y,r])=><ellipse key={y} cx={x} cy={y} rx="2.7" ry="6" transform={`rotate(${r} ${x} ${y})`} fill="currentColor"/>)}</svg>;}
 function FlaskIcon({x,y,w,h,color}:{x:number;y:number;w:number;h:number;color:string}) {
   return <Place x={x} y={y} w={w} h={h} className="vcl-art vcl-flask-icon"><svg viewBox="0 0 100 130" aria-hidden="true"><path d="M38 7Q38 4 42 4H61Q65 4 65 7L65 13 60 15 60 47 83 98Q91 116 74 119H24Q8 115 17 99L41 47V15L38 13Z" fill="#fff" stroke="#0b0b0b" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/><path d="M26 86Q40 78 51 88T70 86L79 105Q83 113 73 113H25Q18 112 23 103Z" fill={color}/></svg></Place>;
+}
+// Generated lettering is decorative; the equivalent real heading remains in the DOM.
+function TitleArt({src,children}:{src:string;children:ReactNode}) {
+  const [failed,setFailed]=useState(false);
+  return <><h2 className={failed?'vcl-type-fallback':'vcl-type-text'}>{children}</h2>{!failed&&<img className="vcl-type-image" src={src} alt="" decoding="async" onError={()=>setFailed(true)}/>}</>;
+}
+function NoteArt({src,children}:{src:string;children:ReactNode}) {
+  const [failed,setFailed]=useState(false);
+  return <><span className={failed?'vcl-type-fallback':'vcl-type-text'}>{children}</span>{!failed&&<img className="vcl-type-image" src={src} alt="" decoding="async" onError={()=>setFailed(true)}/>}</>;
 }
 function jump(id:string) {
   const target=document.getElementById(id);
@@ -121,35 +140,33 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
         <Stroke x={199} y={119} w={139} h={48} kind="swash"/>
         <FlaskIcon x={874} y={6} w={83} h={111} color="#1645ff"/><Stroke x={948} y={2} w={39} h={45} kind="ticks"/>
         <Shape x={596} y={104} w={428} h={209} view="0 0 428 209" path="M43 110L428 0V167L359 209L334 163L0 209Z" fill="#ffe333"/>
-        <Place x={727} y={131} w={280} h={73} fs={46} className="vcl-headline vcl-hero-first"><span>実験を、</span></Place>
-        <Place x={654} y={191} w={362} h={68} fs={47} className="vcl-headline vcl-hero-second">手で理解する。</Place>
-        <Stroke x={662} y={260} w={247} h={33}/>
+        <Place x={642} y={114} w={376} h={181} fs={46} className="vcl-headline vcl-hero-first vcl-type-title"><TitleArt src={typeHero}>実験を、<br/>手で理解する。</TitleArt></Place>
         <Place x={28} y={202} w={105} h={44} fs={11} className="vcl-hero-facts"><Users aria-hidden="true"/><strong>4人チーム<br/>（リーダー）</strong></Place>
         <Place x={146} y={197} w={118} h={44} fs={11} className="vcl-hero-award"><Trophy aria-hidden="true"/><div><b>HAL EVENT WEEK</b><br/><strong>金賞</strong></div></Place>
         <Place x={35} y={250} w={205} h={39} className="vcl-hero-cta"><button type="button" className="vcl-pill" onClick={()=>jump('vcl-experience')}><Play fill="currentColor" aria-hidden="true"/>操作を体験する <ArrowUpRight aria-hidden="true"/></button></Place>
       </Board>
       <Board name="background" id="vcl-background" height={103}>
-        <Place x={329} y={1} w={375} h={84} fs={33} className="vcl-headline vcl-background-title"><h2>覚えても、<br/>現象を想像できなかった。</h2></Place>
+        <Place x={329} y={0} w={375} h={101} fs={33} className="vcl-headline vcl-background-title vcl-type-title"><TitleArt src={typeBackground}>覚えても、<br/>現象を想像できなかった。</TitleArt></Place>
         <Place x={80} y={20} w={191} h={66} fs={11.5} className="vcl-background-left"><p>化学は、暗記で点数を取れても、実際に何が起きているのかをイメージしづらい。</p></Place>
-        <Place x={286} y={18} w={22} h={57} className="vcl-art"><svg viewBox="0 0 22 57" aria-hidden="true"><path d="M19 2L1 54" stroke="#1d4bf7" strokeWidth="1.5"/></svg></Place><Stroke x={382} y={80} w={153} h={17} color="#ffe333"/>
+        <Place x={286} y={18} w={22} h={57} className="vcl-art"><svg viewBox="0 0 22 57" aria-hidden="true"><path d="M19 2L1 54" stroke="#1d4bf7" strokeWidth="1.5"/></svg></Place>
         <Place x={718} y={18} w={20} h={59} className="vcl-art"><svg viewBox="0 0 20 59" aria-hidden="true"><path d="M18 1L1 58" stroke="#1d4bf7" strokeWidth="1.5"/></svg></Place>
         <Place x={752} y={8} w={249} h={76} fs={11.5} className="vcl-background-right"><p>そこで、実験の体験をデジタルで再現し、実際の実験を「置き換える」のではなく、時間や安全の制約を補いながら、理解を深める教材としてVCLを制作した。</p></Place>
       </Board>
       <Board name="experience" id="vcl-experience" height={252}>
         <Shape x={0} y={-13} w={1024} h={279} view="0 0 1024 271" path="M0 10Q108 -9 220 9T480 18T714 10T1024 3V264Q948 251 860 262T611 263T334 260T112 252T0 264Z" fill="#073bf3"/>
         <Place x={27} y={4} w={118} h={53} className="vcl-art"><svg viewBox="0 0 118 53" aria-hidden="true"><g transform="translate(8 38) rotate(-22)"><path d="M0 0H95V15H0Q-7 7 0 0Z" fill="none" stroke="white" strokeWidth="2.5"/><ellipse cx="95" cy="7.5" rx="4.5" ry="8" fill="#073bf3" stroke="white" strokeWidth="2.5"/></g><path d="M111 36Q103 48 110 49Q118 48 111 36Z" fill="none" stroke="white" strokeWidth="2"/></svg></Place>
-        <Place x={44} y={55} w={256} h={91} fs={30} className="vcl-headline vcl-experience-title"><h2>ブラウザで<br/>実験を体験する。</h2></Place><Stroke x={43} y={146} w={200} h={17} color="#ffe333"/>
+        <Place x={42} y={51} w={251} h={112} fs={30} className="vcl-headline vcl-experience-title vcl-type-title"><TitleArt src={typeExperience}>ブラウザで<br/>実験を体験する。</TitleArt></Place>
         <Place x={54} y={173} w={238} h={49} fs={12} className="vcl-experience-copy"><p>VCLの基本操作「傾ける・注ぐ・振る」をこのページで実際に体験できます。</p></Place>
         <OperationDemo openVideo={showInput}/><Stroke x={946} y={9} w={51} h={42} color="#ffe333" kind="ticks"/>
       </Board>
       <Board name="prototypes" id="vcl-prototypes" height={238}>
-        <Place x={698} y={16} w={308} h={90} fs={30} className="vcl-headline vcl-prototypes-title"><h2>最適な操作を探した、<br/>試作の記録。</h2></Place><Stroke x={880} y={95} w={97} h={19} color="#ffe333"/>
+        <Place x={696} y={9} w={310} h={105} fs={30} className="vcl-headline vcl-prototypes-title vcl-type-title"><TitleArt src={typePrototypes}>最適な操作を探した、<br/>試作の記録。</TitleArt></Place>
         {methods.map((m,i)=><Place key={m.name} x={m.x} y={m.y} w={m.w} h={m.h} className={'vcl-proto-card '+(i===4?'vcl-proto-selected':'')} style={{'--rotation':`${m.r}deg`} as CSSProperties}><button type="button" onClick={()=>showMethod(i)} aria-label={`${m.name}の試作記録を読む`}><img src={m.images[0]?.src} alt={m.images[0]?.alt??m.name} loading="lazy"/>{i!==4&&<span><b>{m.name}</b><br/>（{m.note}）</span>}</button></Place>)}
-        <Place x={216} y={9} w={95} h={61} fs={11} className="vcl-hand-note">手の動きで<br/>操作できる？</Place><Stroke x={221} y={51} w={37} h={37} kind="arrow"/><Place x={388} y={14} w={85} h={48} fs={11} className="vcl-hand-note">位置や姿勢を<br/>とらえる？</Place><Stroke x={436} y={52} w={27} h={30} kind="arrow"/><Place x={38} y={161} w={130} h={44} fs={11} className="vcl-hand-note">実験器具の<br/>動きを再現できる？</Place><Stroke x={332} y={171} w={244} h={43} kind="arrow"/><Stroke x={636} y={35} w={36} h={38} color="#ffe333" kind="ticks"/>
+        <Place x={210} y={4} w={94} h={87} fs={11} className="vcl-hand-note vcl-type-note"><NoteArt src={noteHand}>手の動きで<br/>操作できる？</NoteArt></Place><Place x={387} y={10} w={85} h={75} fs={11} className="vcl-hand-note vcl-type-note"><NoteArt src={notePose}>位置や姿勢を<br/>とらえる？</NoteArt></Place><Place x={32} y={159} w={122} h={68} fs={11} className="vcl-hand-note vcl-type-note"><NoteArt src={noteMotion}>実験器具の<br/>動きを再現できる？</NoteArt></Place><Stroke x={332} y={171} w={244} h={43} kind="arrow"/><Stroke x={636} y={35} w={36} h={38} color="#ffe333" kind="ticks"/>
         <Place x={805} y={115} w={198} h={55} fs={19} className="vcl-proto-decision"><strong>最終的に、<br/><mark>Joy-Con</mark> を採用。</strong></Place><Place x={805} y={177} w={194} h={56} fs={11.5} className="vcl-proto-description"><p>既製のセンサーを活用し、操作感と開発の負担を比較。実験体験の開発を優先した。</p></Place>
       </Board>
       <Board name="system" id="vcl-system" height={139}>
-        <Place x={21} y={20} w={240} h={82} fs={26} className="vcl-headline vcl-system-title"><h2>入力から反応まで、<br/>VCLのしくみ。</h2></Place><Stroke x={146} y={67} w={93} h={39} kind="swash"/>
+        <Place x={20} y={13} w={239} h={103} fs={26} className="vcl-headline vcl-system-title vcl-type-title"><TitleArt src={typeSystem}>入力から反応まで、<br/>VCLのしくみ。</TitleArt></Place>
         {flowItems.map(([name,description,Icon],i)=><Place key={name} x={[279,469,655,838][i]} y={8} w={146} h={65} className="vcl-flow-node"><button type="button" onClick={showSystem}><Icon aria-hidden="true"/><b>{name}</b><small>（{description}）</small></button></Place>)}
         {[436,622,805].map(x=><Place key={x} x={x} y={28} w={28} h={30} className="vcl-art vcl-flow-arrow"><ArrowRight aria-hidden="true"/></Place>)}
         <Place x={283} y={83} w={345} h={53} fs={10.7} className="vcl-system-note"><button type="button" onClick={showSystem}><Check aria-hidden="true"/><span><b>キャリブレーションと入力補正</b><br/>200サンプルのオフセット、デッドゾーンで揺れを抑え、相補フィルタで加速度とジャイロを統合する。</span></button></Place>
@@ -157,7 +174,7 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
       </Board>
       <Board name="learning" id="vcl-product" height={137}>
         <Shape x={0} y={18} w={779} h={101} view="0 0 779 101" path="M0 47C58 -15 132 15 207 25S340 45 450 21S637 48 732 54Q805 55 766 84T582 91T331 88T112 97T0 89Z" fill="#82d9de"/>
-        <Place x={801} y={6} w={217} h={75} fs={29} className="vcl-headline vcl-learning-title"><h2>学びを支える、<br/>5つの機能。</h2></Place><Stroke x={910} y={70} w={86} h={20} color="#ffe333"/>
+        <Place x={797} y={0} w={220} h={91} fs={29} className="vcl-headline vcl-learning-title vcl-type-title"><TitleArt src={typeLearning}>学びを支える、<br/>5つの機能。</TitleArt></Place>
         <Place x={803} y={91} w={211} h={46} fs={11.5} className="vcl-learning-copy"><p>実験の体験から記録・振り返りまで、授業でも使える一連の学習機能を備えた。</p></Place>
         {visibleFeatures.map((idx,i)=>{const f=features[idx];return <Place key={i} x={[64,252,439,607][i]} y={[7,13,13,11][i]} w={[179,175,157,139][i]} h={[94,83,83,82][i]} className="vcl-gallery-card" style={{'--rotation':`${[4,-3,-3,-5][i]}deg`} as CSSProperties}><button type="button" onClick={()=>showFeature(idx)} aria-label={f.name+'の画面を拡大する'}>{f.image&&<img src={f.image.src} alt={f.image.alt} loading="lazy"/>}</button></Place>;})}
         <Place x={213} y={109} w={520} h={24} fs={10} className="vcl-gallery-nav"><div aria-label="学習機能を切り替える"><button type="button" className="vcl-round-nav" aria-label="前の学習機能" onClick={()=>setSelected(i=>(i+features.length-1)%features.length)}><ArrowLeft aria-hidden="true"/></button>{features.map((f,i)=><button key={f.name} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)}>{f.name}</button>)}<button type="button" className="vcl-round-nav" aria-label="次の学習機能" onClick={()=>setSelected(i=>(i+1)%features.length)}><ArrowRight aria-hidden="true"/></button></div></Place>
@@ -172,7 +189,7 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
         <Place x={804} y={14} w={212} h={102} fs={11} className="vcl-role"><button type="button" onClick={showOutcome}><b>担当したこと（チームリーダーとして）</b>{['企画・仕様整理、技術選定','入力方式の検証と設計','システム実装（quests.jsなど）','チームの進行管理、展示準備'].map(t=><span key={t}><Check aria-hidden="true"/>{t}</span>)}</button></Place>
       </Board>
       <Board name="limits" height={60}>
-        <Place x={47} y={5} w={167} h={43} fs={17} className="vcl-limit-title"><h2>残された課題</h2></Place>
+        <Place x={43} y={1} w={181} h={53} fs={17} className="vcl-limit-title vcl-type-title"><TitleArt src={typeLimits}>残された課題</TitleArt></Place>
         {['複数PCの展示環境でBluetoothが不安定になるケース','フリーモードの反応評価の科学的な精度検証','ゲスト利用と学校アカウントの学習記録の連続性','学習効果そのものの実証'].map((t,i)=><Place key={t} x={[257,454,648,855][i]} y={13} w={[171,170,179,153][i]} h={37} fs={10.5} className="vcl-limit"><span aria-hidden="true">□</span><p>{t}</p></Place>)}
       </Board>
       <Board name="links" height={91}>

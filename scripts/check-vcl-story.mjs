@@ -13,6 +13,10 @@ for(const [name,launcher] of [['chromium',chromium],['webkit',webkit]]) {
       await page.locator('.vcl-approved').waitFor();
       await page.locator('.vcl-layout img').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode();}});
       await page.evaluate(()=>document.fonts.ready);
+      assert.equal(await page.locator('.vcl-type-title img').count(),7,'all generated headlines are present');
+      assert.equal(await page.locator('.vcl-type-note img').count(),3,'all handwritten annotations are present');
+      assert.equal(await page.locator('.vcl-type-title h2').count(),7,'semantic headings remain available');
+      assert(await page.getByRole('heading',{name:/実験を、\s*手で理解する。/}).count()===1,'hero accessible heading');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' '+width+' overflow');
       if(width===390||width===1440) await page.screenshot({path:`vcl-preview/${name}-${width}.png`,fullPage:true,animations:'disabled'});
       await page.getByRole('button',{name:'操作を体験する'}).click();

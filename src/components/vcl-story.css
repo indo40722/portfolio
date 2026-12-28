@@ -258,3 +258,27 @@
   .vcl-approved .vcl-background-title {font-size:calc(30.5 * var(--u));}
   .vcl-approved .vcl-background-title h2 {white-space:nowrap;}
 }
+
+/* Independently generated Japanese lettering and handwritten annotations.
+   Keep the approved layout and preserve semantic HTML headings as accessible text. */
+.vcl-approved .vcl-layout .vcl-type-title,.vcl-approved .vcl-layout .vcl-type-note {
+  transform:none; font-style:normal; -webkit-text-stroke:0; letter-spacing:normal;
+}
+.vcl-approved .vcl-type-image {display:block;width:100%;height:100%;object-fit:contain;object-position:center;}
+.vcl-approved .vcl-hero-first.vcl-type-title {z-index:3;}
+.vcl-approved .vcl-hero-first .vcl-type-image,.vcl-approved .vcl-learning-title .vcl-type-image,.vcl-approved .vcl-prototypes-title .vcl-type-image {object-position:right center;}
+.vcl-approved .vcl-type-title .vcl-type-text,.vcl-approved .vcl-type-note .vcl-type-text {
+  position:absolute!important;width:1px!important;height:1px!important;padding:0!important;
+  margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;
+}
+.vcl-approved .vcl-limit-title.vcl-type-title {background:none;color:#080808;border-radius:0;padding:0;}
+.vcl-approved .vcl-limit-title .vcl-type-fallback {background:#080808;color:#fff;padding:.3em .6em;}
+@container (max-width:999px) {
+  .vcl-approved .vcl-layout .vcl-type-title {height:auto;transform:none;min-width:0;}
+  .vcl-approved .vcl-type-title .vcl-type-image {height:auto;width:100%;max-width:480px;}
+  .vcl-approved .vcl-background-title .vcl-type-image {margin-inline:auto;}
+  .vcl-approved .vcl-background-title::after,.vcl-approved .vcl-experience-title::after {display:none;}
+  .vcl-approved .vcl-hero-first.vcl-type-title {background:linear-gradient(155deg,transparent 42%,#ffe333 42%,#ffe333 82%,transparent 82%);padding:0 0 7px;margin-top:-22px;justify-self:end;width:100%;max-width:480px;}
+  .vcl-approved .vcl-prototypes-title .vcl-type-image,.vcl-approved .vcl-learning-title .vcl-type-image {margin-left:auto;}
+  .vcl-approved .vcl-limit-title.vcl-type-title {width:190px;max-width:100%;align-self:flex-start;}
+}
