@@ -1,7 +1,7 @@
 name: Perspective Ads editorial preview
 on:
   push:
-    branches: ['design/perspective-ads-editorial-v2', 'design/perspective-ads-experience-first']
+    branches: ['design/perspective-ads-editorial-v2', 'design/perspective-ads-experience-first', 'design/perspective-ads-editorial-rebuild']
 permissions:
   contents: read
 jobs:
