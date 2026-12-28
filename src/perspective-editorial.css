@@ -221,3 +221,7 @@
  .pa-story .pa-flow li{border-right:0}
 }
 @media(prefers-reduced-motion:reduce){.pa-story .pa-demo-front,.pa-story .pa-demo-back{transition:none}}
+
+.pa-story .pa-demo-back{align-items:flex-start;text-align:left;padding:clamp(13px,3vw,42px);justify-content:center}
+.pa-story .pa-demo-back strong{max-width:100%;font-size:clamp(20px,2.6vw,35px)}
+@media(max-width:760px){.pa-story .pa-demo-back strong{font-size:16px}.pa-story .pa-demo-back{padding:12px}}

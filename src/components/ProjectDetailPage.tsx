@@ -139,7 +139,7 @@ function PerspectiveStory({project,diagram,awards}:{project:Project;diagram:Proj
    <div className="pa-shell pa-hero-grid">
     <div className="pa-hero-copy">
      <p className="pa-kicker">作品紹介 / 2026</p>
-     <h1>Perspective<br/>Ads</h1>
+     <h1>Perspective <br/>Ads</h1>
      <p className="pa-hero-sub">一歩ずれると、<br/>広告の奥が見える。</p>
      <p className="pa-hero-description">見る人の位置を入力として、広告の背後にある情報を発見できるインタラクティブ広告の試作です。</p>
      <button type="button" className="pa-action" onClick={jump}>作品の仕組みを体験する <ArrowUpRight aria-hidden="true"/></button>
@@ -150,8 +150,8 @@ function PerspectiveStory({project,diagram,awards}:{project:Project;diagram:Proj
       <div className="pa-demo-stage pa-hero-art" aria-hidden="true">
        <div className="pa-stage-marker"><span>視点</span><strong>{view < -35?'左':view > 35?'右':'正面'}</strong></div>
        <div className="pa-stage-baseline"/>
-       <div className="pa-demo-back" style={{transform:'translateX('+(-view*.10)+'%) rotateY('+(-view*.08)+'deg)'}}><small>DISCOVER</small><strong>見つけた方へ</strong><span>特典を発見</span><small>体験用の表示</small></div>
-       <div className="pa-demo-front" style={{transform:'translateX('+(-view*.50)+'%) rotateY('+(-view*.14)+'deg)'}}><img src={view>35?paSteakDetail:paSteak} alt="" fetchPriority="high"/><div><strong>{view>35?'焼き目の先に。':'炭火焼きリブアイ'}</strong><small>{view>35?'商品の断面':'PREMIUM BEEF'}</small></div></div>
+       <div className="pa-demo-back" style={{transform:'translateX('+(-view*.10)+'%) rotateY('+(-view*.08)+'deg)',opacity:view>0?0:1}}><small>DISCOVER</small><strong>見つけた方へ</strong><span>特典を発見</span><small>体験用の表示</small></div>
+       <div className="pa-demo-front" style={{transform:'translateX('+(-view*.70)+'%) rotateY('+(-view*.14)+'deg)'}}><img src={view>35?paSteakDetail:paSteak} alt="" fetchPriority="high"/><div><strong>{view>35?'焼き目の先に。':'炭火焼きリブアイ'}</strong><small>{view>35?'商品の断面':'PREMIUM BEEF'}</small></div></div>
        <div className="pa-stage-position"><svg viewBox="0 0 164 40" aria-hidden="true"><path d="M14 31h136M82 5v18" fill="none" stroke="currentColor" strokeOpacity=".55"/><path d="M66 4h32v5H66z" fill="currentColor"/><circle cx={82+view*.62} cy="31" r="4.5" fill="#e64a1d"/><path d={`M${82+view*.62} 27L82 10`} stroke="#e64a1d" strokeDasharray="2 3" fill="none"/></svg></div>
       </div>
       <div className="pa-demo-controls">
