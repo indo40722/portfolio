@@ -383,3 +383,6 @@
  .hoppy-story .hoppy-lightbox-panel { max-height:78dvh; padding:12px; }
  .hoppy-story .hoppy-lightbox-panel > img { max-height:56dvh; }
 }
+
+/* Native modal scroll lock; automatically released on close or unmount. */
+html:has(.hoppy-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }

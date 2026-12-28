@@ -69,7 +69,6 @@ function HoppyGallery() {
   const lightbox = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const scrollPosition = useRef({ x: 0, y: 0, gallery: 0 });
-  const previousOverflow = useRef('');
   const sourceImage = useRef<HTMLElement | null>(null);
   const animation = useRef<Animation | null>(null);
   const closing = useRef(false);
@@ -89,11 +88,9 @@ function HoppyGallery() {
     opener.current = trigger;
     sourceImage.current = track.current?.querySelectorAll<HTMLElement>('.hoppy-shot-open')[index] ?? trigger;
     scrollPosition.current = { x: window.scrollX, y: window.scrollY, gallery: track.current?.scrollLeft ?? 0 };
-    previousOverflow.current = document.body.style.overflow;
     setExpanded(index);
     closing.current = false;
     dialog.showModal();
-    document.body.style.overflow = 'hidden';
     requestAnimationFrame(() => {
       if (!dialog.open || closing.current) return;
       const frames = transitionFrames();
@@ -115,7 +112,6 @@ function HoppyGallery() {
     animation.current?.cancel();
     animation.current = null;
     closing.current = false;
-    document.body.style.overflow = previousOverflow.current;
     opener.current?.focus({ preventScroll: true });
     if (track.current) track.current.scrollLeft = scrollPosition.current.gallery;
     window.scrollTo({ left: scrollPosition.current.x, top: scrollPosition.current.y, behavior: 'instant' });
