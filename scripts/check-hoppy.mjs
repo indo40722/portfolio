@@ -87,12 +87,35 @@ try {
       await page.screenshot({path:'hoppy-check/'+width+'-hero.png'});
       await page.screenshot({path:'hoppy-check/'+width+'-full.png',fullPage:true});
     }
-    for(const a of await page.locator('.hoppy-shot a').all()){
-      const href=await a.getAttribute('href');
+    for(const a of await page.locator('.hoppy-shot img').all()){
+      const href=await a.getAttribute('src');
       assert(href);
       const result=await page.request.get(new URL(href,base).href);
       assert(result.ok()&&result.headers()['content-type'].includes('image/'),'Image link failed '+href);
     }
+    const enlarge=page.locator('.hoppy-enlarge');
+    await enlarge.scrollIntoViewIfNeeded();
+    const initialUrl=page.url();
+    const before=await page.evaluate(()=>window.scrollY);
+    const initialGallery=await gallery.evaluate(el=>el.scrollLeft);
+    await enlarge.click();
+    const modal=page.locator('.hoppy-lightbox');
+    await modal.waitFor({state:'visible'});
+    assert.equal(page.url(),initialUrl);
+    assert.equal(await modal.locator('h2').textContent(),'体験投稿');
+    assert(await modal.locator('img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
+    if(width===390||width===1440) await page.screenshot({path:'hoppy-check/'+width+'-lightbox.png'});
+    await modal.locator('.hoppy-lightbox-close').click();
+    await modal.waitFor({state:'hidden'});
+    assert.equal(page.url(),initialUrl);
+    await page.waitForFunction(y=>Math.abs(window.scrollY-y)<=2,before);
+    assert(Math.abs(await gallery.evaluate(el=>el.scrollLeft)-initialGallery)<=2);
+    assert(await enlarge.evaluate(el=>document.activeElement===el));
+    await page.locator('.hoppy-shot-open').first().click();
+    await modal.waitFor({state:'visible'});
+    await page.keyboard.press('Escape');
+    await modal.waitFor({state:'hidden'});
+    assert.equal(page.url(),initialUrl);
     await page.locator('.hoppy-footer a').click();
     await page.locator('#works').waitFor();
     await page.goto(base+'#/works/perspective-ads');
