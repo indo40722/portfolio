@@ -8,6 +8,8 @@ jobs:
   review:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    env:
+      VITE_BASE_PATH: /portfolio/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
