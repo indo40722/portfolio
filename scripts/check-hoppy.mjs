@@ -5,7 +5,7 @@ const base = 'http://127.0.0.1:4173/portfolio/';
 await mkdir('hoppy-check', {recursive:true});
 const browser = await chromium.launch();
 try {
-  for (const width of [320,390,768,1440]) {
+  for (const width of [320,390,768,1440,1920,2560]) {
     const page = await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce',isMobile:width<500,hasTouch:width<500});
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
@@ -21,13 +21,27 @@ try {
     });
     const geom=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,images:[...document.querySelectorAll('.hoppy-story img')].map(img=>({src:img.getAttribute('src'),width:img.naturalWidth,height:img.naturalHeight,rendered:img.getBoundingClientRect().width}))}));
     assert(geom.scroll<=geom.viewport+1,JSON.stringify(geom));
+    if(width>=1440) {
+      const fidelity=await page.evaluate(()=>{
+        const box=s=>document.querySelector(s).getBoundingClientRect();
+        const inner=box('.hoppy-metrics'), hero=box('.hoppy-hero-inner'), slide=box('.hoppy-shot'), title=box('.hoppy-hero h1');
+        return {content:inner.width/innerWidth,hero:hero.width/innerWidth,slide:slide.width/innerWidth,slideOffset:Math.abs(slide.left-inner.left),titleSize:parseFloat(getComputedStyle(document.querySelector('.hoppy-hero h1')).fontSize)/innerWidth,bodySize:parseFloat(getComputedStyle(document.querySelector('.hoppy-reading')).fontSize)};
+      });
+      assert(fidelity.content>=.80&&fidelity.content<=.87,JSON.stringify(fidelity));
+      assert(fidelity.hero>=.88,JSON.stringify(fidelity));
+      assert(fidelity.slide>=.69&&fidelity.slide<=.75,JSON.stringify(fidelity));
+      assert(fidelity.slideOffset<=3,JSON.stringify(fidelity));
+      assert(fidelity.titleSize>=.125,JSON.stringify(fidelity));
+      assert(fidelity.bodySize>=18,JSON.stringify(fidelity));
+      console.log('FIDELITY',width,JSON.stringify(fidelity));
+    }
     for(const img of geom.images) assert(img.rendered<=geom.viewport,JSON.stringify(img));
     const pdf=await page.locator('.hoppy-resource a').getAttribute('href');
     assert(pdf?.endsWith('.pdf'));
     const response=await page.request.get(new URL(pdf,base).href,{headers:{Range:'bytes=0-1023'}});
     assert(response.ok(),'PDF request failed: '+response.status());
     assert((await response.body()).subarray(0,5).toString()==='%PDF-','PDF signature missing');
-    if(width===1440||width===390) {
+    if(width===1440||width===390||width===2560) {
       await page.screenshot({path:'hoppy-check/'+width+'-hero.png'});
       await page.screenshot({path:'hoppy-check/'+width+'-full.png',fullPage:true});
     }
@@ -38,7 +52,7 @@ try {
       const section=page.locator('#hoppy-'+id);
       assert(await section.evaluate(el=>document.activeElement===el),'TOC focus failed '+id);
       assert(await section.evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.top<innerHeight}),'TOC scroll failed '+id);
-      if(width===1440||width===390) await page.screenshot({path:'hoppy-check/'+width+'-'+id+'.png'});
+      if(width===1440||width===390||width===2560) await page.screenshot({path:'hoppy-check/'+width+'-'+id+'.png'});
     }
     const gallery = page.locator('.hoppy-gallery');
     const labels = page.locator('.hoppy-gallery-labels button');
@@ -61,7 +75,7 @@ try {
     await page.waitForFunction(()=>document.querySelectorAll('.hoppy-gallery-labels button')[1]?.getAttribute('aria-pressed')==='true');
     await labels.nth(0).click();
     await page.waitForFunction(()=>document.querySelector('.hoppy-prev')?.hasAttribute('disabled'));
-    if(width===1440||width===390) {
+    if(width===1440||width===390||width===2560) {
       await page.screenshot({path:'hoppy-check/'+width+'-gallery.png'});
       await page.evaluate(()=>window.scrollTo(0,0));
       await page.screenshot({path:'hoppy-check/'+width+'-hero.png'});

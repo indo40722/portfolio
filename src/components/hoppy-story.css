@@ -3,7 +3,7 @@
   --hp-paper: #f9f6e9; --hp-ink: #171717; --hp-muted: #45433e;
   --hp-blue: #1742db; --hp-yellow: #ffe526; --hp-rule: #d6d2c6;
   background: var(--hp-paper); color: var(--hp-ink); overflow: clip;
-  font-synthesis: weight;
+  font-synthesis: weight style;
 }
 .hoppy-story *, .hoppy-story *::before, .hoppy-story *::after { box-sizing: border-box; }
 .hoppy-story .hoppy-shell { width: 100%; min-width: 0; }
@@ -182,4 +182,62 @@
 }
 @media(prefers-reduced-motion:reduce) {
  .hoppy-story *, .hoppy-story *::before,.hoppy-story *::after { transition:none !important; scroll-behavior:auto !important; }
+}
+
+/* Match the approved design at the actual viewport size, including wide desktop.
+   All sizes below are scoped to Hoppy; the shared site header stays unchanged. */
+.hoppy-story .hoppy-support-list { list-style:none; padding:0; margin:0 0 20px; display:grid; gap:10px; }
+.hoppy-story .hoppy-support-list li { font-size:clamp(17px,1.65vw,30px); font-weight:850; line-height:1.5; display:flex; gap:10px; align-items:baseline; }
+.hoppy-story .hoppy-support-list li::before { content:"✓"; font-weight:900; }
+@media(min-width:801px) {
+ .hoppy-story { --hp-inner-width:min(2200px,83.333333vw); }
+ .hoppy-story .hoppy-inner { width:var(--hp-inner-width); }
+ .hoppy-story .hoppy-hero-inner { width:min(2350px,90vw); grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr); gap:0; min-height:clamp(390px,40vw,1050px); padding-block:clamp(45px,4vw,100px); }
+ .hoppy-story .hoppy-hero h1 { font:italic 900 clamp(90px,13.2vw,340px)/.95 "Arial Black",Arial,sans-serif; letter-spacing:-.075em; margin-bottom:clamp(20px,2vw,48px); }
+ .hoppy-story .hoppy-headline { font-size:clamp(27px,3.4vw,85px); font-weight:900; }
+ .hoppy-story .hoppy-intro { font-size:clamp(15px,1.65vw,40px); margin-top:clamp(15px,1.7vw,40px); }
+ .hoppy-story .hoppy-title-underline { width:clamp(125px,10vw,260px); height:clamp(20px,1.6vw,42px); }
+ .hoppy-story .hoppy-collage { height:clamp(330px,36vw,940px); }
+ .hoppy-story .hoppy-camera { width:59%; left:0; top:0; }
+ .hoppy-story .hoppy-controller { width:39%; left:-5%; bottom:5%; }
+ .hoppy-story .hoppy-headphones { width:39%; left:31%; bottom:0; }
+ .hoppy-story .hoppy-guitar { width:55%; right:-13%; top:9%; }
+ .hoppy-story .hoppy-metrics { padding-block:clamp(25px,2.4vw,60px); }
+ .hoppy-story .hoppy-metrics dd { font-size:clamp(26px,3.2vw,80px); }
+ .hoppy-story .hoppy-metrics dt,.hoppy-story .hoppy-scale dt { font-size:clamp(13px,1.15vw,26px); }
+ .hoppy-story .hoppy-role-strip { font-size:clamp(17px,1.25vw,30px); }
+ .hoppy-story .hoppy-index button,.hoppy-story .hoppy-kicker,.hoppy-story .hoppy-back a { font-size:clamp(14px,1.1vw,27px); }
+ .hoppy-story .hoppy-chapter { padding-block:clamp(48px,5vw,125px); }
+ .hoppy-story .hoppy-reading { font-size:clamp(17px,1.3vw,31px); line-height:1.85; color:#34322f; }
+ .hoppy-story .hoppy-background { gap:clamp(30px,4vw,95px); }
+ .hoppy-story .hoppy-background h2 { font-size:clamp(38px,4.9vw,125px); font-weight:900; }
+ .hoppy-story .hoppy-journey { gap:clamp(20px,1.8vw,45px); }
+ .hoppy-story .hoppy-journey strong { font-size:clamp(16px,1.7vw,42px); }
+ .hoppy-story .hoppy-journey li + li::before { font-size:clamp(25px,2.2vw,52px); left:clamp(-38px,-1.5vw,-18px); }
+ .hoppy-story .hoppy-experience { padding-block:clamp(55px,4.5vw,115px); }
+ .hoppy-story .hoppy-experience-intro h2 { font-size:clamp(30px,3.5vw,88px); }
+ .hoppy-story .hoppy-experience-intro h3 { font-size:clamp(20px,1.7vw,42px); }
+ .hoppy-story .hoppy-experience-intro p,.hoppy-story .hoppy-gallery-caption,.hoppy-story .hoppy-gallery-note { font-size:clamp(15px,1.15vw,28px); }
+ .hoppy-story .hoppy-gallery { --hp-edge:calc((100vw - var(--hp-inner-width))/2); --hp-shot:min(1870px,72vw); gap:clamp(24px,1.8vw,45px); }
+ .hoppy-story .hoppy-gallery-arrow { width:clamp(44px,3.4vw,82px); height:clamp(44px,3.4vw,82px); }
+ .hoppy-story .hoppy-gallery-arrow svg { width:clamp(22px,1.7vw,42px); height:clamp(22px,1.7vw,42px); }
+ .hoppy-story .hoppy-gallery-labels button { font-size:clamp(16px,1.3vw,32px); }
+ .hoppy-story .hoppy-role { gap:clamp(25px,2.2vw,55px); }
+ .hoppy-story .hoppy-role-copy h2,.hoppy-story .hoppy-editorial-copy h2 { font-size:clamp(29px,3.25vw,82px); font-weight:900; }
+ .hoppy-story .hoppy-paper { padding:clamp(28px,2.25vw,58px); padding-bottom:clamp(38px,3vw,75px); }
+ .hoppy-story .hoppy-paper h3 { font-size:clamp(23px,2.25vw,56px); }
+ .hoppy-story .hoppy-paper h4 { font-size:clamp(17px,1.45vw,36px); }
+ .hoppy-story .hoppy-paper p,.hoppy-story .hoppy-engineering-detail p,.hoppy-story .hoppy-lessons p { font-size:clamp(16px,1.25vw,30px); line-height:1.85; }
+ .hoppy-story .hoppy-editorial { gap:clamp(30px,2.1vw,55px) clamp(50px,3.5vw,90px); }
+ .hoppy-story .hoppy-system > div { min-height:clamp(94px,7vw,175px); }
+ .hoppy-story .hoppy-system strong { font-size:clamp(14px,1.3vw,31px); }
+ .hoppy-story .hoppy-system p,.hoppy-story .hoppy-architecture figcaption,.hoppy-story .hoppy-note { font-size:clamp(13px,1vw,24px); }
+ .hoppy-story .hoppy-scale dd { font-size:clamp(23px,2.3vw,55px); }
+ .hoppy-story .hoppy-engineering-detail h3,.hoppy-story .hoppy-lessons h3 { font-size:clamp(18px,1.5vw,36px); }
+ .hoppy-story .hoppy-tech h3,.hoppy-story .hoppy-tech p { font-size:clamp(15px,1.15vw,28px); }
+ .hoppy-story .hoppy-result-award > strong { font-size:clamp(64px,8vw,200px); }
+ .hoppy-story .hoppy-result-award h2 { font-size:clamp(20px,2.4vw,57px); }
+ .hoppy-story .hoppy-result-award p { font-size:clamp(13px,1.1vw,26px); }
+ .hoppy-story .hoppy-action { font-size:clamp(16px,1.3vw,32px); }
+ .hoppy-story .hoppy-footer .hoppy-action { font-size:clamp(20px,2.1vw,52px); }
 }
