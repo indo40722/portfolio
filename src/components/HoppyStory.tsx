@@ -70,17 +70,51 @@ function HoppyGallery() {
   const opener = useRef<HTMLElement | null>(null);
   const scrollPosition = useRef({ x: 0, y: 0, gallery: 0 });
   const previousOverflow = useRef('');
+  const sourceImage = useRef<HTMLElement | null>(null);
+  const animation = useRef<Animation | null>(null);
+  const closing = useRef(false);
+  function transitionFrames() {
+    const panel = lightbox.current?.querySelector<HTMLElement>('.hoppy-lightbox-panel');
+    const source = sourceImage.current;
+    if (!panel || !source || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !panel.animate) return null;
+    const a = source.getBoundingClientRect();
+    const b = panel.getBoundingClientRect();
+    if (!a.width || !a.height || !b.width || !b.height || a.bottom < 0 || a.top > window.innerHeight) return null;
+    const scale = Math.min(1, a.width / b.width, a.height / b.height);
+    return { panel, from: { transform: `translate(${a.left+a.width/2-b.left-b.width/2}px, ${a.top+a.height/2-b.top-b.height/2}px) scale(${scale})`, opacity: .55 }, to: { transform: 'none', opacity: 1 } };
+  }
   function openImage(index: number, trigger: HTMLElement) {
     const dialog = lightbox.current;
     if (!dialog || dialog.open) return;
     opener.current = trigger;
+    sourceImage.current = track.current?.querySelectorAll<HTMLElement>('.hoppy-shot-open')[index] ?? trigger;
     scrollPosition.current = { x: window.scrollX, y: window.scrollY, gallery: track.current?.scrollLeft ?? 0 };
     previousOverflow.current = document.body.style.overflow;
     setExpanded(index);
+    closing.current = false;
     dialog.showModal();
     document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      if (!dialog.open || closing.current) return;
+      const frames = transitionFrames();
+      if (frames) animation.current = frames.panel.animate([frames.from, frames.to], { duration: 250, easing: 'cubic-bezier(.2,.75,.25,1)' });
+    });
+  }
+  function closeImage() {
+    const dialog = lightbox.current;
+    if (!dialog?.open || closing.current) return;
+    closing.current = true;
+    animation.current?.cancel();
+    const frames = transitionFrames();
+    if (!frames) { dialog.close(); return; }
+    const exit = frames.panel.animate([frames.to, frames.from], { duration: 210, easing: 'ease-in', fill: 'forwards' });
+    animation.current = exit;
+    exit.finished.then(() => { if (dialog.open) dialog.close(); }).catch(() => { if (dialog.open) dialog.close(); });
   }
   function restoreGallery() {
+    animation.current?.cancel();
+    animation.current = null;
+    closing.current = false;
     document.body.style.overflow = previousOverflow.current;
     opener.current?.focus({ preventScroll: true });
     if (track.current) track.current.scrollLeft = scrollPosition.current.gallery;
@@ -136,9 +170,9 @@ function HoppyGallery() {
           <button className="hoppy-enlarge" type="button" aria-haspopup="dialog" onClick={event => openImage(active, event.currentTarget)}>画像を拡大 <Maximize2 aria-hidden="true" /></button>
         </div>
       </div>
-      <dialog ref={lightbox} className="hoppy-lightbox" aria-labelledby="hoppy-lightbox-title" onClose={restoreGallery} onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+      <dialog ref={lightbox} className="hoppy-lightbox" aria-labelledby="hoppy-lightbox-title" onClose={restoreGallery} onCancel={event => { event.preventDefault(); closeImage(); }} onClick={event => { if (event.target === event.currentTarget) closeImage(); }}>
         <div className="hoppy-lightbox-panel">
-          <header><h2 id="hoppy-lightbox-title">{screens[expanded].label}</h2><button type="button" className="hoppy-lightbox-close" onClick={() => lightbox.current?.close()} aria-label="拡大画像を閉じる" autoFocus><X aria-hidden="true" />閉じる</button></header>
+          <header><h2 id="hoppy-lightbox-title">{screens[expanded].label}</h2><button type="button" className="hoppy-lightbox-close" onClick={closeImage} aria-label="拡大画像を閉じる" autoFocus><X aria-hidden="true" />閉じる</button></header>
           <img src={screens[expanded].src} alt={screens[expanded].alt} width={screens[expanded].width} height={screens[expanded].height} loading="lazy" />
           <p>{screens[expanded].caption}</p>
         </div>
