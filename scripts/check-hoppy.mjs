@@ -40,6 +40,29 @@ try {
       assert(await section.evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.top<innerHeight}),'TOC scroll failed '+id);
       if(width===1440||width===390) await page.screenshot({path:'hoppy-check/'+width+'-'+id+'.png'});
     }
+    const gallery = page.locator('.hoppy-gallery');
+    const labels = page.locator('.hoppy-gallery-labels button');
+    const next = page.locator('.hoppy-next');
+    const prev = page.locator('.hoppy-prev');
+    assert.equal(await labels.count(),5);
+    assert(await prev.isDisabled());
+    await next.click();
+    await page.waitForFunction(()=>document.querySelectorAll('.hoppy-gallery-labels button')[1]?.getAttribute('aria-pressed')==='true');
+    await labels.nth(4).click();
+    await page.waitForFunction(()=>document.querySelector('.hoppy-next')?.hasAttribute('disabled'));
+    await gallery.focus();
+    await page.keyboard.press('Home');
+    await page.waitForFunction(()=>document.querySelector('.hoppy-prev')?.hasAttribute('disabled'));
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(()=>document.querySelectorAll('.hoppy-gallery-labels button')[1]?.getAttribute('aria-pressed')==='true');
+    await labels.nth(0).click();
+    await page.waitForFunction(()=>document.querySelector('.hoppy-prev')?.hasAttribute('disabled'));
+    if(width===1440||width===390) {
+      await page.screenshot({path:'hoppy-check/'+width+'-gallery.png'});
+      await page.evaluate(()=>window.scrollTo(0,0));
+      await page.screenshot({path:'hoppy-check/'+width+'-hero.png'});
+      await page.screenshot({path:'hoppy-check/'+width+'-full.png',fullPage:true});
+    }
     for(const a of await page.locator('.hoppy-shot a').all()){
       const href=await a.getAttribute('href');
       assert(href);

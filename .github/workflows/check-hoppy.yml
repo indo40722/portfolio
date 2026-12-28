@@ -3,12 +3,13 @@ on:
   pull_request:
     paths:
       - 'src/components/HoppyStory.tsx'
+      - 'src/assets/hoppy-*.webp'
       - 'src/components/hoppy-story.css'
       - 'src/components/ProjectDetailPage.tsx'
       - 'scripts/check-hoppy.mjs'
       - '.github/workflows/check-hoppy.yml'
   push:
-    branches: ['redesign/hoppy-case-study']
+    branches: ['redesign/hoppy-case-study', 'redesign/hoppy-scrapbook']
 permissions:
   contents: read
 jobs:
