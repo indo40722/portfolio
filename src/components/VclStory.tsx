@@ -18,6 +18,7 @@ import typeLimits from '../assets/vcl-type-limits.webp';
 import noteHand from '../assets/vcl-type-note-hand.webp';
 import notePose from '../assets/vcl-type-note-pose.webp';
 import noteMotion from '../assets/vcl-type-note-motion.webp';
+import goldAward from '../assets/vcl-gold-award.webp';
 import './vcl-story.css';
 
 // Coordinates correspond to the approved 1024-wide reference, scaled to the actual viewport.
@@ -35,7 +36,6 @@ function Stroke({x,y,w,h,kind='underline',color='#1548ff'}:{x:number;y:number;w:
 function Shape({x,y,w,h,view,path,fill}:{x:number;y:number;w:number;h:number;view:string;path:string;fill:string}) {
   return <Place x={x} y={y} w={w} h={h} className="vcl-art vcl-shape"><svg viewBox={view} preserveAspectRatio="none" aria-hidden="true"><path d={path} fill={fill}/></svg></Place>;
 }
-function Laurel({reverse=false}:{reverse?:boolean}){return <svg viewBox="0 0 32 74" aria-hidden="true" style={{transform:reverse?'scaleX(-1)':undefined}}><path d="M28 69Q1 44 13 4" fill="none" stroke="currentColor" strokeWidth="2.4"/>{[[9,9,30],[6,21,-35],[12,28,20],[7,38,-40],[17,46,20],[14,53,-50],[24,59,30]].map(([x,y,r])=><ellipse key={y} cx={x} cy={y} rx="2.7" ry="6" transform={`rotate(${r} ${x} ${y})`} fill="currentColor"/>)}</svg>;}
 function FlaskIcon({x,y,w,h,color}:{x:number;y:number;w:number;h:number;color:string}) {
   return <Place x={x} y={y} w={w} h={h} className="vcl-art vcl-flask-icon"><svg viewBox="0 0 100 130" aria-hidden="true"><path d="M38 7Q38 4 42 4H61Q65 4 65 7L65 13 60 15 60 47 83 98Q91 116 74 119H24Q8 115 17 99L41 47V15L38 13Z" fill="#fff" stroke="#0b0b0b" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/><path d="M26 86Q40 78 51 88T70 86L79 105Q83 113 73 113H25Q18 112 23 103Z" fill={color}/></svg></Place>;
 }
@@ -181,7 +181,7 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
       </Board>
       <Board name="outcome" id="vcl-outcome" height={119}>
         <Shape x={0} y={-5} w={788} h={125} view="0 0 788 125" path="M0 12Q83 -9 187 11T397 15T788 11V118Q679 110 563 118T302 117T0 113Z" fill="#ffe333"/>
-        <Place x={29} y={18} w={170} h={88} className="vcl-gold"><button type="button" onClick={showOutcome}><small>HAL EVENT WEEK</small><div><Laurel/><strong>金賞</strong><Laurel reverse/></div></button></Place>
+        <Place x={28} y={15} w={174} h={91} className="vcl-gold vcl-gold-art"><button type="button" onClick={showOutcome} aria-label="HAL EVENT WEEK 金賞の受賞詳細"><img src={goldAward} alt="" decoding="async"/><span className="vcl-type-text">HAL EVENT WEEK 金賞</span></button></Place>
         <Place x={222} y={38} w={69} h={62} fs={10} className="vcl-stat"><button type="button" onClick={showOutcome}>プロトタイプ<br/><strong>銅賞</strong></button></Place>
         <Place x={309} y={34} w={100} h={65} fs={10} className="vcl-stat"><button type="button" onClick={showOutcome}><strong>150名弱</strong><br/>投票・評価</button></Place>
         <Place x={429} y={34} w={55} h={65} fs={10} className="vcl-stat"><button type="button" onClick={showOutcome}><strong>4人</strong><br/>チーム</button></Place>

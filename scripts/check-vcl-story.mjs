@@ -13,6 +13,8 @@ for(const [name,launcher] of [['chromium',chromium],['webkit',webkit]]) {
       await page.locator('.vcl-approved').waitFor();
       await page.locator('.vcl-layout img').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode();}});
       await page.evaluate(()=>document.fonts.ready);
+      assert.equal(await page.locator('.vcl-gold-art img').count(),1,'award artwork is present');
+      assert.equal(await page.getByRole('button',{name:'HAL EVENT WEEK 金賞の受賞詳細'}).count(),1,'award accessible label');
       assert.equal(await page.locator('.vcl-type-title img').count(),7,'all generated headlines are present');
       assert.equal(await page.locator('.vcl-type-note img').count(),3,'all handwritten annotations are present');
       assert.equal(await page.locator('.vcl-type-title h2').count(),7,'semantic headings remain available');

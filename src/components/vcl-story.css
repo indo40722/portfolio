@@ -287,3 +287,10 @@
 @container (min-width:1000px) {
   .vcl-approved .vcl-type-note {z-index:2;pointer-events:none;}
 }
+
+/* Award artwork: independently generated, transparent; keep the yellow results band. */
+.vcl-approved .vcl-gold-art button{display:flex;align-items:center;justify-content:center;position:relative;}
+.vcl-approved .vcl-gold-art img{display:block;width:100%;height:100%;object-fit:contain;}
+.vcl-approved .vcl-gold-art .vcl-type-text{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;}
+.vcl-approved .vcl-stat strong{letter-spacing:-.045em;-webkit-text-stroke:0;}
+@container (max-width:999px){.vcl-approved .vcl-gold-art img{width:min(100%,260px);height:auto;}.vcl-approved .vcl-gold-art{min-height:112px;}}
