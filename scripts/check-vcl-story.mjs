@@ -13,15 +13,17 @@ for(const [name,launcher] of [['chromium',chromium],['webkit',webkit]]) {
       await page.locator('.vcl-approved').waitFor();
       await page.locator('.vcl-layout img').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode();}});
       await page.evaluate(()=>document.fonts.ready);
+      assert.equal(await page.locator('.vcl-limits').count(),0,'removed limitations section stays absent');
+      assert.equal(await page.getByRole('heading',{name:'残された課題',exact:true}).count(),0);
       assert.equal(await page.locator('.vcl-gold-art img').count(),1,'award artwork is present');
       assert.equal(await page.getByRole('button',{name:'HAL EVENT WEEK 金賞の受賞詳細'}).count(),1,'award accessible label');
-      assert.equal(await page.locator('.vcl-type-title img').count(),7,'all generated headlines are present');
+      assert.equal(await page.locator('.vcl-type-title img').count(),6,'all generated headlines are present');
       assert.equal(await page.locator('.vcl-type-note img').count(),3,'all handwritten annotations are present');
-      assert.equal(await page.locator('.vcl-type-title h2').count(),7,'semantic headings remain available');
+      assert.equal(await page.locator('.vcl-type-title h2').count(),6,'semantic headings remain available');
       assert(await page.getByRole('heading',{name:/実験を、\s*手で理解する。/}).count()===1,'hero accessible heading');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' '+width+' overflow');
       assert(await page.evaluate(()=>{
-        const selectors=['.vcl-outcome','.vcl-responsibility','.vcl-limits','.vcl-links','.vcl-footer'];
+        const selectors=['.vcl-outcome','.vcl-responsibility','.vcl-links','.vcl-footer'];
         const bounds=selectors.map(sel=>document.querySelector(sel).getBoundingClientRect());
         return bounds.every((rect,i)=>i===0||rect.top>=bounds[i-1].bottom-1);
       }),'closing chapters do not overlap');
@@ -49,6 +51,16 @@ for(const [name,launcher] of [['chromium',chromium],['webkit',webkit]]) {
       await page.getByRole('dialog',{name:'MediaPipe'}).waitFor();
       await page.getByRole('button',{name:'閉じる',exact:true}).click();
       assert(await page.getByRole('dialog').count()===0);
+      assert.equal(await page.locator('.vcl-feature-screen img').count(),1,'one large feature screenshot');
+      const screen=await page.locator('.vcl-feature-screen').boundingBox();
+      const layout=await page.locator('.vcl-layout').boundingBox();
+      assert(screen&&layout&&screen.width/layout.width >= (layout.width>=1000?.60:.80),'feature screenshot uses meaningful available width');
+      for(const feature of ['実験の選択','フリーモード','トロフィー','学習記録','接続ガイド']){
+        await page.getByRole('button',{name:feature,exact:true}).click();
+        await page.locator('.vcl-feature-screen img').evaluate(img=>img.decode());
+        assert.equal(await page.locator('.vcl-feature-description h3').innerText(),feature);
+        assert.equal(await page.getByRole('button',{name:feature+'の画面を拡大する'}).count(),1);
+      }
       await page.getByRole('button',{name:'接続ガイド',exact:true}).click();
       assert.equal(await page.locator('.vcl-gallery-nav button[aria-pressed=true]').innerText(),'接続ガイド');
       await page.getByRole('button',{name:'接続ガイドの画面を拡大する'}).click();

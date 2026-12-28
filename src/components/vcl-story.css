@@ -102,9 +102,6 @@
 .vcl-approved .vcl-role b{font-weight:900;white-space:nowrap;}
 .vcl-approved .vcl-role span{display:flex;align-items:center;gap:.3em;}
 .vcl-approved .vcl-role span svg{width:1em;height:1em;border-radius:50%;background:var(--vcl-yellow);padding:1px;flex:none;}
-.vcl-approved .vcl-limit-title{background:#080808;color:white;border-radius:45% 15% 40% 14%;transform:rotate(-6deg);display:grid;place-items:center;font-weight:900;}
-.vcl-approved .vcl-limit{border-left:1px solid #aaa;padding-left:calc(7 * var(--u));display:flex;align-items:flex-start;gap:.45em;line-height:1.35;}
-.vcl-approved .vcl-limit p{font:inherit;}
 .vcl-approved .vcl-record a{display:flex;align-items:center;gap:.8em;text-decoration:none;line-height:1.35;}
 .vcl-approved .vcl-record a>svg{width:calc(32 * var(--u));height:calc(32 * var(--u));flex:none;}
 .vcl-approved .vcl-record strong{font-size:calc(18 * var(--u));text-decoration:underline;white-space:nowrap;}
@@ -218,9 +215,6 @@
   .vcl-approved .vcl-award-photo:first-of-type{grid-column:span 2;}
   .vcl-approved .vcl-role{font-size:13px;padding:8px 0;}
   .vcl-approved .vcl-role b{white-space:normal;}
-  .vcl-approved .vcl-limits{gap:10px;}
-  .vcl-approved .vcl-limit-title{align-self:flex-start;padding:7px 18px;font-size:18px;}
-  .vcl-approved .vcl-limit{font-size:13px;line-height:1.5;border-left:0;padding-left:0;}
   .vcl-approved .vcl-links{gap:20px;padding-top:4px;}
   .vcl-approved .vcl-presentation-tile{aspect-ratio:16/9;}
   .vcl-approved .vcl-record{font-size:13px;}
@@ -271,8 +265,6 @@
   position:absolute!important;width:1px!important;height:1px!important;padding:0!important;
   margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;
 }
-.vcl-approved .vcl-limit-title.vcl-type-title {background:none;color:#080808;border-radius:0;padding:0;}
-.vcl-approved .vcl-limit-title .vcl-type-fallback {background:#080808;color:#fff;padding:.3em .6em;}
 @container (max-width:999px) {
   .vcl-approved .vcl-layout .vcl-type-title {height:auto;transform:none;min-width:0;}
   .vcl-approved .vcl-type-title .vcl-type-image {height:auto;width:100%;max-width:480px;}
@@ -280,7 +272,6 @@
   .vcl-approved .vcl-background-title::after,.vcl-approved .vcl-experience-title::after {display:none;}
   .vcl-approved .vcl-hero-first.vcl-type-title {background:linear-gradient(155deg,transparent 42%,#ffe333 42%,#ffe333 82%,transparent 82%);padding:0 0 7px;margin-top:-22px;justify-self:end;width:100%;max-width:480px;}
   .vcl-approved .vcl-prototypes-title .vcl-type-image,.vcl-approved .vcl-learning-title .vcl-type-image {margin-left:auto;}
-  .vcl-approved .vcl-limit-title.vcl-type-title {width:190px;max-width:100%;align-self:flex-start;}
 }
 
 /* Keep the approved blue handwritten notes above the overlapping photo edges. */
@@ -305,12 +296,11 @@
 }
 .vcl-approved .vcl-responsibility .vcl-role b {grid-row:1/3;white-space:normal;font-size:1.12em;}
 .vcl-approved .vcl-responsibility .vcl-role span {min-width:0;}
-.vcl-approved .vcl-limit {align-items:center;line-height:1.6;padding-left:calc(12 * var(--u));}
 .vcl-approved .vcl-links .vcl-video-tile img {object-fit:contain;}
 .vcl-approved .vcl-links .vcl-record a {gap:1em;line-height:1.6;}
 .vcl-approved .vcl-footer a {padding-block:calc(13 * var(--u));}
 @container (min-width:1000px) {
-  .vcl-approved .vcl-responsibility::after,.vcl-approved .vcl-limits::after {
+  .vcl-approved .vcl-responsibility::after {
     content:"";position:absolute;bottom:0;left:calc(42 * var(--u));right:calc(42 * var(--u));height:1px;background:#dedad4;
   }
 }
@@ -322,10 +312,37 @@
   .vcl-approved .vcl-responsibility {padding-block:30px;}
   .vcl-approved .vcl-responsibility .vcl-role button {grid-template-columns:1fr;grid-template-rows:none;gap:10px;}
   .vcl-approved .vcl-responsibility .vcl-role b {grid-row:auto;font-size:16px;margin-bottom:4px;}
-  .vcl-approved .vcl-limits {gap:16px;padding-block:28px;}
-  .vcl-approved .vcl-limit {padding-left:0;align-items:flex-start;}
   .vcl-approved .vcl-links {gap:24px;padding-block:26px 32px;}
   .vcl-approved .vcl-footer a {padding-block:16px;}
 }
 
 .vcl-approved .vcl-responsibility .vcl-role b small {display:block;font-size:.76em;font-weight:650;line-height:1.5;margin-top:.24em;}
+
+
+/* A single readable screenshot replaces the four tiny angled previews. */
+.vcl-approved .vcl-feature-screen {
+  transform:none;border-radius:calc(9 * var(--u));background:#09212c;
+}
+.vcl-approved .vcl-feature-screen img {object-fit:contain;}
+.vcl-approved .vcl-feature-screen button:hover {transform:none;}
+.vcl-approved .vcl-feature-enlarge {
+  position:absolute;right:calc(10 * var(--u));bottom:calc(10 * var(--u));
+  display:flex;align-items:center;gap:.3em;padding:.38em .75em;
+  border-radius:999px;background:#fff;color:#111;font-size:calc(11 * var(--u));font-weight:800;
+}
+.vcl-approved .vcl-feature-enlarge svg {width:1em;height:1em;}
+.vcl-approved .vcl-feature-description {border-top:2px solid #1545ff;padding-top:calc(11 * var(--u));}
+.vcl-approved .vcl-feature-description small {font-weight:800;color:#1545ff;font-size:.84em;letter-spacing:.08em;}
+.vcl-approved .vcl-feature-description h3 {font-size:1.35em;font-weight:900;margin:.15em 0 .35em;}
+.vcl-approved .vcl-feature-description p {line-height:1.65;}
+.vcl-approved .vcl-learning .vcl-gallery-nav button {min-height:38px;}
+.vcl-approved .vcl-learning .vcl-gallery-nav button.vcl-round-nav {width:calc(31 * var(--u));height:calc(31 * var(--u));min-height:0;}
+@container (max-width:999px) {
+  .vcl-approved .vcl-learning {display:flex;gap:16px;padding-block:30px 34px;background:none;}
+  .vcl-approved .vcl-feature-screen {aspect-ratio:1.6;margin:0;width:100%;box-shadow:0 8px 0 #82d9de;}
+  .vcl-approved .vcl-feature-enlarge {font-size:11px;right:8px;bottom:8px;}
+  .vcl-approved .vcl-learning .vcl-gallery-nav>div {gap:4px 6px;}
+  .vcl-approved .vcl-learning .vcl-gallery-nav button {font-size:13px;min-height:44px;}
+  .vcl-approved .vcl-learning .vcl-gallery-nav button.vcl-round-nav {width:38px;height:38px;}
+  .vcl-approved .vcl-feature-description {font-size:14px;padding-top:14px;}
+}

@@ -14,7 +14,6 @@ import typeExperience from '../assets/vcl-type-experience.webp';
 import typePrototypes from '../assets/vcl-type-prototypes.webp';
 import typeSystem from '../assets/vcl-type-system.webp';
 import typeLearning from '../assets/vcl-type-learning.webp';
-import typeLimits from '../assets/vcl-type-limits.webp';
 import noteHand from '../assets/vcl-type-note-hand.webp';
 import notePose from '../assets/vcl-type-note-pose.webp';
 import noteMotion from '../assets/vcl-type-note-motion.webp';
@@ -128,7 +127,7 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
   function showOutcome(){setModal({title:'成果・展示制作物',content:<><p>初期プロトタイプの銅賞とHAL EVENT WEEK金賞。150名弱の方から投票・評価を受けました。</p>{awards.map(a=><p key={a.date+a.prize}><strong>{a.prize}</strong> {a.contest} / {a.date}</p>)}<p>立体文字、NFCタグと投票案内、名刺を用意。名刺を見て展示まで来てくれた人がいたことを確認しました。</p><div className="vcl-detail-grid">{exhibition.map(im=><DetailImage key={im.src} image={im}/>)}</div><h3>本人の担当</h3><p>{project.role}。4人チームのリーダーとして企画・仕様・役割分担、入力方式の比較、実験進行の設計、画面とJoy-Con連携に関わりました。各機能を一人で実装したものではありません。</p></>});}
   const showInput=()=>setModal({title:'Joy-Con実機検証（約14秒）',content:<><video className="vcl-dialog-video" controls autoPlay playsInline preload="metadata" poster={inputPoster} src={joyconDemo}/><p>実機入力と画面上の試験管の動きの連携を検証した映像です。</p></>});
   const showPresentation=()=>setModal({title:'VCL / アプリ紹介動画',content:<>{presentation}<a className="vcl-external-video" href="https://www.youtube.com/watch?v=tIwCEH7rwcs" target="_blank" rel="noreferrer">YouTubeで見る <ArrowUpRight aria-hidden="true"/></a></>});
-  const visibleFeatures=Array.from({length:4},(_,i)=>(selected+i)%features.length);
+  const currentFeature=features[selected];
   return <article className="case-page case-vcl vcl-story vcl-approved">
     <div className="vcl-layout">
       <div className="vcl-back-row"><a href="#works"><ArrowLeft aria-hidden="true"/>作品一覧へ戻る</a></div>
@@ -172,12 +171,13 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
         <Place x={283} y={83} w={345} h={53} fs={10.7} className="vcl-system-note"><button type="button" onClick={showSystem}><Check aria-hidden="true"/><span><b>キャリブレーションと入力補正</b><br/>200サンプルのオフセット、デッドゾーンで揺れを抑え、相補フィルタで加速度とジャイロを統合する。</span></button></Place>
         <Place x={661} y={83} w={338} h={53} fs={10.7} className="vcl-system-note"><button type="button" onClick={showSystem}><Check aria-hidden="true"/><span><b>quests.js によるデータ駆動</b><br/>実験の条件・演出・解説を共通定義に集約。実験を追加・編集しやすい構成にした。</span></button></Place>
       </Board>
-      <Board name="learning" id="vcl-product" height={160}>
-        <Shape x={0} y={18} w={779} h={101} view="0 0 779 101" path="M0 47C58 -15 132 15 207 25S340 45 450 21S637 48 732 54Q805 55 766 84T582 91T331 88T112 97T0 89Z" fill="#82d9de"/>
-        <Place x={797} y={0} w={220} h={91} fs={29} className="vcl-headline vcl-learning-title vcl-type-title"><TitleArt src={typeLearning}>学びを支える、<br/>5つの機能。</TitleArt></Place>
-        <Place x={803} y={91} w={211} h={46} fs={11.5} className="vcl-learning-copy"><p>実験の体験から記録・振り返りまで、授業でも使える一連の学習機能を備えた。</p></Place>
-        {visibleFeatures.map((idx,i)=>{const f=features[idx];return <Place key={i} x={[64,252,439,607][i]} y={[7,13,13,11][i]} w={[179,175,157,139][i]} h={[94,83,83,82][i]} className="vcl-gallery-card" style={{'--rotation':`${[4,-3,-3,-5][i]}deg`} as CSSProperties}><button type="button" onClick={()=>showFeature(idx)} aria-label={f.name+'の画面を拡大する'}>{f.image&&<img src={f.image.src} alt={f.image.alt} loading="lazy"/>}</button></Place>;})}
-        <Place x={213} y={109} w={520} h={24} fs={10} className="vcl-gallery-nav"><div aria-label="学習機能を切り替える"><button type="button" className="vcl-round-nav" aria-label="前の学習機能" onClick={()=>setSelected(i=>(i+features.length-1)%features.length)}><ArrowLeft aria-hidden="true"/></button>{features.map((f,i)=><button key={f.name} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)}>{f.name}</button>)}<button type="button" className="vcl-round-nav" aria-label="次の学習機能" onClick={()=>setSelected(i=>(i+1)%features.length)}><ArrowRight aria-hidden="true"/></button></div></Place>
+      <Board name="learning" id="vcl-product" height={470}>
+        <Shape x={0} y={55} w={718} h={355} view="0 0 718 355" path="M0 75C70 1 143 20 232 40S398 13 475 28S659 65 700 110Q747 170 695 250T510 310T247 325T0 309Z" fill="#82d9de"/>
+        <Place x={730} y={50} w={268} h={125} fs={29} className="vcl-headline vcl-learning-title vcl-type-title"><TitleArt src={typeLearning}>学びを支える、<br/>5つの機能。</TitleArt></Place>
+        <Place x={735} y={188} w={251} h={70} fs={13} className="vcl-learning-copy"><p>実験の体験から記録・振り返りまで、授業でも使える一連の学習機能を備えた。</p></Place>
+        <Place x={43} y={24} w={643} h={383} className="vcl-gallery-card vcl-feature-screen"><button type="button" onClick={()=>showFeature(selected)} aria-label={currentFeature.name+'の画面を拡大する'}>{currentFeature.image&&<img src={currentFeature.image.src} alt={currentFeature.image.alt} loading="lazy"/>}<span className="vcl-feature-enlarge"><ArrowUpRight aria-hidden="true"/>拡大する</span></button></Place>
+        <Place x={43} y={421} w={643} h={37} fs={12} className="vcl-gallery-nav"><div aria-label="学習機能を切り替える"><button type="button" className="vcl-round-nav" aria-label="前の学習機能" onClick={()=>setSelected(i=>(i+features.length-1)%features.length)}><ArrowLeft aria-hidden="true"/></button>{features.map((f,i)=><button key={f.name} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)}>{f.name}</button>)}<button type="button" className="vcl-round-nav" aria-label="次の学習機能" onClick={()=>setSelected(i=>(i+1)%features.length)}><ArrowRight aria-hidden="true"/></button></div></Place>
+        <Place x={735} y={278} w={251} h={128} fs={13} className="vcl-feature-description"><div aria-live="polite"><small>0{selected+1} / 0{features.length}</small><h3>{currentFeature.name}</h3><p>{currentFeature.description}</p></div></Place>
       </Board>
       <Board name="outcome" id="vcl-outcome" height={184}>
         <Shape x={0} y={0} w={1024} h={184} view="0 0 1024 184" path="M0 14Q100 -10 210 12T485 13T760 14T1024 10V172Q890 186 740 174T465 175T190 171T0 174Z" fill="#ffe333"/>
@@ -189,10 +189,6 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
         </Board>
       <Board name="responsibility" height={120}>
         <Place x={42} y={22} w={940} h={80} fs={13} className="vcl-role"><button type="button" onClick={showOutcome}><b>担当したこと<small>チームリーダーとして</small></b>{['企画・仕様整理、技術選定','入力方式の検証と設計','システム実装（quests.jsなど）','チームの進行管理、展示準備'].map(t=><span key={t}><Check aria-hidden="true"/>{t}</span>)}</button></Place>
-      </Board>
-      <Board name="limits" height={146}>
-        <Place x={42} y={34} w={205} h={64} fs={17} className="vcl-limit-title vcl-type-title"><TitleArt src={typeLimits}>残された課題</TitleArt></Place>
-        {['複数PCの展示環境でBluetoothが不安定になるケース','フリーモードの反応評価の科学的な精度検証','ゲスト利用と学校アカウントの学習記録の連続性','学習効果そのものの実証'].map((t,i)=><Place key={t} x={[286,649,286,649][i]} y={i<2?20:79} w={325} h={45} fs={12.5} className="vcl-limit"><span aria-hidden="true">□</span><p>{t}</p></Place>)}
       </Board>
       <Board name="links" height={230}>
         <Stroke x={42} y={76} w={42} h={58} kind="ticks"/>
