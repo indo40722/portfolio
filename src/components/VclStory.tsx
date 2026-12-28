@@ -172,32 +172,34 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
         <Place x={283} y={83} w={345} h={53} fs={10.7} className="vcl-system-note"><button type="button" onClick={showSystem}><Check aria-hidden="true"/><span><b>キャリブレーションと入力補正</b><br/>200サンプルのオフセット、デッドゾーンで揺れを抑え、相補フィルタで加速度とジャイロを統合する。</span></button></Place>
         <Place x={661} y={83} w={338} h={53} fs={10.7} className="vcl-system-note"><button type="button" onClick={showSystem}><Check aria-hidden="true"/><span><b>quests.js によるデータ駆動</b><br/>実験の条件・演出・解説を共通定義に集約。実験を追加・編集しやすい構成にした。</span></button></Place>
       </Board>
-      <Board name="learning" id="vcl-product" height={137}>
+      <Board name="learning" id="vcl-product" height={160}>
         <Shape x={0} y={18} w={779} h={101} view="0 0 779 101" path="M0 47C58 -15 132 15 207 25S340 45 450 21S637 48 732 54Q805 55 766 84T582 91T331 88T112 97T0 89Z" fill="#82d9de"/>
         <Place x={797} y={0} w={220} h={91} fs={29} className="vcl-headline vcl-learning-title vcl-type-title"><TitleArt src={typeLearning}>学びを支える、<br/>5つの機能。</TitleArt></Place>
         <Place x={803} y={91} w={211} h={46} fs={11.5} className="vcl-learning-copy"><p>実験の体験から記録・振り返りまで、授業でも使える一連の学習機能を備えた。</p></Place>
         {visibleFeatures.map((idx,i)=>{const f=features[idx];return <Place key={i} x={[64,252,439,607][i]} y={[7,13,13,11][i]} w={[179,175,157,139][i]} h={[94,83,83,82][i]} className="vcl-gallery-card" style={{'--rotation':`${[4,-3,-3,-5][i]}deg`} as CSSProperties}><button type="button" onClick={()=>showFeature(idx)} aria-label={f.name+'の画面を拡大する'}>{f.image&&<img src={f.image.src} alt={f.image.alt} loading="lazy"/>}</button></Place>;})}
         <Place x={213} y={109} w={520} h={24} fs={10} className="vcl-gallery-nav"><div aria-label="学習機能を切り替える"><button type="button" className="vcl-round-nav" aria-label="前の学習機能" onClick={()=>setSelected(i=>(i+features.length-1)%features.length)}><ArrowLeft aria-hidden="true"/></button>{features.map((f,i)=><button key={f.name} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)}>{f.name}</button>)}<button type="button" className="vcl-round-nav" aria-label="次の学習機能" onClick={()=>setSelected(i=>(i+1)%features.length)}><ArrowRight aria-hidden="true"/></button></div></Place>
       </Board>
-      <Board name="outcome" id="vcl-outcome" height={119}>
-        <Shape x={0} y={-5} w={788} h={125} view="0 0 788 125" path="M0 12Q83 -9 187 11T397 15T788 11V118Q679 110 563 118T302 117T0 113Z" fill="#ffe333"/>
-        <Place x={28} y={15} w={174} h={91} className="vcl-gold vcl-gold-art"><button type="button" onClick={showOutcome} aria-label="HAL EVENT WEEK 金賞の受賞詳細"><img src={goldAward} alt="" decoding="async"/><span className="vcl-type-text">HAL EVENT WEEK 金賞</span></button></Place>
-        <Place x={222} y={38} w={69} h={62} fs={10} className="vcl-stat"><button type="button" onClick={showOutcome}>プロトタイプ<br/><strong>銅賞</strong></button></Place>
-        <Place x={309} y={34} w={100} h={65} fs={10} className="vcl-stat"><button type="button" onClick={showOutcome}><strong>150名弱</strong><br/>投票・評価</button></Place>
-        <Place x={429} y={34} w={55} h={65} fs={10} className="vcl-stat"><button type="button" onClick={showOutcome}><strong>4人</strong><br/>チーム</button></Place>
-        {[exhibition[0],exhibition[2]].map((im,i)=>im&&<Place key={im.src} x={i?660:488} y={i?22:30} w={i?123:164} h={i?99:87} className="vcl-award-photo" style={{'--rotation':i?'-7deg':'-3deg'} as CSSProperties}><button type="button" onClick={showOutcome} aria-label={im.alt+'を拡大する'}><img src={im.src} alt={im.alt} loading="lazy"/></button></Place>)}
-        <Place x={804} y={14} w={212} h={102} fs={11} className="vcl-role"><button type="button" onClick={showOutcome}><b>担当したこと（チームリーダーとして）</b>{['企画・仕様整理、技術選定','入力方式の検証と設計','システム実装（quests.jsなど）','チームの進行管理、展示準備'].map(t=><span key={t}><Check aria-hidden="true"/>{t}</span>)}</button></Place>
+      <Board name="outcome" id="vcl-outcome" height={184}>
+        <Shape x={0} y={0} w={1024} h={184} view="0 0 1024 184" path="M0 14Q100 -10 210 12T485 13T760 14T1024 10V172Q890 186 740 174T465 175T190 171T0 174Z" fill="#ffe333"/>
+        <Place x={36} y={30} w={194} h={115} className="vcl-gold vcl-gold-art"><button type="button" onClick={showOutcome} aria-label="HAL EVENT WEEK 金賞の受賞詳細"><img src={goldAward} alt="" decoding="async"/><span className="vcl-type-text">HAL EVENT WEEK 金賞</span></button></Place>
+        <Place x={249} y={55} w={91} h={74} fs={11} className="vcl-stat"><button type="button" onClick={showOutcome}>プロトタイプ<br/><strong>銅賞</strong></button></Place>
+        <Place x={353} y={55} w={117} h={74} fs={11} className="vcl-stat"><button type="button" onClick={showOutcome}><strong>150名弱</strong><br/>投票・評価</button></Place>
+        <Place x={484} y={55} w={65} h={74} fs={11} className="vcl-stat vcl-stat-last"><button type="button" onClick={showOutcome}><strong>4人</strong><br/>チーム</button></Place>
+        {[exhibition[0],exhibition[2]].map((im,i)=>im&&<Place key={im.src} x={i?804:578} y={i?29:34} w={i?177:209} h={i?124:120} className={"vcl-award-photo "+(i===0?"vcl-award-photo-main":"")} style={{'--rotation':i?'-7deg':'-3deg'} as CSSProperties}><button type="button" onClick={showOutcome} aria-label={im.alt+'を拡大する'}><img src={im.src} alt={im.alt} loading="lazy"/></button></Place>)}
+        </Board>
+      <Board name="responsibility" height={120}>
+        <Place x={42} y={22} w={940} h={80} fs={13} className="vcl-role"><button type="button" onClick={showOutcome}><b>担当したこと<small>チームリーダーとして</small></b>{['企画・仕様整理、技術選定','入力方式の検証と設計','システム実装（quests.jsなど）','チームの進行管理、展示準備'].map(t=><span key={t}><Check aria-hidden="true"/>{t}</span>)}</button></Place>
       </Board>
-      <Board name="limits" height={60}>
-        <Place x={43} y={1} w={181} h={53} fs={17} className="vcl-limit-title vcl-type-title"><TitleArt src={typeLimits}>残された課題</TitleArt></Place>
-        {['複数PCの展示環境でBluetoothが不安定になるケース','フリーモードの反応評価の科学的な精度検証','ゲスト利用と学校アカウントの学習記録の連続性','学習効果そのものの実証'].map((t,i)=><Place key={t} x={[257,454,648,855][i]} y={13} w={[171,170,179,153][i]} h={37} fs={10.5} className="vcl-limit"><span aria-hidden="true">□</span><p>{t}</p></Place>)}
+      <Board name="limits" height={146}>
+        <Place x={42} y={34} w={205} h={64} fs={17} className="vcl-limit-title vcl-type-title"><TitleArt src={typeLimits}>残された課題</TitleArt></Place>
+        {['複数PCの展示環境でBluetoothが不安定になるケース','フリーモードの反応評価の科学的な精度検証','ゲスト利用と学校アカウントの学習記録の連続性','学習効果そのものの実証'].map((t,i)=><Place key={t} x={[286,649,286,649][i]} y={i<2?20:79} w={325} h={45} fs={12.5} className="vcl-limit"><span aria-hidden="true">□</span><p>{t}</p></Place>)}
       </Board>
-      <Board name="links" height={91}>
-        <Stroke x={97} y={15} w={42} h={58} kind="ticks"/>
-        <Place x={144} y={9} w={360} h={76} className="vcl-presentation-tile"><VideoTile poster={videoPoster} title="VCL / アプリ紹介動画" duration="0:40" onClick={showPresentation}/></Place>
-        <Place x={551} y={18} w={2} h={55} className="vcl-art"><svg viewBox="0 0 2 55" aria-hidden="true"><path d="M1 0V55" stroke="#333"/></svg></Place>
-        <Place x={611} y={18} w={245} h={57} fs={12} className="vcl-record"><a href="https://github.com/indo40722/vcl-case-study" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8A11.2 11.2 0 0 0 8.5 22.6c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.7.08-.7.08-.7 1.13.08 1.73 1.16 1.73 1.16 1.01 1.72 2.65 1.22 3.3.94.1-.73.4-1.22.72-1.5-2.5-.29-5.13-1.26-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.08 1.15a10.6 10.6 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.56.23 2.71.12 3 .72.79 1.15 1.8 1.15 3.03 0 4.32-2.63 5.28-5.14 5.56.4.35.77 1.04.77 2.09v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg><div><b>制作記録（GitHub）</b><br/><strong>vcl-case-study <ArrowUpRight aria-hidden="true"/></strong><br/>要件定義・設計・実装・検証の詳細を公開。</div></a></Place>
-        <FlaskIcon x={885} y={8} w={63} h={79} color="#ffe333"/>
+      <Board name="links" height={230}>
+        <Stroke x={42} y={76} w={42} h={58} kind="ticks"/>
+        <Place x={96} y={21} w={312} h={176} className="vcl-presentation-tile"><VideoTile poster={videoPoster} title="VCL / アプリ紹介動画" duration="0:40" onClick={showPresentation}/></Place>
+        <Place x={469} y={42} w={2} h={140} className="vcl-art"><svg viewBox="0 0 2 140" aria-hidden="true"><path d="M1 0V140" stroke="#aaa"/></svg></Place>
+        <Place x={529} y={67} w={355} h={100} fs={13} className="vcl-record"><a href="https://github.com/indo40722/vcl-case-study" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8A11.2 11.2 0 0 0 8.5 22.6c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.7.08-.7.08-.7 1.13.08 1.73 1.16 1.73 1.16 1.01 1.72 2.65 1.22 3.3.94.1-.73.4-1.22.72-1.5-2.5-.29-5.13-1.26-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.08 1.15a10.6 10.6 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.56.23 2.71.12 3 .72.79 1.15 1.8 1.15 3.03 0 4.32-2.63 5.28-5.14 5.56.4.35.77 1.04.77 2.09v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg><div><b>制作記録（GitHub）</b><br/><strong>vcl-case-study <ArrowUpRight aria-hidden="true"/></strong><br/>要件定義・設計・実装・検証の詳細を公開。</div></a></Place>
+        <FlaskIcon x={915} y={63} w={63} h={79} color="#ffe333"/>
       </Board>
       <footer className="vcl-footer"><a href="#works"><strong>ほかの作品を見る。</strong><span className="vcl-footer-line"/><span className="vcl-footer-arrow"><ArrowRight aria-hidden="true"/></span></a></footer>
     </div>

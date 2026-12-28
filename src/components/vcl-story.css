@@ -294,3 +294,38 @@
 .vcl-approved .vcl-gold-art .vcl-type-text{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;}
 .vcl-approved .vcl-stat strong{letter-spacing:-.045em;-webkit-text-stroke:0;}
 @container (max-width:999px){.vcl-approved .vcl-gold-art img{width:min(100%,260px);height:auto;}.vcl-approved .vcl-gold-art{min-height:112px;}}
+
+
+/* Closing chapters: keep the approved artwork and wave shapes, give each subject its own breathing room. */
+.vcl-approved .vcl-stat-last {border-right:0;}
+.vcl-approved .vcl-award-photo img {object-fit:contain;background:#f8f6f2;}
+.vcl-approved .vcl-responsibility .vcl-role button {
+  display:grid;align-items:center;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);
+  grid-template-rows:repeat(2,minmax(0,1fr));gap:calc(8 * var(--u)) calc(20 * var(--u));text-align:left;line-height:1.55;
+}
+.vcl-approved .vcl-responsibility .vcl-role b {grid-row:1/3;white-space:normal;font-size:1.12em;}
+.vcl-approved .vcl-responsibility .vcl-role span {min-width:0;}
+.vcl-approved .vcl-limit {align-items:center;line-height:1.6;padding-left:calc(12 * var(--u));}
+.vcl-approved .vcl-links .vcl-video-tile img {object-fit:contain;}
+.vcl-approved .vcl-links .vcl-record a {gap:1em;line-height:1.6;}
+.vcl-approved .vcl-footer a {padding-block:calc(13 * var(--u));}
+@container (min-width:1000px) {
+  .vcl-approved .vcl-responsibility::after,.vcl-approved .vcl-limits::after {
+    content:"";position:absolute;bottom:0;left:calc(42 * var(--u));right:calc(42 * var(--u));height:1px;background:#dedad4;
+  }
+}
+@container (max-width:999px) {
+  .vcl-approved .vcl-outcome {grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 10px;padding-block:26px;}
+  .vcl-approved .vcl-outcome .vcl-stat {grid-column:span 2;min-height:70px;}
+  .vcl-approved .vcl-outcome .vcl-stat strong {font-size:clamp(17px,4.8vw,28px);}
+  .vcl-approved .vcl-outcome .vcl-award-photo {grid-column:span 3;aspect-ratio:1.45;}
+  .vcl-approved .vcl-responsibility {padding-block:30px;}
+  .vcl-approved .vcl-responsibility .vcl-role button {grid-template-columns:1fr;grid-template-rows:none;gap:10px;}
+  .vcl-approved .vcl-responsibility .vcl-role b {grid-row:auto;font-size:16px;margin-bottom:4px;}
+  .vcl-approved .vcl-limits {gap:16px;padding-block:28px;}
+  .vcl-approved .vcl-limit {padding-left:0;align-items:flex-start;}
+  .vcl-approved .vcl-links {gap:24px;padding-block:26px 32px;}
+  .vcl-approved .vcl-footer a {padding-block:16px;}
+}
+
+.vcl-approved .vcl-responsibility .vcl-role b small {display:block;font-size:.76em;font-weight:650;line-height:1.5;margin-top:.24em;}
