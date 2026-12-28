@@ -152,10 +152,7 @@ export function HoppyStory({ project }: { project: Project }) {
         <section className="hoppy-chapter hoppy-background hoppy-inner" id="hoppy-background" tabIndex={-1}>
           <div className="hoppy-background-copy">
             <h2>買う前に、<br /><span className="hoppy-highlight">試したい。</span></h2>
-            <div className="hoppy-reading">
-              <p>{project.detail.lead}</p>
-              <p>道具を選ぶための情報と、実際に試すための手段を、ひとつのサービスにまとめることを目指しました。</p>
-            </div>
+            <div className="hoppy-reading"><p>カメラやキャンプ道具などは初期費用が高く、どれを選べばよいか分からない。まずは試して、経験者に相談できる場所を目指しました。</p><details className="hoppy-background-details"><summary>企画の背景を詳しく見る</summary><p>{project.detail.lead}</p><p>道具を選ぶための情報と、実際に試すための手段を、ひとつのサービスにまとめることを目指しました。</p></details></div>
           </div>
           <div className="hoppy-journey-wrap">
             <ol className="hoppy-journey" aria-label="想定した利用の流れ">

@@ -341,3 +341,22 @@
  .hoppy-story .hoppy-award-mark { font-size:clamp(52px,13vw,100px); }
  .hoppy-story .hoppy-footer .hoppy-action { padding:26px 36px; }
 }
+
+/* Optical corrections after comparing the 1440px capture to the approved reference. */
+.hoppy-story .hoppy-paper h3 { white-space:nowrap; font-size:clamp(20px,1.85vw,44px); gap:.25em; }
+.hoppy-story .hoppy-paper h3 svg { width:1em; height:1em; }
+.hoppy-story .hoppy-background-details { margin-top:12px; }
+.hoppy-story .hoppy-background-details summary { cursor:pointer; color:var(--hp-blue); font-size:.88em; font-weight:750; }
+.hoppy-story .hoppy-background-details p { margin-top:12px; }
+.hoppy-story .hoppy-journey strong { text-decoration:underline; text-decoration-color:var(--hp-blue); text-decoration-thickness:.15em; text-underline-offset:.18em; }
+.hoppy-story .hoppy-journey li:nth-child(2) strong { text-decoration-color:#d8b900; }
+@media(min-width:801px) {
+ .hoppy-story .hoppy-chapter { padding-block:clamp(34px,3.6vw,88px); }
+ .hoppy-story .hoppy-paper { padding-inline:clamp(24px,2.8vw,66px); }
+ .hoppy-story .hoppy-metrics { padding-block:clamp(18px,1.6vw,42px); }
+ .hoppy-story .hoppy-background h2 { margin-bottom:20px; }
+ .hoppy-story .hoppy-journey-arrow { width:66%; }
+}
+@media(max-width:800px) {
+ .hoppy-story .hoppy-paper h3 { font-size:clamp(22px,5vw,30px); }
+}
