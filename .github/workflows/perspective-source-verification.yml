@@ -32,3 +32,58 @@ jobs:
           path: sources/
           if-no-files-found: error
           retention-days: 1
+
+  embed-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check official oEmbed metadata
+        shell: bash
+        run: |
+          for id in 4Bi3ONOAsZY LirAmve0kX4; do
+            echo "Video ID: $id"
+            curl --silent --show-error --location --max-time 25 --get 'https://www.youtube.com/oembed' --data-urlencode "url=https://www.youtube.com/watch?v=$id" --data-urlencode 'format=json' -w '\nHTTP %{http_code}\n' || true
+          done
+      - name: Test official player events
+        shell: bash
+        run: |
+          mkdir -p /tmp/pa-embed-check
+          cd /tmp/pa-embed-check
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright
+          npx playwright install chromium
+          cat > verify.cjs <<'JS'
+          const { chromium } = require('playwright');
+          const http = require('node:http');
+          (async () => {
+            const ids = ['4Bi3ONOAsZY','LirAmve0kX4'];
+            const html = `<!doctype html><html><head><meta name="referrer" content="strict-origin-when-cross-origin"></head><body><button id="play">Play</button><div id="player"></div><script>
+            const id = new URLSearchParams(location.search).get('id');
+            window.events = [];
+            window.onYouTubeIframeAPIReady = () => {
+              window.player = new YT.Player('player', {width:640,height:360,videoId:id,playerVars:{origin:location.origin,playsinline:1,...(id==='LirAmve0kX4'?{start:8757,end:8937}:{})},events:{
+                onReady:e=>{window.events.push({type:'ready'});document.getElementById('play').onclick=()=>e.target.playVideo()},
+                onStateChange:e=>window.events.push({type:'state',value:e.data}),
+                onError:e=>window.events.push({type:'error',value:e.data})}});
+            };
+            </script><script src="https://www.youtube.com/iframe_api"></script></body></html>`;
+            const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html');res.end(html)});
+            await new Promise(r=>server.listen(8765,'127.0.0.1',r));
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            try {
+              for(const id of ids){
+                const page=await browser.newPage();
+                await page.goto('http://127.0.0.1:8765/?id='+id,{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.events?.some(e=>e.type==='ready'||e.type==='error'),{},{timeout:20000}).catch(()=>{});
+                const events=await page.evaluate(()=>window.events);
+                if(events.some(e=>e.type==='ready')&&!events.some(e=>e.type==='error')){
+                  await page.locator('#play').click();
+                  await page.waitForFunction(()=>window.events?.some(e=>e.type==='error'||(e.type==='state'&&e.value===1)),{},{timeout:20000}).catch(()=>{});
+                }
+                console.log(JSON.stringify({id,events:await page.evaluate(()=>window.events)}));
+                await page.close();
+              }
+            } finally {await browser.close();server.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node verify.cjs
