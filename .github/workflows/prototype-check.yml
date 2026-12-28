@@ -1,7 +1,7 @@
 name: Prototype build and browser checks
 on:
   push:
-    branches: ['design/omoi-case-study-prototype', 'design/omoi-v06-editorial']
+    branches: ['design/omoi-case-study-prototype', 'design/omoi-v06-editorial', 'design/omoi-v18-paper']
 permissions:
   contents: read
 jobs:
@@ -30,7 +30,10 @@ jobs:
             const errors=[];
             page.on('pageerror',e=>errors.push(e.message));
             await page.goto('http://127.0.0.1:4173/#/works/omoi',{waitUntil:'networkidle'});
-            await page.locator('.omoi-editorial').waitFor();
+            await page.locator('.omoi-v18').waitFor();
+            if(await page.locator('.om18-compare article').count()!==3)throw Error('Missing comparisons');
+            if(await page.locator('.om18-flow img').count()!==1)throw Error('Missing concept flow');
+            if(await page.locator('.om18-hero-art img').count()!==1)throw Error('Missing generated key visual');
             if (!(await page.getByRole('heading',{name:'omoi',exact:true}).isVisible())) throw Error('Missing project title');
             if (!(await page.locator('.omoi-catch').isVisible())) throw Error('Missing concept');
             if (await page.locator('.omoi-stack li').count()!==11) throw Error('Missing technology items');
@@ -39,6 +42,7 @@ jobs:
             if (await page.locator('.omoi-award').count()!==1) throw Error('Missing award');
             if (await page.locator('.omoi-links a').getAttribute('href')!=='https://omoi-506412.web.app/') throw Error('Missing demo link');
             await page.locator('.omoi-editorial img').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode();}});
+            await page.emulateMedia({reducedMotion:'reduce'});
             await page.screenshot({path:'screenshots/'+name+'.png',fullPage:true});
             for (const [name,id] of [['概要','overview'],['体験設計','experience'],['システム','system'],['担当・実装','development'],['受賞','recognition'],['技術','technology'],['デモ','links']]){
               await page.getByRole('button',{name,exact:true}).click();
