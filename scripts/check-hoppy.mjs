@@ -103,6 +103,10 @@ try {
     await modal.waitFor({state:'visible'});
     assert.equal(page.url(),initialUrl);
     assert.equal(await modal.locator('h2').textContent(),'体験投稿');
+    const modalGeometry=await modal.evaluate(el=>({width:el.getBoundingClientRect().width/innerWidth,height:el.getBoundingClientRect().height/innerHeight,backdrop:getComputedStyle(el,'::backdrop').backgroundColor}));
+    assert(modalGeometry.width<= (width<=800?.89:.81),JSON.stringify(modalGeometry));
+    assert(modalGeometry.height<=.81,JSON.stringify(modalGeometry));
+    assert(modalGeometry.backdrop.includes('0.38'),JSON.stringify(modalGeometry));
     assert(await modal.locator('img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
     if(width===390||width===1440) await page.screenshot({path:'hoppy-check/'+width+'-lightbox.png'});
     await modal.locator('.hoppy-lightbox-close').click();
@@ -114,6 +118,11 @@ try {
     await page.locator('.hoppy-shot-open').first().click();
     await modal.waitFor({state:'visible'});
     await page.keyboard.press('Escape');
+    await modal.waitFor({state:'hidden'});
+    assert.equal(page.url(),initialUrl);
+    await enlarge.click();
+    await modal.waitFor({state:'visible'});
+    await page.mouse.click(2,2);
     await modal.waitFor({state:'hidden'});
     assert.equal(page.url(),initialUrl);
     await page.locator('.hoppy-footer a').click();
