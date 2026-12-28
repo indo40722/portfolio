@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, UsersRound, Headphones, Award, Database, FileCode, Server } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, UsersRound, Headphones, Database, FileCode, Server } from 'lucide-react';
 import type { Project } from '../content/portfolio';
 import { awardItems } from '../content/portfolio';
 import overview from '../assets/hoppy-overview.png';
@@ -17,6 +17,9 @@ import tent from '../assets/hoppy-tent.webp';
 import conversation from '../assets/hoppy-conversation.webp';
 import arrowLoop from '../assets/hoppy-arrow-loop.webp';
 import bluePaper from '../assets/hoppy-paper-blue.webp';
+import laurelLeft from '../assets/hoppy-laurel-left.webp';
+import laurelRight from '../assets/hoppy-laurel-right.webp';
+import sparkle from '../assets/hoppy-sparkle.webp';
 import './hoppy-story.css';
 
 const sections = [
@@ -226,7 +229,7 @@ export function HoppyStory({ project }: { project: Project }) {
 
         <section className="hoppy-chapter hoppy-result" id="hoppy-result" tabIndex={-1} aria-label="受賞・関連資料">
           <div className="hoppy-result-inner hoppy-inner">
-            {awards.map(award => <div className="hoppy-result-award" key={award.date + award.prize}><strong><Award aria-hidden="true" />{award.prize}</strong><div><h2>{award.contest}</h2><p>{award.date} / チーム受賞</p>{project.link && <div className="hoppy-resource"><a className="hoppy-action" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true" /></a></div>}</div></div>)}
+            {awards.map(award => <div className="hoppy-result-award" key={award.date + award.prize}><strong className="hoppy-award-mark"><img src={laurelLeft} alt="" width={217} height={361} loading="lazy" /><span>{award.prize}<img className="hoppy-award-sparkle" src={sparkle} alt="" width={97} height={102} loading="lazy" /></span><img src={laurelRight} alt="" width={212} height={359} loading="lazy" /></strong><div><h2>{award.contest}</h2><p>{award.date} / チーム受賞</p>{project.link && <div className="hoppy-resource"><a className="hoppy-action" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true" /></a></div>}</div></div>)}
             <footer className="hoppy-footer"><a className="hoppy-action hoppy-action-dark" href="#works">作品一覧へ<ArrowUpRight aria-hidden="true" /></a></footer>
           </div>
         </section>
