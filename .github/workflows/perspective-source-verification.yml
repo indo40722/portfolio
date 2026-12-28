@@ -1,0 +1,34 @@
+name: Perspective Ads source asset verification
+on:
+  push:
+    branches: [design/perspective-source-check-20261228]
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Retrieve existing public source images
+        shell: bash
+        run: |
+          mkdir -p sources
+          fetch() {
+            local output="$1" url="$2"
+            if curl --fail --location --silent --show-error --max-time 30 --retry 1 -A 'IndoLab-Portfolio-Asset-Verification/1.0 (https://github.com/indo40722/portfolio)' "$url" -o "sources/$output"; then
+              file "sources/$output"
+              sha256sum "sources/$output"
+            else
+              echo "Source unavailable: $output"
+              rm -f "sources/$output"
+            fi
+          }
+          fetch dotonbori.jpg 'https://upload.wikimedia.org/wikipedia/commons/9/9f/Dotonbori_street_crowd_Osaka.jpg'
+          fetch inspiration.jpg 'https://i.ytimg.com/vi/4Bi3ONOAsZY/hqdefault.jpg'
+          fetch presentation.jpg 'https://i.ytimg.com/vi/LirAmve0kX4/hqdefault.jpg'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perspective-source-reference
+          path: sources/
+          if-no-files-found: error
+          retention-days: 1
