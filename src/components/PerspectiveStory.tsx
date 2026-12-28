@@ -7,6 +7,8 @@ import street from '../assets/pa-v18-dotonbori.webp';
 import front from '../assets/pa-v18-front.webp';
 import cutaway from '../assets/pa-v18-cutaway.webp';
 import cover from '../assets/perspective-thumbnail.webp';
+import typeTitle from '../assets/pa-type-title-v02.png';
+import typeOneStep from '../assets/pa-type-one-step-v01.png';
 import './perspective-v18.css';
 
 const states = ['左（特典）','正面（通常の商品広告）','右（断面）'] as const;
@@ -54,8 +56,8 @@ export function PerspectiveStory({project,diagram,awards}:{project:Project;diagr
   <div className="p18-back"><a href="#works"><ArrowLeft aria-hidden="true"/> 作品一覧に戻る</a><span>INDO LAB / PROJECT 2026</span></div>
   <header className="p18-hero" ref={hero}>
    <div className="p18-hero-art" aria-hidden="true"><img src={city} alt="" fetchPriority="high"/></div>
-   <h1>Perspecti<span>ve</span><br/>Ads</h1>
-   <div className="p18-hero-copy"><Slash>一歩ずれると、<br/>広告の奥が見える。</Slash><p>見る人の位置に応じて、<br/>広告の奥に隠れた情報が現れる<br/>インタラクティブ広告の試作。</p><button className="p18-cta" type="button" onClick={jump}>▶ 作品の仕組みを体験する</button><strong>技育展2026 決勝大会 / SHIFT賞</strong></div>
+   <h1 className="p18-generated-title"><span className="p18-sr-only">Perspective Ads</span><img src={typeTitle} alt="" width={1811} height={715} fetchPriority="high"/><span className="p18-title-paper" aria-hidden="true"/></h1>
+   <div className="p18-hero-copy"><h2 className="p18-generated-copy"><span className="p18-copy-first"><img src={typeOneStep} alt="一歩ずれると、" width={2101} height={444} fetchPriority="high"/></span><span className="p18-copy-second">広告の奥が見える。</span></h2><p>見る人の位置に応じて、<br/>広告の奥に隠れた情報が現れる<br/>インタラクティブ広告の試作。</p><button className="p18-cta" type="button" onClick={jump}>▶ 作品の仕組みを体験する</button><strong>技育展2026 決勝大会 / SHIFT賞</strong></div>
    <div className="p18-hero-deck" aria-hidden="true"><div className="p18-hero-bonus"><strong>特典</strong><span>視点を変えると、<br/>新しい発見</span></div><div className="p18-hero-card"><img src={front} alt="" fetchPriority="high"/><b>炭火焼きリブアイ</b></div></div>
    <span className="p18-hero-credit">コンセプトビジュアル</span>
   </header>

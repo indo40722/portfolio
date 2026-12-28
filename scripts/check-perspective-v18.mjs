@@ -10,6 +10,11 @@ for(const width of [1440,390]){
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:4173/portfolio/#/works/perspective-ads',{waitUntil:'networkidle'});
  await page.locator('.pav18 h1').waitFor();
+ if(await page.locator('.p18-generated-title').count()){
+  assert.equal(await page.locator('.p18-generated-title').textContent(),'Perspective Ads');
+  assert.equal(await page.locator('.p18-copy-first img').getAttribute('alt'),'一歩ずれると、');
+  assert.equal(await page.locator('.p18-copy-second').textContent(),'広告の奥が見える。');
+ }
  await page.evaluate(async()=>{for(const img of document.querySelectorAll('.pav18 img')){img.loading='eager';await img.decode().catch(()=>{})}await document.fonts.ready});
  const sizes=await page.evaluate(()=>({inner:innerWidth,scroll:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,images:[...document.querySelectorAll('.pav18 img')].map(i=>({url:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0})),kickers:[...document.querySelectorAll('.p18-kicker')].map(x=>x.textContent)}));
  console.log(JSON.stringify({width,...sizes}));
