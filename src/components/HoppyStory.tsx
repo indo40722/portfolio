@@ -30,8 +30,8 @@ const sections = [
 
 const screens = [
   { src: community, width: 1920, height: 1080, alt: 'Hoppyの体験投稿詳細。写真、いいね、コメントを表示', label: '体験投稿', caption: '経験者の投稿から道具の使い方や体験を知る。' },
-  { src: profile, width: 1920, height: 1080, alt: 'Hoppyのプロフィール。公開中の商品、投稿、フォロー状態', label: 'プロフィール', caption: '利用者の出品商品や公開投稿をまとめて確認する。' },
   { src: questions, width: 1981, height: 1376, alt: 'HoppyのQ&A画面資料。質問、回答、回答入力欄', label: 'Q&A', caption: '制作時の質問・回答画面の設計資料。' },
+  { src: profile, width: 1920, height: 1080, alt: 'Hoppyのプロフィール。公開中の商品、投稿、フォロー状態', label: 'プロフィール', caption: '利用者の出品商品や公開投稿をまとめて確認する。' },
   { src: listing, width: 1920, height: 1080, alt: 'Hoppyの出品確認。商品画像、レンタル価格、購入価格、商品説明', label: '出品確認', caption: '登録する商品情報を確認するチーム制作の画面。' },
   { src: overview, width: 1200, height: 675, alt: 'Hoppyの概要資料。レンタル、検索・出品、コミュニティの3つの機能', label: 'サービス概要', caption: '制作時の発表資料。チーム全体のサービス構成。' },
 ];
@@ -181,7 +181,7 @@ export function HoppyStory({ project }: { project: Project }) {
           </div>
           <div className="hoppy-paper hoppy-paper-support">
             <h3>サポート</h3>
-            {scope.slice(3).map(item => <section key={item.title}><h4>{item.title}</h4><p>{item.body}</p></section>)}
+            <ul className="hoppy-support-list">{['お問い合わせ','FAQ','利用ガイド','各種ガイドライン'].map(item => <li key={item}>{item}</li>)}</ul><p>{scope[3].body.replace('お問い合わせ、FAQ、利用ガイド、各種ガイドライン。','')}</p>
           </div>
         </section>
 
