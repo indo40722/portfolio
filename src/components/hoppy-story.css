@@ -3,6 +3,7 @@
   --hp-paper: #f9f6e9; --hp-ink: #171717; --hp-muted: #45433e;
   --hp-blue: #1742db; --hp-yellow: #ffe526; --hp-rule: #d6d2c6;
   background: var(--hp-paper); color: var(--hp-ink); overflow: clip;
+  font-synthesis: weight;
 }
 .hoppy-story *, .hoppy-story *::before, .hoppy-story *::after { box-sizing: border-box; }
 .hoppy-story .hoppy-shell { width: 100%; min-width: 0; }
@@ -20,7 +21,7 @@
 .hoppy-story .hoppy-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hp-yellow); clip-path: polygon(0 12%,6% 2%,18% 6%,27% 4%,40% 7%,51% 0,64% 4%,76% 1%,88% 4%,100% 1%,100% 96%,89% 100%,77% 96%,63% 99%,51% 95%,38% 100%,26% 96%,16% 100%,6% 96%,0 91%); }
 .hoppy-story .hoppy-hero-inner { min-height: clamp(390px,40vw,590px); display: grid; grid-template-columns: minmax(0, .94fr) minmax(0,1fr); align-items: center; gap: 10px; padding-block: 58px 64px; }
 .hoppy-story .hoppy-hero-copy { position: relative; z-index: 2; }
-.hoppy-story .hoppy-hero h1 { font: italic 900 clamp(76px,11vw,160px)/.96 Arial,sans-serif; letter-spacing: -.07em; margin-bottom: 28px; }
+.hoppy-story .hoppy-hero h1 { font: italic 900 clamp(76px,11vw,160px)/.96 'Arial Black', Arial, sans-serif; letter-spacing: -.07em; margin-bottom: 28px; }
 .hoppy-story .hoppy-headline { font-size: clamp(24px,3.25vw,45px); line-height: 1.45; font-weight: 850; letter-spacing: -.04em; }
 .hoppy-story .hoppy-intro { font-size: clamp(14px,1.4vw,20px); margin-top: 22px; font-weight: 750; line-height: 1.7; }
 .hoppy-story .hoppy-title-underline { display:block; width: 125px; height: 22px; object-fit: fill; transform: rotate(-4deg); margin: 8px 0 0 13%; }
@@ -31,7 +32,7 @@
 .hoppy-story .hoppy-controller { width: 38%; left: -4%; bottom: 7%; transform:rotate(-9deg); z-index:4; }
 .hoppy-story .hoppy-headphones { width: 37%; left: 32%; bottom: 0; transform:rotate(9deg); z-index:5; }
 .hoppy-story .hoppy-guitar { width: 49%; right: -9%; top: 14%; transform:rotate(13deg); z-index:2; }
-.hoppy-story .hoppy-collage-arrow { position:absolute; width:30%; height:auto; top:22%; right:13%; transform:rotate(15deg); z-index:1; }
+.hoppy-story .hoppy-collage-arrow { position:absolute; width:30%; height:auto; top:5%; right:7%; transform:rotate(15deg); z-index:1; }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
  .hoppy-story .hoppy-sticker:hover { transform: translateY(-7px) rotate(0deg); z-index:6; }
 }
