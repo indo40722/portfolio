@@ -1,4 +1,4 @@
-import './omoi-prototype.css';
+import { OmoiV22 } from './OmoiV22';
 import { HoppyStory } from './HoppyStory';
 import { VclStory } from './VclStory';
 import { useEffect, useRef, useState } from 'react';
@@ -55,7 +55,7 @@ export function ProjectDetailPage({project}:{project:Project}){
  if(project.id==='hoppy') return <HoppyStory project={project}/>;
  if(project.id==='perspective-ads' && diagram) return <PerspectiveStory project={project} diagram={diagram} awards={awards}/>;
  if(project.id==='vcl') return <VclStory project={project} awards={awards} presentation={<PresentationPlayer key="vcl-video" videoId="tIwCEH7rwcs" title="VCL / Virtual Chemistry Labの作品動画" fallbackImage={vclLab}/>}/>;
- if(project.id==='omoi' && diagram) return <OmoiStory project={project} diagram={diagram} awards={awards} hero={heroes[0]}/>;
+ if(project.id==='omoi' && diagram) return <OmoiV22/>;
  return <article className={'case-page case-'+project.id}>
   <div className="case-top section-shell"><a className="case-back" href="#works"><ArrowLeft aria-hidden="true"/>作品一覧に戻る</a></div>
   <section className="case-hero" aria-labelledby="case-title"><div className="case-hero-inner section-shell">
@@ -166,78 +166,3 @@ function PerspectiveStory({project,diagram,awards}:{project:Project;diagram:Proj
  </article>;
 }
 
-/** Omoi: an editorial case study built from the original project screenshots. */
-function OmoiStory({project,diagram,awards,hero}:{project:Project;diagram:ProjectImage;awards:typeof awardItems;hero:ProjectImage}){
- const [problem,experience,system,role,implementation,validation]=project.detail.sections;
- const [front,oblique,mobile,workflow]=project.gallery??[];
- const facts=project.detail.facts;
- const jump=(id:string)=>{
-  const target=document.getElementById('omoi-'+id);
-  target?.focus({preventScroll:true});
-  target?.scrollIntoView({block:'start',behavior:'instant'});
- };
- const shot=(im:ProjectImage,number:string,width:number,height:number,kind:string)=><figure className={'omoi-shot '+kind}>
-  <a href={im.src} target="_blank" rel="noreferrer" aria-label={(im.caption??im.alt)+'を拡大表示（新しいタブ）'}>
-   <img src={im.src} alt={im.alt} width={width} height={height} loading="lazy" decoding="async"/>
-  </a><figcaption><span>{number}</span>{im.caption??im.alt}</figcaption>
- </figure>;
- return <article className="case-page case-omoi omoi-editorial">
-  <div className="omoi-shell omoi-back"><a className="case-back" href="#works"><ArrowLeft aria-hidden="true"/>作品一覧に戻る</a></div>
-  <header className="omoi-shell omoi-hero">
-   <div className="omoi-hero-copy">
-    <p className="omoi-label">{project.production.toUpperCase()} / TORNADO 2026</p>
-    <h1>{project.title}</h1>
-    <p className="omoi-catch"><span>一枚の写真を飾るのではなく、</span><span>一つの思い出を飾る。</span></p>
-    <p className="omoi-english">{facts.find(f=>f.label==='名称')?.value}</p>
-    <p className="omoi-lead">{project.summary}</p>
-    {project.link&&<a className="case-button" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true"/></a>}
-   </div>
-   <figure className="omoi-hero-image"><img src={hero.src} alt={hero.alt} width={1600} height={779} fetchPriority="high" decoding="async"/><figcaption><span>01</span>{hero.caption}</figcaption></figure>
-  </header>
-  <dl className="omoi-shell omoi-metadata">
-   {facts.filter(f=>f.label!=='名称').map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.label==='担当'?project.role:f.value}</dd></div>)}
-  </dl>
-  <nav className="omoi-shell omoi-index" aria-label="ページ内目次">
-   {[['overview','概要'],['experience','体験設計'],['system','システム'],['development','担当・実装'],['recognition','受賞'],['technology','技術'],['links','デモ']].map(([id,label])=><button type="button" key={id} onClick={()=>jump(id)}>{label}</button>)}
-  </nav>
-  <section id="omoi-overview" tabIndex={-1} className="omoi-shell omoi-chapter omoi-overview">
-   <p className="omoi-label">01 / PROBLEM</p>
-   <div className="omoi-intro"><h2>写真は残る。<br/>でも、思い出す機会は？</h2><div><h3>{problem.title}</h3><p>{project.detail.lead}</p><p>{problem.body}</p></div></div>
-   <dl className="omoi-alternatives"><div><dt>写真立て</dt><dd>一枚の写真を日常に飾る。</dd></div><div><dt>フォトブック</dt><dd>複数の写真をまとめ、手に取って見返す。</dd></div><div><dt>コラージュ</dt><dd>複数の写真を一つの画面に並べる。</dd></div></dl>
-  </section>
-  <section id="omoi-experience" tabIndex={-1} className="omoi-shell omoi-chapter">
-   <p className="omoi-label">02 / EXPERIENCE</p><h2>{experience.title}</h2><p className="omoi-reading">{experience.body}</p>
-   <div className="omoi-experience-grid">
-    {workflow&&shot(workflow,'02',1120,219,'omoi-workflow')}
-    {front&&shot(front,'03',1600,779,'omoi-front')}
-    {oblique&&shot(oblique,'04',1600,779,'omoi-oblique')}
-    {mobile&&<div className="omoi-mobile-column">{shot(mobile,'05',390,535,'omoi-mobile')}<p>3Dで作品を確認し、気になる部分だけを2Dで調整します。</p></div>}
-   </div>
-  </section>
-  <section id="omoi-system" tabIndex={-1} className="omoi-system-band omoi-chapter">
-   <div className="omoi-shell"><p className="omoi-label">03 / SYSTEM</p><h2>{system.title}</h2><p className="omoi-reading">{system.body}</p>
-   <figure className="omoi-diagram"><a href={diagram.src} target="_blank" rel="noreferrer" aria-label="物理出力エンジンの構成図を拡大表示（新しいタブ）"><img src={diagram.src} alt={diagram.alt} width={1448} height={1086} loading="lazy" decoding="async"/></a><figcaption><span>{diagram.caption}</span><a href={diagram.src} target="_blank" rel="noreferrer">図を拡大する <ArrowUpRight aria-hidden="true"/></a></figcaption></figure></div>
-  </section>
-  <section id="omoi-development" tabIndex={-1} className="omoi-shell omoi-chapter">
-   <p className="omoi-label">04 / MY ROLE</p><h2>{role.title}</h2><p className="omoi-reading">{role.body}</p>
-   <div className="omoi-engine" aria-label="物理出力エンジンの入出力">
-    <div className="omoi-engine-input"><p className="omoi-label">入力</p><h3>Artwork Data</h3><p>＋ 透過レイヤー画像</p></div>
-    <span className="omoi-engine-arrow" aria-hidden="true">→</span>
-    <div className="omoi-engine-process"><p className="omoi-label">変換処理</p><ul><li>入力検証・実寸変換</li><li>輪郭抽出・支持構造</li><li>三角形メッシュ化</li></ul></div>
-    <span className="omoi-engine-arrow" aria-hidden="true">→</span>
-    <div className="omoi-engine-output"><p className="omoi-label">独立した2種類の出力</p><h3>STL・番号付き台座</h3><h3>2L判 PDF・JPEG・ZIP</h3></div>
-   </div>
-   {role.points&&<ol className="omoi-points">{role.points.map((point,i)=><li key={point}><span>{String(i+1).padStart(2,'0')}</span>{point}</li>)}</ol>}
-   <div className="omoi-development">{[implementation,validation].map(s=><section key={s.title}><div><p className="omoi-label">{s.eyebrow}</p><h3>{s.title}</h3></div><p>{s.body}</p></section>)}</div>
-  </section>
-  <section id="omoi-recognition" tabIndex={-1} className="omoi-shell omoi-chapter omoi-recognition-row">
-   <div><p className="omoi-label">05 / AWARD</p><h2>受賞実績</h2></div>
-   <div>{awards.map(a=><div className="omoi-award" key={a.date+a.prize+a.project}><Trophy aria-hidden="true"/><div><p>{a.contest} / {a.date}</p><h3>{a.prize}</h3><p>{a.project}</p></div></div>)}</div>
-  </section>
-  <section id="omoi-technology" tabIndex={-1} className="omoi-shell omoi-chapter">
-   <p className="omoi-label">06 / TECHNOLOGY</p><h2>チーム全体の使用技術</h2><ul className="omoi-stack">{project.stack.map(item=><li key={item}>{item}</li>)}</ul>
-  </section>
-  {project.link&&<section id="omoi-links" tabIndex={-1} className="omoi-shell omoi-chapter omoi-links"><div><p className="omoi-label">07 / DEMO</p><h2>omoiを体験する</h2><p>関連資料：omoiの公開デモ</p></div><a className="case-button" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true"/></a></section>}
-  <footer className="omoi-footer"><div className="omoi-shell"><h2>ほかの作品を見る。</h2><a href="#works" className="omoi-footer-link">作品一覧へ <ArrowUpRight aria-hidden="true"/></a></div></footer>
- </article>;
-}
