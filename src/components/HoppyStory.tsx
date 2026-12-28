@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, UsersRound, Headphones, Award, Database, FileCode, Server } from 'lucide-react';
 import type { Project } from '../content/portfolio';
 import { awardItems } from '../content/portfolio';
 import overview from '../assets/hoppy-overview.png';
@@ -176,13 +176,14 @@ export function HoppyStory({ project }: { project: Project }) {
             <p className="hoppy-reading">4人チームの中で、企画立案・発表資料作成・発表と、コミュニティおよびサポート機能の実装を担当しました。商品検索・取引・ユーザー管理などのチーム担当機能とのつながりも意識しました。</p>
           </div>
           <div className="hoppy-paper hoppy-paper-community">
-            <h3>コミュニティ</h3>
-            {scope.slice(0,3).map(item => <section key={item.title}><h4>{item.title}</h4><p>{item.body}</p></section>)}
+            <h3><UsersRound aria-hidden="true" />コミュニティ</h3>
+            <ul className="hoppy-support-list">{['投稿・コメント','Q&A','フォロー'].map(item => <li key={item}>{item}</li>)}</ul>
           </div>
           <div className="hoppy-paper hoppy-paper-support">
-            <h3>サポート</h3>
-            <ul className="hoppy-support-list">{['お問い合わせ','FAQ','利用ガイド','各種ガイドライン'].map(item => <li key={item}>{item}</li>)}</ul><p>{scope[3].body.replace('お問い合わせ、FAQ、利用ガイド、各種ガイドライン。','')}</p>
+            <h3><Headphones aria-hidden="true" />サポート</h3>
+            <ul className="hoppy-support-list">{['お問い合わせ','FAQ','利用ガイド','各種ガイドライン'].map(item => <li key={item}>{item}</li>)}</ul>
           </div>
+          <details className="hoppy-role-details"><summary>担当機能の詳細</summary><div>{scope.map(item => <section key={item.title}><h3>{item.title}</h3><p>{item.body}</p></section>)}</div></details>
         </section>
 
         <section className="hoppy-chapter hoppy-editorial hoppy-inner" id="hoppy-engineering" tabIndex={-1}>
@@ -191,11 +192,11 @@ export function HoppyStory({ project }: { project: Project }) {
           <div className="hoppy-editorial-main">
             <figure className="hoppy-architecture">
               <div className="hoppy-system" aria-label="Hoppyのシステム構成の概要">
-                <div><strong>HTML / CSS / JS</strong><p>利用者のブラウザ</p></div>
+                <div><FileCode aria-hidden="true" /><strong>HTML / CSS / JS</strong><p>利用者のブラウザ</p></div>
                 <span className="hoppy-connection" aria-hidden="true">↔</span>
-                <div><strong>Flask / Jinja</strong><p>Blueprint・画面生成</p></div>
+                <div><Server aria-hidden="true" /><strong>Flask / Jinja</strong><p>Blueprint・画面生成</p></div>
                 <span className="hoppy-connection" aria-hidden="true">↔</span>
-                <div><strong>MySQL / MariaDB</strong><p>データ管理</p></div>
+                <div><Database aria-hidden="true" /><strong>MySQL / MariaDB</strong><p>データ管理</p></div>
               </div>
               <figcaption>システム構成の概要</figcaption>
             </figure>
@@ -225,7 +226,7 @@ export function HoppyStory({ project }: { project: Project }) {
 
         <section className="hoppy-chapter hoppy-result" id="hoppy-result" tabIndex={-1} aria-label="受賞・関連資料">
           <div className="hoppy-result-inner hoppy-inner">
-            {awards.map(award => <div className="hoppy-result-award" key={award.date + award.prize}><strong>{award.prize}</strong><div><h2>{award.contest}</h2><p>{award.date} / チーム受賞</p>{project.link && <div className="hoppy-resource"><a className="hoppy-action" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true" /></a></div>}</div></div>)}
+            {awards.map(award => <div className="hoppy-result-award" key={award.date + award.prize}><strong><Award aria-hidden="true" />{award.prize}</strong><div><h2>{award.contest}</h2><p>{award.date} / チーム受賞</p>{project.link && <div className="hoppy-resource"><a className="hoppy-action" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true" /></a></div>}</div></div>)}
             <footer className="hoppy-footer"><a className="hoppy-action hoppy-action-dark" href="#works">作品一覧へ<ArrowUpRight aria-hidden="true" /></a></footer>
           </div>
         </section>

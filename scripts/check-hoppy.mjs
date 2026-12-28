@@ -54,6 +54,12 @@ try {
       assert(await section.evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.top<innerHeight}),'TOC scroll failed '+id);
       if(width===1440||width===390||width===2560) await page.screenshot({path:'hoppy-check/'+width+'-'+id+'.png'});
     }
+    const roleDetails=page.locator('.hoppy-role-details');
+    assert.equal(await roleDetails.locator('section').count(),4);
+    await roleDetails.locator('summary').click();
+    assert(await roleDetails.evaluate(el=>el.open));
+    await roleDetails.locator('summary').click();
+    assert(!(await roleDetails.evaluate(el=>el.open)));
     const gallery = page.locator('.hoppy-gallery');
     const labels = page.locator('.hoppy-gallery-labels button');
     const next = page.locator('.hoppy-next');
