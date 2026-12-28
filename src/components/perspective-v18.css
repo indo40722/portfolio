@@ -43,7 +43,7 @@
 .p18-hero-bonus strong{color:var(--yellow);font-size:clamp(32px,4.6vw,66px);line-height:1;white-space:nowrap}
 .p18-hero-bonus span{color:white;font-weight:800;font-size:clamp(12px,1.2vw,17px)}
 .p18-hero-credit{position:absolute;bottom:19px;right:5vw;font-size:12px;color:#5b5751}
-.p18-enter .p18-hero-deck{animation:p18-deck-in 780ms var(--ease) both}
+.p18-enter .p18-hero-deck{animation:p18-deck-in 780ms var(--ease) backwards}
 .p18-enter .p18-hero h1{animation:p18-title-in 620ms var(--ease) both}
 @keyframes p18-deck-in{from{opacity:.2;transform:translate3d(55px,16px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes p18-title-in{from{transform:translateX(-24px) rotate(-8deg);opacity:.35}to{transform:translateX(0) rotate(-8deg);opacity:1}}

@@ -33,4 +33,26 @@ for(const width of [1440,390]){
  assert.deepEqual(errors,[]);
  await page.close();
 }
+ const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+ await page.goto('http://127.0.0.1:4173/portfolio/#/works/perspective-ads',{waitUntil:'domcontentloaded'});
+ const hero=page.locator('.p18-hero'), deck=page.locator('.p18-hero-deck');
+ await hero.waitFor();
+ await deck.evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{}))));
+ const before=await deck.evaluate(el=>getComputedStyle(el).transform);
+ const rect=await hero.boundingBox();
+ await page.mouse.move(rect.x+rect.width*.8,rect.y+rect.height*.45);
+ await page.waitForFunction(()=>document.querySelector('.p18-hero').style.getPropertyValue('--deckx')!=='');
+ await page.waitForFunction(before=>getComputedStyle(document.querySelector('.p18-hero-deck')).transform!==before,before);
+ await page.mouse.move(1,1);
+ await page.waitForFunction(()=>document.querySelector('.p18-hero').style.getPropertyValue('--deckx')==='');
+ await page.reload({waitUntil:'domcontentloaded'});
+ await hero.waitFor();
+ assert.equal(await page.locator('.pav18').evaluate(el=>el.classList.contains('p18-enter')),false);
+ await page.getByRole('button',{name:'作品の仕組みを体験する'}).click();
+ await page.locator('.p18-stage').scrollIntoViewIfNeeded();
+ const stage=await page.locator('.p18-stage').boundingBox();
+ await page.mouse.move(stage.x+stage.width*.3,stage.y+stage.height*.45);
+ await page.mouse.down();await page.mouse.move(stage.x+stage.width*.8,stage.y+stage.height*.45,{steps:10});await page.mouse.up();
+ assert(Number(await page.locator('#p18-view').inputValue())>35,'desktop drag failed');
+ await page.close();
 }finally{await browser.close()}
