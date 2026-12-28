@@ -232,3 +232,23 @@
   .vcl-approved .vcl-footer-arrow{width:40px;height:40px;}
 }
 @media(prefers-reduced-motion:reduce){.vcl-approved *, .vcl-approved *::before,.vcl-approved *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+
+
+/* Visual QA: retain approved composition; allow heavy Japanese fallback fonts on Linux/WebKit. */
+.case-page.vcl-story.vcl-approved {
+  font-family:"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,Arial,sans-serif;
+  font-synthesis:weight style;
+}
+.vcl-approved .vcl-headline {
+  font-weight:900;
+  -webkit-text-stroke:.027em currentColor;
+  paint-order:stroke fill;
+}
+.vcl-approved .vcl-hero-award strong,.vcl-approved .vcl-gold strong,.vcl-approved .vcl-stat strong {
+  font-weight:900;
+  -webkit-text-stroke:.018em currentColor;
+  paint-order:stroke fill;
+}
+.vcl-approved .vcl-hero-photo img {
+  clip-path:polygon(0 80%,3% 77%,8% 73%,13% 73%,16% 68%,17% 47%,18% 26%,19% 15%,21% 10%,25% 8%,52% 4%,81% 0%,86% 1%,91% 4%,96% 10%,99% 19%,100% 30%,100% 89%,97% 94%,92% 97%,79% 99%,7% 99%,3% 97%,0 93%);
+}
