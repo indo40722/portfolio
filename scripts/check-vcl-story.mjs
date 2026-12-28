@@ -13,15 +13,17 @@ for(const [name,launcher] of [['chromium',chromium],['webkit',webkit]]) {
       await page.locator('.vcl-approved').waitFor();
       await page.locator('.vcl-layout img').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode();}});
       await page.evaluate(()=>document.fonts.ready);
+      assert.equal(await page.locator('.vcl-limits').count(),0,'removed limitations section stays absent');
+      assert.equal(await page.getByRole('heading',{name:'残された課題',exact:true}).count(),0);
       assert.equal(await page.locator('.vcl-gold-art img').count(),1,'award artwork is present');
       assert.equal(await page.getByRole('button',{name:'HAL EVENT WEEK 金賞の受賞詳細'}).count(),1,'award accessible label');
-      assert.equal(await page.locator('.vcl-type-title img').count(),7,'all generated headlines are present');
+      assert.equal(await page.locator('.vcl-type-title img').count(),6,'all generated headlines are present');
       assert.equal(await page.locator('.vcl-type-note img').count(),3,'all handwritten annotations are present');
-      assert.equal(await page.locator('.vcl-type-title h2').count(),7,'semantic headings remain available');
+      assert.equal(await page.locator('.vcl-type-title h2').count(),6,'semantic headings remain available');
       assert(await page.getByRole('heading',{name:/実験を、\s*手で理解する。/}).count()===1,'hero accessible heading');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' '+width+' overflow');
       assert(await page.evaluate(()=>{
-        const selectors=['.vcl-outcome','.vcl-responsibility','.vcl-limits','.vcl-links','.vcl-footer'];
+        const selectors=['.vcl-outcome','.vcl-responsibility','.vcl-links','.vcl-footer'];
         const bounds=selectors.map(sel=>document.querySelector(sel).getBoundingClientRect());
         return bounds.every((rect,i)=>i===0||rect.top>=bounds[i-1].bottom-1);
       }),'closing chapters do not overlap');

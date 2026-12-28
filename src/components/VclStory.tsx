@@ -14,7 +14,6 @@ import typeExperience from '../assets/vcl-type-experience.webp';
 import typePrototypes from '../assets/vcl-type-prototypes.webp';
 import typeSystem from '../assets/vcl-type-system.webp';
 import typeLearning from '../assets/vcl-type-learning.webp';
-import typeLimits from '../assets/vcl-type-limits.webp';
 import noteHand from '../assets/vcl-type-note-hand.webp';
 import notePose from '../assets/vcl-type-note-pose.webp';
 import noteMotion from '../assets/vcl-type-note-motion.webp';
@@ -189,10 +188,6 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
         </Board>
       <Board name="responsibility" height={120}>
         <Place x={42} y={22} w={940} h={80} fs={13} className="vcl-role"><button type="button" onClick={showOutcome}><b>担当したこと<small>チームリーダーとして</small></b>{['企画・仕様整理、技術選定','入力方式の検証と設計','システム実装（quests.jsなど）','チームの進行管理、展示準備'].map(t=><span key={t}><Check aria-hidden="true"/>{t}</span>)}</button></Place>
-      </Board>
-      <Board name="limits" height={146}>
-        <Place x={42} y={34} w={205} h={64} fs={17} className="vcl-limit-title vcl-type-title"><TitleArt src={typeLimits}>残された課題</TitleArt></Place>
-        {['複数PCの展示環境でBluetoothが不安定になるケース','フリーモードの反応評価の科学的な精度検証','ゲスト利用と学校アカウントの学習記録の連続性','学習効果そのものの実証'].map((t,i)=><Place key={t} x={[286,649,286,649][i]} y={i<2?20:79} w={325} h={45} fs={12.5} className="vcl-limit"><span aria-hidden="true">□</span><p>{t}</p></Place>)}
       </Board>
       <Board name="links" height={230}>
         <Stroke x={42} y={76} w={42} h={58} kind="ticks"/>
