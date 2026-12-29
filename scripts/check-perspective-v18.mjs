@@ -61,9 +61,35 @@ for(const width of [1440,390]){
  await page.locator('.p18-stage').scrollIntoViewIfNeeded();
  const stage=await page.locator('.p18-stage').boundingBox();
  await page.mouse.move(stage.x+stage.width*.3,stage.y+stage.height*.45);
- await page.mouse.down();await page.mouse.move(stage.x+stage.width*.8,stage.y+stage.height*.45,{steps:10});await page.mouse.up();
+ await page.mouse.down();
+ assert.equal(await page.locator('.p18-stage').getAttribute('data-dragging'),'true');
+ assert.equal(await page.locator('.p18-panel').first().evaluate(el=>getComputedStyle(el).transitionDuration),'0s','drag must track directly');
+ await page.mouse.move(stage.x+stage.width*.8,stage.y+stage.height*.45,{steps:10});
  assert(Number(await page.locator('#p18-view').inputValue())>35,'desktop drag failed');
+ await page.locator('.p18-stage').screenshot({path:'perspective-review/1440-direct-drag.png',animations:'disabled'});
+ await page.mouse.up();
+ assert.equal(await page.locator('.p18-stage').getAttribute('data-dragging'),null);
+ assert.notEqual(await page.locator('.p18-panel').first().evaluate(el=>getComputedStyle(el).transitionDuration),'0s','release restores eased selection');
+ console.log('PASS desktop direct manipulation and release');
  await page.close();
+
+ // Touch dragging uses Chromium touch events; vertical pan remains a browser gesture.
+ const touch=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'no-preference'});
+ await touch.goto('http://127.0.0.1:4173/portfolio/#/works/perspective-ads',{waitUntil:'domcontentloaded'});
+ await touch.locator('.p18-stage').scrollIntoViewIfNeeded();
+ const touchStage=await touch.locator('.p18-stage').boundingBox();
+ const cdp=await touch.context().newCDPSession(touch);
+ const tx=touchStage.x+touchStage.width*.22,ty=touchStage.y+touchStage.height*.5;
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:tx,y:ty}]});
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:touchStage.x+touchStage.width*.82,y:ty}]});
+ await touch.waitForFunction(()=>Number(document.querySelector('#p18-view').value)>35);
+ assert.equal(await touch.locator('.p18-panel').first().evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await touch.waitForFunction(()=>!document.querySelector('.p18-stage').hasAttribute('data-dragging'));
+ await touch.locator('.p18-stage').screenshot({path:'perspective-review/390-touch-drag.png',animations:'disabled'});
+ assert((await touch.locator('.p18-stage').evaluate(el=>getComputedStyle(el).touchAction)).includes('pan-y'),'native vertical pan must remain available');
+ await touch.close();
+ console.log('PASS touch direct manipulation and release');
 
  // Intermediate/small screen check and a second engine. The device test uses emulation, not a physical phone.
  for(const width of [320,768,1024]){
