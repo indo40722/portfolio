@@ -181,12 +181,11 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
       </Board>
       <Board name="outcome" id="vcl-outcome" height={184}>
         <Shape x={0} y={0} w={1024} h={184} view="0 0 1024 184" path="M0 14Q100 -10 210 12T485 13T760 14T1024 10V172Q890 186 740 174T465 175T190 171T0 174Z" fill="#ffe333"/>
-        <Place x={36} y={30} w={194} h={115} className="vcl-gold vcl-gold-art"><button type="button" onClick={showOutcome} aria-label="HAL EVENT WEEK 金賞の受賞詳細"><img src={goldAward} alt="" decoding="async"/><span className="vcl-type-text">HAL EVENT WEEK 金賞</span></button></Place>
-        <Place x={249} y={55} w={91} h={74} fs={11} className="vcl-stat"><button type="button" onClick={showOutcome}>プロトタイプ<br/><strong>銅賞</strong></button></Place>
-        <Place x={353} y={55} w={117} h={74} fs={11} className="vcl-stat"><button type="button" onClick={showOutcome}><strong>150名弱</strong><br/>投票・評価</button></Place>
-        <Place x={484} y={55} w={65} h={74} fs={11} className="vcl-stat vcl-stat-last"><button type="button" onClick={showOutcome}><strong>4人</strong><br/>チーム</button></Place>
-        {[exhibition[0],exhibition[2]].map((im,i)=>im&&<Place key={im.src} x={i?804:578} y={i?29:34} w={i?177:209} h={i?124:120} className={"vcl-award-photo "+(i===0?"vcl-award-photo-main":"")} style={{'--rotation':i?'-7deg':'-3deg'} as CSSProperties}><button type="button" onClick={showOutcome} aria-label={im.alt+'を拡大する'}><img src={im.src} alt={im.alt} loading="lazy"/></button></Place>)}
-        </Board>
+        <Place x={52} y={22} w={260} h={139} className="vcl-gold vcl-gold-art"><button type="button" onClick={showOutcome} aria-label="HAL EVENT WEEK 金賞の受賞詳細"><img src={goldAward} alt="" decoding="async"/><span className="vcl-type-text">HAL EVENT WEEK 金賞</span></button></Place>
+        <Place x={355} y={43} w={187} h={98} fs={14} className="vcl-stat"><button type="button" onClick={showOutcome}>プロトタイプ<br/><strong>銅賞</strong></button></Place>
+        <Place x={557} y={43} w={222} h={98} fs={14} className="vcl-stat"><button type="button" onClick={showOutcome}><strong>150名弱</strong><br/>投票・評価</button></Place>
+        <Place x={794} y={43} w={182} h={98} fs={14} className="vcl-stat vcl-stat-last"><button type="button" onClick={showOutcome}><strong>4人</strong><br/>チーム</button></Place>
+      </Board>
       <Board name="responsibility" height={120}>
         <Place x={42} y={22} w={940} h={80} fs={13} className="vcl-role"><button type="button" onClick={showOutcome}><b>担当したこと<small>チームリーダーとして</small></b>{['企画・仕様整理、技術選定','入力方式の検証と設計','システム実装（quests.jsなど）','チームの進行管理、展示準備'].map(t=><span key={t}><Check aria-hidden="true"/>{t}</span>)}</button></Place>
       </Board>
