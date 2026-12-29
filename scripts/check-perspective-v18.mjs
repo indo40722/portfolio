@@ -36,7 +36,7 @@ for(const width of [1440,390]){
  }
  await range.focus();await range.press('Home');assert.equal(await range.inputValue(),'-100');await range.press('End');assert.equal(await range.inputValue(),'100');
  assert.equal(await page.locator('.p18-panel').first().evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
- await page.getByRole('button',{name:'発表映像を見る',exact:false}).click();
+ await page.locator('.p18-video iframe').waitFor({state:'visible'});
  assert((await page.locator('.p18-video iframe').getAttribute('src')).includes('start=8757&end=8937'));
  assert(await page.getByRole('link',{name:'YouTubeで見る',exact:false}).isVisible());
  assert.deepEqual(errors,[]);
@@ -111,13 +111,12 @@ for(const width of [1440,390]){
 
  // External-player playback probe; a network/third-party failure is reported separately, not disguised as a pass.
  const videoResults=[];
- for(const [label,button,selector] of [['case','先行事例の映像を見る','.p18-example iframe'],['presentation','発表映像を見る','.p18-video iframe']]){
+ for(const [label,selector] of [['case','.p18-example iframe'],['presentation','.p18-video iframe']]){
   const p=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const result={label,playing:false,reason:'not verified'};
   try{
    await p.goto('http://127.0.0.1:4173/portfolio/#/works/perspective-ads',{waitUntil:'domcontentloaded'});
-   await p.getByRole('button',{name:button,exact:false}).click();
-   const iframe=p.locator(selector); await iframe.waitFor({timeout:10000});
+   const iframe=p.locator(selector); await iframe.waitFor({timeout:10000}); await iframe.scrollIntoViewIfNeeded();
    result.src=await iframe.getAttribute('src');
    const f=p.frameLocator(selector);
    const play=f.locator('.ytp-large-play-button');
