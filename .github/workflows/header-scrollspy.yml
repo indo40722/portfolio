@@ -1,10 +1,12 @@
 name: Header scroll navigation
 on:
   push:
-    branches: ['main']
+    branches: ['main', 'fix/vcl-home-bronze-award']
   pull_request:
     paths:
       - 'src/components/SiteHeader.tsx'
+      - 'src/components/WorksSection.tsx'
+      - 'src/folio.css'
       - '.github/workflows/header-scrollspy.yml'
 permissions:
   contents: read
@@ -41,6 +43,22 @@ jobs:
             await page.waitForFunction(() =>
               document.querySelectorAll('#site-navigation a.nav-current').length === 0
             );
+
+            for (const width of [320,390,768,1440]) {
+              await page.setViewportSize({width,height:900});
+              const award = page.locator('.project-vcl .project-recognition');
+              const results = await award.locator('strong').allTextContents();
+              if (results.join('|') !== '金賞|銅賞') throw new Error('VCL award results missing or out of order');
+              const labels = await award.locator('small').allTextContents();
+              if (labels.join('|') !== 'HAL EVENT WEEK|プロトタイプ開発') throw new Error('VCL award labels missing');
+              if (!(await award.evaluate(el => {
+                const box = el.getBoundingClientRect();
+                const children = [...el.children].map(child => child.getBoundingClientRect());
+                return children.every(child => child.left >= box.left - 1 && child.right <= box.right + 1 && child.bottom <= box.bottom + 1) && children[2].top >= children[1].bottom - 1;
+              }))) throw new Error('VCL award rows overlap or overflow at '+width);
+            }
+            await page.setViewportSize({width:1440,height:900});
+            await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
 
             for (const id of ['works', 'awards', 'origin', 'certifications', 'skills']) {
               await page.evaluate((sectionId) => {
