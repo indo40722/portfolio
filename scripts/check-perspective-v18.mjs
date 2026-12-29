@@ -1,4 +1,4 @@
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 await mkdir('perspective-review',{recursive:true});
@@ -64,4 +64,38 @@ for(const width of [1440,390]){
  await page.mouse.down();await page.mouse.move(stage.x+stage.width*.8,stage.y+stage.height*.45,{steps:10});await page.mouse.up();
  assert(Number(await page.locator('#p18-view').inputValue())>35,'desktop drag failed');
  await page.close();
+
+ // Intermediate/small screen check and a second engine. The device test uses emulation, not a physical phone.
+ for(const width of [320,768,1024]){
+  const p=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
+  await p.goto('http://127.0.0.1:4173/portfolio/#/works/perspective-ads',{waitUntil:'domcontentloaded'});
+  await p.locator('.pav18 h1').waitFor();
+  await p.evaluate(async()=>{for(const img of document.querySelectorAll('.pav18 img')){img.loading='eager';await img.decode().catch(()=>{})}await document.fonts.ready});
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow at '+width);
+  assert(await p.locator('.p18-art-heading img').evaluateAll(imgs=>imgs.every(i=>i.naturalWidth>0&&i.getBoundingClientRect().width<=i.closest('h2').getBoundingClientRect().width+1)),'wordmark overflow at '+width);
+  await p.screenshot({path:'perspective-review/'+width+'-full.png',fullPage:true,animations:'disabled'});
+  await p.getByRole('button',{name:'作品の仕組みを体験する'}).click();
+  await p.getByRole('button',{name:'左（特典）',exact:true}).click();
+  assert.equal(await p.locator('#p18-view').inputValue(),'-100');
+  await p.close();
+ }
+ const safari=await webkit.launch({headless:true});
+ try{
+  for(const width of [390,1440]){
+   const p=await safari.newPage({viewport:{width,height:844},reducedMotion:'reduce',hasTouch:width===390});
+   const errs=[];p.on('pageerror',e=>errs.push(e.message));
+   await p.goto('http://127.0.0.1:4173/portfolio/#/works/perspective-ads',{waitUntil:'domcontentloaded'});
+   await p.locator('.pav18 h1').waitFor();
+   await p.evaluate(async()=>{for(const img of document.querySelectorAll('.pav18 img')){img.loading='eager';await img.decode().catch(()=>{})}await document.fonts.ready});
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'WebKit overflow at '+width);
+   assert(await p.locator('.pav18 img').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)),'WebKit image load');
+   await p.screenshot({path:'perspective-review/webkit-'+width+'-full.png',fullPage:true,animations:'disabled'});
+   await p.getByRole('button',{name:'作品の仕組みを体験する'}).click();
+   for(const [name,value] of [['左（特典）','-100'],['右（断面）','100'],['正面に戻す','0']]){
+    await p.getByRole('button',{name,exact:true}).click();assert.equal(await p.locator('#p18-view').inputValue(),value);
+   }
+   assert.deepEqual(errs,[]);
+   await p.close();
+  }
+ }finally{await safari.close()}
 }finally{await browser.close()}
