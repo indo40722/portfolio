@@ -1,7 +1,7 @@
 name: Prototype build and browser checks
 on:
   push:
-    branches: ['design/omoi-case-study-prototype', 'design/omoi-v06-editorial', 'design/omoi-v22-approved', 'design/omoi-v22-spacing', 'design/omoi-v23-typography', 'design/omoi-v24-experience']
+    branches: ['design/omoi-case-study-prototype', 'design/omoi-v06-editorial', 'design/omoi-v22-approved', 'design/omoi-v22-spacing', 'design/omoi-v23-typography', 'design/omoi-v24-experience', 'design/omoi-v25-alignment']
 permissions:
   contents: read
 jobs:
@@ -58,8 +58,29 @@ jobs:
               const size=await page.locator(selector).evaluate(img=>[img.naturalWidth,img.naturalHeight]);
               if(size[0]!==w||size[1]!==h)throw Error('Wrong headline asset '+selector+' '+size);
             }
+            const alignment=await page.evaluate(()=>{
+              const root=document.querySelector('.omoi-v22');
+              const award=root.querySelector('.award-stage');
+              const bounds=award.getBoundingClientRect();
+              const center=(bounds.left+bounds.right)/2;
+              const errors=[];
+              for(const selector of ['.award-kicker','.award-ribbon','.award-win','#omoi22-award-title']){
+                const el=award.querySelector(selector),r=el.getBoundingClientRect();
+                if(getComputedStyle(el).transform!=='none')errors.push(selector+' is tilted');
+                if(Math.abs((r.left+r.right)/2-center)>3)errors.push(selector+' is off center');
+              }
+              const link=root.querySelector('.omoi-return a'),bar=root.querySelector('.omoi-return');
+              const b=bar.getBoundingClientRect(),l=link.getBoundingClientRect();
+              if(l.height<43||b.bottom-l.bottom<11)errors.push('Return link lacks clearance');
+              const hit=document.elementFromPoint(l.left+l.width/2,l.top+l.height/2);
+              if(!link.contains(hit))errors.push('Return link obscured');
+              return errors;
+            });
+            if(alignment.length)throw Error(alignment.join('; '));
+            await page.locator('.omoi-v22 .omoi-return').screenshot({path:'screenshots/'+name+'-return.png'});
             await page.locator('.omoi-v22 .hero').screenshot({path:'screenshots/'+name+'-hero.png'});
             await page.locator('.omoi-v22 .compare').screenshot({path:'screenshots/'+name+'-compare.png'});
+            await page.locator('#omoi22-recognition').screenshot({path:'screenshots/'+name+'-award.png'});
             await page.screenshot({path:'screenshots/'+name+'.png',fullPage:true});
             for(const id of ['overview','experience','system','development','recognition','technology','demo']){
               await page.locator('.chapter-nav a[href="#omoi22-'+id+'"]').click();

@@ -485,3 +485,19 @@
  .omoi-v22 .experience-zoom{font-size:12px;padding:8px 10px}
  .omoi-v22 .experience-original{font-size:12px;padding:10px 2px}
 }
+
+/* v25: keep navigational and award labels calm and optically aligned. */
+.omoi-v22 .omoi-return{position:relative;z-index:2;background:#fffdf9;padding:12px 4% 16px}
+.omoi-v22 .omoi-return a{display:inline-flex;align-items:center;min-height:44px;line-height:1.5}
+.omoi-v22 #omoi22-recognition .award-kicker,
+.omoi-v22 #omoi22-recognition .award-ribbon,
+.omoi-v22 #omoi22-recognition .award-win,
+.omoi-v22 #omoi22-recognition #omoi22-award-title:after{transform:none}
+.omoi-v22 #omoi22-recognition .award-kicker{box-shadow:0 4px 0 #ffdf00}
+.omoi-v22 #omoi22-recognition .award-center{margin-top:24px}
+.omoi-v22 #omoi22-recognition .award-win{margin:18px 0 12px}
+@media(max-width:760px){
+ .omoi-v22 .omoi-return{padding:8px 5% 12px}
+ .omoi-v22 #omoi22-recognition .award-center{margin-top:20px}
+ .omoi-v22 #omoi22-recognition .award-win{margin:14px 0 10px}
+}
