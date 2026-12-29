@@ -17,3 +17,9 @@
 
 /* Compact achievement label, at the same visual level as other project recognition. */
 .data-award-result{display:inline-flex;align-items:baseline;gap:9px;margin-top:10px;color:#193bd2;font-size:clamp(15px,1.4vw,21px);font-weight:850;line-height:1.4}.data-award-result small{font-size:11px;color:#4b5264;font-weight:650}
+
+/* VCL: keep the gold result primary, and show the earlier prototype award separately. */
+.project-vcl .project-recognition{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;}
+.project-vcl .project-recognition strong{text-align:right;}
+.project-vcl .project-recognition .vcl-prototype-award{padding-top:8px;border-top:1px solid #ffffff26;}
+.project-vcl .project-recognition strong.vcl-prototype-award{font-size:clamp(14px,1.15vw,18px);}

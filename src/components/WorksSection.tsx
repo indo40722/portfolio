@@ -53,7 +53,7 @@ function Work({project}:{project:Project}){
         <div className="gallery-main-image"><img src={v.src} alt={v.alt} loading="lazy" decoding="async"/></div>
         {v.second&&<div className="gallery-secondary-image"><img src={v.second} alt={v.secondAlt??''} loading="lazy" decoding="async"/></div>}
       </div>:<div className="data-mark" aria-hidden="true"><span>FUTURE / TOKYO</span><strong>2040</strong><div className="data-bars"><i/><i/><i/><i/><i/><i/></div></div>}
-      {award&&<div className="project-recognition"><small>{award.event}</small><strong>{award.name}</strong>{project.id==='perspective-ads'&&<span>SPONSOR AWARD / 株式会社SHIFT</span>}{project.id==='omoi'&&<span>チーム受賞</span>}</div>}
+      {award&&<div className="project-recognition"><small>{award.event}</small><strong>{award.name}</strong>{project.id==='vcl'&&<><small className="vcl-prototype-award">プロトタイプ開発</small><strong className="vcl-prototype-award">銅賞</strong></>}{project.id==='perspective-ads'&&<span>SPONSOR AWARD / 株式会社SHIFT</span>}{project.id==='omoi'&&<span>チーム受賞</span>}</div>}
     </a>
   </article>;
 }
