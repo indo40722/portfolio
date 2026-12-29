@@ -55,6 +55,20 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
    assert(caseGeometry.width>0&&Math.abs(caseGeometry.width/caseGeometry.height-16/9)<.05,JSON.stringify(caseGeometry));
    assert(caseGeometry.left>=-2&&caseGeometry.right<=caseGeometry.viewport+2,JSON.stringify(caseGeometry));
    console.log('NATIVE CASE GEOMETRY PASS',engine,width,JSON.stringify(caseGeometry));
+   // Verify VCL's native player on the same desktop/mobile matrix before deployment.
+   await page.goto('http://127.0.0.1:4173/portfolio/#/works/vcl',{waitUntil:'domcontentloaded'});
+   const vcl=page.locator('.vcl-presentation-tile iframe');
+   await vcl.waitFor({state:'visible'});
+   const vclURL=new URL(await vcl.getAttribute('src'));
+   assert.equal(vclURL.hostname,'www.youtube.com');
+   assert.equal(vclURL.pathname,'/embed/tIwCEH7rwcs');
+   assert.notEqual(vclURL.searchParams.get('autoplay'),'1');
+   assert.equal(await page.getByRole('button',{name:'VCL / アプリ紹介動画を再生'}).count(),0);
+   assert(await page.locator('.vcl-presentation-link a[href*="youtube.com/watch?v=tIwCEH7rwcs"]').isVisible());
+   const vclGeometry=await vcl.evaluate(el=>{const r=el.getBoundingClientRect();return {width:r.width,height:r.height,left:r.left,right:r.right,viewport:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth}});
+   assert(vclGeometry.width>0&&Math.abs(vclGeometry.width/vclGeometry.height-16/9)<.12&&vclGeometry.left>=-1&&vclGeometry.right<=vclGeometry.viewport+1&&vclGeometry.scrollWidth<=vclGeometry.viewport+1,JSON.stringify(vclGeometry));
+   console.log('VCL NATIVE PLAYER PASS',engine,width,JSON.stringify(vclGeometry));
+   if(width===390||width===1440){await page.locator('.vcl-links').screenshot({path:'presentation-check/vcl-'+engine+'-'+width+'.png',animations:'disabled'});}
    await context.close();
   }
  }finally{await browser.close();}

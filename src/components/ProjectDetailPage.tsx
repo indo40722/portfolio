@@ -4,7 +4,7 @@ import { DataAwardStory } from './DataAwardStory';
 import { OmoiV22 } from './OmoiV22';
 import { HoppyStory } from './HoppyStory';
 import { VclStory } from './VclStory';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { ArrowLeft, ArrowUpRight, ExternalLink, Trophy } from 'lucide-react';
 import { awardItems, type Project, type ProjectImage } from '../content/portfolio';
 import hoppyCommunity from '../assets/hoppy-community.png';
@@ -57,7 +57,7 @@ export function ProjectDetailPage({project}:{project:Project}){
  if(project.id==='data-award') return <DataAwardStory project={project}/>;
  if(project.id==='hoppy') return <HoppyStory project={project}/>;
  if(project.id==='perspective-ads' && diagram) return <PerspectiveStory project={project} diagram={diagram} awards={awards}/>;
- if(project.id==='vcl') return <VclStory project={project} awards={awards} presentation={<PresentationPlayer key="vcl-video" videoId="tIwCEH7rwcs" title="VCL / Virtual Chemistry Labの作品動画" fallbackImage={vclLab}/>}/>;
+ if(project.id==='vcl') return <VclStory project={project} awards={awards} presentation={<PresentationPlayer videoId="tIwCEH7rwcs" title="VCL / Virtual Chemistry Labの作品動画"/>}/>;
  if(project.id==='omoi' && diagram) return <OmoiV22/>;
  return <article className={'case-page case-'+project.id}>
   <div className="case-top section-shell"><a className="case-back" href="#works"><ArrowLeft aria-hidden="true"/>作品一覧に戻る</a></div>
@@ -102,29 +102,6 @@ function ProjectGallery({images}:{images:ProjectImage[]}){
  return <div className="case-gallery"><figure className="case-main-shot"><img src={active.src} alt={active.alt} loading="lazy"/><figcaption>{active.caption??active.alt}</figcaption></figure>{images.length>1&&<div className="case-thumbnails" aria-label="表示する画像を切り替える">{images.map((im,i)=><button type="button" key={im.src+i} aria-pressed={index===i} aria-label={im.caption??im.alt} onClick={()=>setIndex(i)}><img src={im.src} alt="" loading="lazy"/><span>{im.caption??im.alt}</span></button>)}</div>}</div>;
 }
 
-function PresentationPlayer({videoId='LirAmve0kX4',title='技育展2026決勝大会 INDO LAB Perspective Adsのプレゼンテーション',fallbackImage=perspectiveCover}:{videoId?:string;title?:string;fallbackImage?:string}){
- const [playing,setPlaying]=useState(false);
- const [thumbnailFailed,setThumbnailFailed]=useState(false);
- const [frameWidth,setFrameWidth]=useState(0);
- const host=useRef<HTMLDivElement>(null);
- useEffect(()=>{
-  const element=host.current;
-  if(!element)return;
-  const measure=()=>setFrameWidth(Math.floor(element.getBoundingClientRect().width));
-  measure();
-  const observer=new ResizeObserver(measure);
-  observer.observe(element);
-  return ()=>observer.disconnect();
- },[]);
- const startPlayback=()=>{
-  if(host.current)setFrameWidth(Math.floor(host.current.getBoundingClientRect().width));
-  setPlaying(true);
- };
- return <div className="presentation-video" ref={host}>
-  {playing&&frameWidth>0 ? <div className="presentation-player"><iframe width={frameWidth} height={Math.max(220,Math.round(frameWidth*9/16))} style={{width:frameWidth,minWidth:frameWidth,maxWidth:frameWidth}} src={`https://www.youtube.com/embed/${videoId}?${videoId==='LirAmve0kX4'?'start=8757&end=8937&':''}rel=0&playsinline=1&autoplay=1`} title={title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/></div> :
-   <button className="presentation-cover" type="button" onClick={startPlayback} aria-label="発表動画をページ内で再生">
-    <img src={thumbnailFailed?fallbackImage:`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt="" loading="eager" onError={()=>setThumbnailFailed(true)}/>
-    <span className="presentation-play"><span aria-hidden="true">▶</span> 発表動画を再生</span>
-   </button>}
- </div>;
+function PresentationPlayer({videoId='LirAmve0kX4',title='技育展2026決勝大会 INDO LAB Perspective Adsのプレゼンテーション'}:{videoId?:string;title?:string}){
+ return <div className="presentation-video"><div className="presentation-player"><iframe width={560} height={315} style={{display:'block',width:'100%',height:'auto',aspectRatio:'16 / 9',border:0}} src={`https://www.youtube.com/embed/${videoId}?${videoId==='LirAmve0kX4'?'start=8757&end=8937&':''}rel=0&playsinline=1`} title={title} loading="eager" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/></div></div>;
 }

@@ -6,7 +6,6 @@ import inputPoster from '../assets/vcl-input-poster.webp';
 import periodic from '../assets/vcl-periodic-table.webp';
 import progress from '../assets/vcl-public-progress.webp';
 import resultImage from '../assets/vcl-result.webp';
-import videoPoster from '../assets/vcl-video-poster.webp';
 import joyconDemo from '../assets/vcl-joycon-demo.mp4?url';
 import typeHero from '../assets/vcl-type-hero.webp';
 import typeBackground from '../assets/vcl-type-background.webp';
@@ -126,7 +125,6 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
   function showSystem(){setModal({title:'入力から反応まで、VCLのしくみ。',content:<><p>Joy-ConのHID入力をNode.jsで解析し、Socket.IOのgyro-dataイベントでブラウザへ送信。Three.js上の器具の姿勢と実験進行へ反映します。</p><h3>キャリブレーションと入力補正</h3><p>静止時の200サンプルからオフセットを算出し、デッドゾーン、加速度・ジャイロの相補フィルタを用いて姿勢を推定します。</p><h3>quests.jsによるデータ駆動</h3><p>実験名、初期状態、必要な操作、反応条件、演出、結果の解説を共通のクエスト定義へ集約。バックエンドはController / Service / Repositoryに責務を分ける設計です。一部の保存処理は未実装です。</p><p>反応は定義済み条件・演出による表現であり、分子レベルの化学シミュレーションではありません。チームの経験を生かせるWeb技術を選択しました。</p><ul className="vcl-tech-list">{['JavaScript','Three.js','Vite','Node.js','Express','node-hid','Socket.IO','Supabase','LocalStorage','Vitest','Playwright'].map(t=><li key={t}>{t}</li>)}</ul></>});}
   function showOutcome(){setModal({title:'成果・展示制作物',content:<><p>初期プロトタイプの銅賞とHAL EVENT WEEK金賞。150名弱の方から投票・評価を受けました。</p>{awards.map(a=><p key={a.date+a.prize}><strong>{a.prize}</strong> {a.contest} / {a.date}</p>)}<p>立体文字、NFCタグと投票案内、名刺を用意。名刺を見て展示まで来てくれた人がいたことを確認しました。</p><div className="vcl-detail-grid">{exhibition.map(im=><DetailImage key={im.src} image={im}/>)}</div><h3>本人の担当</h3><p>{project.role}。4人チームのリーダーとして企画・仕様・役割分担、入力方式の比較、実験進行の設計、画面とJoy-Con連携に関わりました。各機能を一人で実装したものではありません。</p></>});}
   const showInput=()=>setModal({title:'Joy-Con実機検証（約14秒）',content:<><video className="vcl-dialog-video" controls autoPlay playsInline preload="metadata" poster={inputPoster} src={joyconDemo}/><p>実機入力と画面上の試験管の動きの連携を検証した映像です。</p></>});
-  const showPresentation=()=>setModal({title:'VCL / アプリ紹介動画',content:<>{presentation}<a className="vcl-external-video" href="https://www.youtube.com/watch?v=tIwCEH7rwcs" target="_blank" rel="noreferrer">YouTubeで見る <ArrowUpRight aria-hidden="true"/></a></>});
   const currentFeature=features[selected];
   return <article className="case-page case-vcl vcl-story vcl-approved">
     <div className="vcl-layout">
@@ -189,9 +187,10 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
       <Board name="responsibility" height={120}>
         <Place x={42} y={22} w={940} h={80} fs={13} className="vcl-role"><button type="button" onClick={showOutcome}><b>担当したこと<small>チームリーダーとして</small></b>{['企画・仕様整理、技術選定','入力方式の検証と設計','システム実装（quests.jsなど）','チームの進行管理、展示準備'].map(t=><span key={t}><Check aria-hidden="true"/>{t}</span>)}</button></Place>
       </Board>
-      <Board name="links" height={230}>
+      <Board name="links" height={270}>
         <Stroke x={42} y={76} w={42} h={58} kind="ticks"/>
-        <Place x={96} y={21} w={312} h={176} className="vcl-presentation-tile"><VideoTile poster={videoPoster} title="VCL / アプリ紹介動画" duration="0:40" onClick={showPresentation}/></Place>
+        <Place x={70} y={18} w={374} h={211} className="vcl-presentation-tile">{presentation}</Place>
+        <Place x={70} y={234} w={374} h={24} fs={11} className="vcl-presentation-link"><a className="vcl-external-video" href="https://www.youtube.com/watch?v=tIwCEH7rwcs" target="_blank" rel="noreferrer">YouTubeで見る <ArrowUpRight aria-hidden="true"/></a></Place>
         <Place x={469} y={42} w={2} h={140} className="vcl-art"><svg viewBox="0 0 2 140" aria-hidden="true"><path d="M1 0V140" stroke="#aaa"/></svg></Place>
         <Place x={529} y={67} w={355} h={100} fs={13} className="vcl-record"><a href="https://github.com/indo40722/vcl-case-study" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8A11.2 11.2 0 0 0 8.5 22.6c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.7.08-.7.08-.7 1.13.08 1.73 1.16 1.73 1.16 1.01 1.72 2.65 1.22 3.3.94.1-.73.4-1.22.72-1.5-2.5-.29-5.13-1.26-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.08 1.15a10.6 10.6 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.56.23 2.71.12 3 .72.79 1.15 1.8 1.15 3.03 0 4.32-2.63 5.28-5.14 5.56.4.35.77 1.04.77 2.09v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg><div><b>制作記録（GitHub）</b><br/><strong>vcl-case-study <ArrowUpRight aria-hidden="true"/></strong><br/>要件定義・設計・実装・検証の詳細を公開。</div></a></Place>
         <FlaskIcon x={915} y={63} w={63} h={79} color="#ffe333"/>

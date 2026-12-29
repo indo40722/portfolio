@@ -52,6 +52,15 @@ for(const [name,launcher] of [['chromium',chromium],['webkit',webkit]]) {
         const bounds=selectors.map(sel=>document.querySelector(sel).getBoundingClientRect());
         return bounds.every((rect,i)=>i===0||rect.top>=bounds[i-1].bottom-1);
       }),'closing chapters do not overlap');
+      const nativePlayer=page.locator('.vcl-presentation-tile iframe');
+      assert.equal(await nativePlayer.count(),1,'native YouTube iframe is present before interaction');
+      const videoURL=new URL(await nativePlayer.getAttribute('src'));
+      assert.equal(videoURL.pathname,'/embed/tIwCEH7rwcs');
+      assert.notEqual(videoURL.searchParams.get('autoplay'),'1');
+      assert.equal(await page.getByRole('button',{name:'VCL / アプリ紹介動画を再生'}).count(),0);
+      assert(await page.locator('.vcl-presentation-link a').isVisible());
+      const playerBounds=await nativePlayer.boundingBox();
+      assert(playerBounds&&Math.abs(playerBounds.width/playerBounds.height-16/9)<.12&&playerBounds.x>=-1&&playerBounds.x+playerBounds.width<=width+1,'native player fits viewport');
       const poster=await page.locator('.vcl-presentation-tile').boundingBox();
       assert(poster&&Math.abs(poster.width/poster.height-16/9)<.12,'closing video preserves 16:9');
       await page.getByRole('button',{name:'HAL EVENT WEEK 金賞の受賞詳細'}).click();
