@@ -1,7 +1,7 @@
 name: Prototype build and browser checks
 on:
   push:
-    branches: ['design/omoi-case-study-prototype', 'design/omoi-v06-editorial', 'design/omoi-v22-approved']
+    branches: ['design/omoi-case-study-prototype', 'design/omoi-v06-editorial', 'design/omoi-v22-approved', 'design/omoi-v22-spacing', 'design/omoi-v23-typography']
 permissions:
   contents: read
 jobs:
@@ -25,7 +25,7 @@ jobs:
           import { mkdir } from 'node:fs/promises';
           await mkdir('screenshots',{recursive:true});
           const browser=await chromium.launch();
-          for(const [name,width,height] of [['desktop',1440,900],['mobile',390,844]]){
+          for(const [name,width,height] of [['desktop',1440,900],['laptop',1280,800],['tablet',820,1180],['mobile',390,844],['small-mobile',320,700]]){
             const page=await browser.newPage({viewport:{width,height}});
             const errors=[];
             page.on('pageerror',e=>errors.push(e.message));
@@ -36,6 +36,30 @@ jobs:
             if(await page.locator('.omoi-v22 .role-list li').count()!==4)throw Error('Missing role points');
             if(!(await page.locator('#omoi22-award-title').innerText()).includes('NTTレゾナント'))throw Error('Missing award');
             await page.locator('.omoi-v22 img[src]').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode();}});
+            const collisions=await page.evaluate(()=>{
+              const r=document.querySelector('.omoi-v22');
+              const rect=s=>r.querySelector(s).getBoundingClientRect();
+              const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2;
+              const found=[];
+              for(const t of ['.copy h1','.copy h2','.copy p','.copy .cta']){
+                for(const im of r.querySelectorAll('.hero .photos img,.hero .art>img,.hero .art strong')){
+                  if(overlap(rect(t),im.getBoundingClientRect()))found.push(t+' overlaps hero image');
+                }
+              }
+              if(overlap(rect('.system h2'),rect('.diagram-link')))found.push('System title overlaps diagram');
+              for(const s of ['.hero .copy','.hero .photos','.hero .art','.steps','.system .diagram-link']){
+                const el=r.querySelector(s),b=el.getBoundingClientRect(),a=r.getBoundingClientRect();
+                if(b.left<a.left-2||b.right>a.right+2)found.push(s+' outside page');
+              }
+              return found;
+            });
+            if(collisions.length)throw Error(collisions.join('; '));
+            for(const [selector,w,h] of [['.type-catch',1484,340],['.type-compare',1404,333]]){
+              const size=await page.locator(selector).evaluate(img=>[img.naturalWidth,img.naturalHeight]);
+              if(size[0]!==w||size[1]!==h)throw Error('Wrong headline asset '+selector+' '+size);
+            }
+            await page.locator('.omoi-v22 .hero').screenshot({path:'screenshots/'+name+'-hero.png'});
+            await page.locator('.omoi-v22 .compare').screenshot({path:'screenshots/'+name+'-compare.png'});
             await page.screenshot({path:'screenshots/'+name+'.png',fullPage:true});
             for(const id of ['overview','experience','system','development','recognition','technology','demo']){
               await page.locator('.chapter-nav a[href="#omoi22-'+id+'"]').click();
@@ -47,6 +71,10 @@ jobs:
             await page.locator('#omoi22-screen-dialog img').evaluate(img=>img.decode());
             await page.keyboard.press('Escape');
             if(await page.locator('#omoi22-screen-dialog[open]').count())throw Error('Dialog did not close');
+            await page.locator('.diagram-expand').click();
+            await page.locator('#omoi22-screen-dialog[open]').waitFor();
+            await page.locator('#omoi22-screen-dialog img').evaluate(img=>img.decode());
+            await page.keyboard.press('Escape');
             await page.emulateMedia({reducedMotion:'reduce'});
             if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Horizontal overflow '+name);
             if(errors.length)throw Error(errors.join('\n'));
