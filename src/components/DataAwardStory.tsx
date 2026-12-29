@@ -46,14 +46,14 @@ export function DataAwardStory({project}:{project:Project}){
   <div className="da-shell da-top"><a className="da-back" href="#works"><ArrowLeft aria-hidden="true"/>作品一覧に戻る</a></div>
   <header className="da-hero"><div className="da-shell da-hero-inner">
    <div className="da-hero-copy"><p className="da-kicker">DATA ANALYSIS / PROJECT</p><h1>学生データ分析<span>AWARD 2025</span></h1><p className="da-summary">{project.summary}</p>{project.link&&<a className="da-cta" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}<ExternalLink aria-hidden="true"/></a>}</div>
-   <div className="da-hero-figure"><div className="da-hero-visual"><img src={city} alt="青い立体都市と白い地区を表現した生成イラスト。実際の地図や分析結果ではありません。" fetchPriority="high"/>
+   <div className="da-hero-figure"><div className="da-hero-visual"><img src={city} alt="青い立体都市と白い地区を表現した概念図。実際の地図や分析結果ではありません。" fetchPriority="high"/>
     <div className="da-city-label">豊島区の2040年問題<small>TOSHIMA / FUTURE STUDY</small></div>
     <div className="da-city-note"><strong>分析テーマ</strong><span>防災 × 定住</span><small>DATA / ISSUE / PROPOSAL</small></div>
-    <p className="da-image-caption">都市の概念イラスト（生成画像・実地図ではありません）</p>
+    <p className="da-image-caption">都市の概念図（実地図ではありません）</p>
    </div><div className="da-ribbon"><span>2ND PLACE</span><strong>{result}</strong></div></div>
   </div></header>
   <div className="da-shell"><dl className="da-facts">{facts.filter(f=>f.label!=='結果').map((f,i)=>{const Icon=factIcons[i];return <div key={f.label}>{Icon&&<Icon aria-hidden="true"/>}<div><dt>{f.label}</dt><dd>{f.label==='期間'&&<strong>1泊2日 </strong>}{f.value}</dd></div></div>})}</dl>
-   <section className="da-overview" aria-labelledby="da-overview-title"><div className="da-overview-copy"><p className="da-kicker">OVERVIEW</p><h2 id="da-overview-title">豊島区の2040年問題に向き合う。</h2><p>{project.detail.lead}</p>{project.role&&<p className="da-role"><strong>担当</strong> {project.role}</p>}<ul className="da-tags">{['データ分析','地域課題','防災','定住促進'].map(t=><li key={t}># {t}</li>)}</ul></div><figure className="da-overview-art"><OverviewArt/><figcaption>地図・分析資料の概念図（実データではありません）</figcaption></figure></section>
+   <section className="da-overview" aria-labelledby="da-overview-title"><div className="da-overview-copy"><p className="da-kicker">OVERVIEW</p><h2 id="da-overview-title"><span>豊島区の2040年問題に</span><wbr/><span>向き合う。</span></h2><p>{project.detail.lead}</p>{project.role&&<p className="da-role"><strong>担当</strong> {project.role}</p>}<ul className="da-tags">{['データ分析','地域課題','防災','定住促進'].map(t=><li key={t}># {t}</li>)}</ul></div><figure className="da-overview-art"><OverviewArt/><figcaption>地図・分析資料の概念図（実データではありません）</figcaption></figure></section>
   </div>
   <section className="da-process" aria-labelledby="da-process-title"><div className="da-shell"><div className="da-process-intro"><div><p className="da-kicker">PROCESS</p><h2 id="da-process-title">データから、提案へ。</h2></div><p>限られた時間の中で、資料の理解から論点整理、施策の立案、発表までをチームで進めました。</p></div>
    <ol className="da-steps">{project.detail.sections.map((s,i)=><li className="da-step" key={s.title}><div className="da-step-copy"><h3><span className="da-num" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><span>{titles[i]??s.title}</span></h3><p>{s.body}</p>{s.points&&<ul>{s.points.map(p=><li key={p}>{p}</li>)}</ul>}</div><div className="da-process-art"><ProcessArt index={i}/></div></li>)}</ol>

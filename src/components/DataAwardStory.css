@@ -147,3 +147,6 @@
 }
 @media(max-width:500px){.da-story .da-steps{grid-template-columns:1fr}.da-story .da-step-copy{padding:16px}.da-story .da-process-art{padding:0 18%}.da-story .da-step h3{font-size:17px}.da-story .da-ribbon strong{font-size:28px}.da-story .da-city-note{top:4%;right:3%}.da-story .da-city-note small{display:none}.da-story .da-result-title h2 span{font-size:clamp(29px,9.3vw,43px)}.da-story .da-laurel{width:24px}}
 @media(prefers-reduced-motion:reduce){.da-story *, .da-story *::before,.da-story *::after{animation:none!important;transition:none!important}}
+
+/* Keep Japanese headline phrases together on narrow screens. */
+@media(max-width:800px){.da-story #da-overview-title{text-wrap:balance}.da-story #da-overview-title span{display:inline-block;max-width:100%}}

@@ -23,6 +23,8 @@ try {
     assert.equal(await story.locator('iframe,video').count(),0);
     assert(await story.locator('.da-hero-visual img').evaluate(async img=>{await img.decode();return img.naturalWidth>0 && new URL(img.src).origin===location.origin}));
     assert.match(await story.locator('.da-image-caption').textContent(),/実地図ではありません/);
+    assert(!((await story.innerText()).includes('生成画像')), 'Production notes must not appear in the public story');
+    assert.equal(await story.locator('#da-overview-title span').count(),2);
     assert.equal(await story.locator('.da-process-art svg').count(),4);
     assert.equal(await story.locator('.da-overview-art svg').count(),1);
     const bounds = await page.evaluate(()=>{
