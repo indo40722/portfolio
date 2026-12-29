@@ -320,3 +320,101 @@
 .omoi-v22 #omoi22-recognition .award-tech{grid-template-columns:1fr;gap:11px;padding:19px 5% 24px}
 .omoi-v22 #omoi22-recognition .award-note{font-size:11px}}
 .omoi-v22{margin-inline:auto;max-width:1440px;width:100%;background:#fffdf9;color:#171719;font-family:"Noto Sans CJK JP","Noto Sans JP",Meiryo,sans-serif;overflow:hidden;box-sizing:border-box;isolation:isolate}.omoi-v22 img{max-width:100%;height:auto}.omoi-v22 .omoi-return{padding:18px 4% 0;font-size:14px;font-weight:750}.omoi-v22 [id]{scroll-margin-top:100px}.omoi-v22 :focus-visible{outline:3px solid #ff007b;outline-offset:3px}.omoi-v22 dialog:not([open]){display:none}.omoi-v22 .chapter-nav{flex-wrap:wrap}.omoi-v22 .system a{display:block}.omoi-v22 .art>img{max-width:none}
+
+/* v22 spacing refinement: preserve the collage, reserve space for readable content. */
+.omoi-v22 .hero{grid-template-columns:minmax(0,32fr) minmax(0,30fr) minmax(0,38fr);gap:clamp(18px,2.2vw,32px);padding:52px 4% 44px;min-height:560px}
+.omoi-v22 .hero>div:not(.blob),.omoi-v22 .compare>div:not(.blob),.omoi-v22 .system>div:not(.blob){min-width:0}
+.omoi-v22 .copy h1{width:96%;max-width:450px;margin:25px 0 34px;transform:rotate(-2deg)}
+.omoi-v22 .copy h2{width:97%;max-width:420px;transform:rotate(-1deg)}
+.omoi-v22 .copy p{max-width:34ch}
+.omoi-v22 .copy h1 .rays{right:-2px;top:-22px}
+.omoi-v22 .hero .photos{width:96%;max-width:380px;height:clamp(300px,27vw,390px);margin:22px auto 0}
+.omoi-v22 .hero .photos img:nth-child(1){left:4%;top:8%;width:65%;height:43%;transform:rotate(-10deg)}
+.omoi-v22 .hero .photos img:nth-child(2){left:31%;top:25%;width:65%;height:42%;transform:rotate(8deg)}
+.omoi-v22 .hero .photos img:nth-child(3){left:3%;top:57%;width:59%;height:32%;transform:rotate(-7deg)}
+.omoi-v22 .hero .photos img:nth-child(4){left:40%;top:53%;width:55%;height:42%;transform:rotate(6deg)}
+.omoi-v22 .photo-callout{top:-10%;left:24%;max-width:72%;font-size:clamp(13px,1.4vw,19px);padding:8px 13px}
+.omoi-v22 .hero .art>img{width:100%;max-width:100%;margin:0}
+.omoi-v22 .hero .art strong{margin:0 0 15px}
+.omoi-v22 .hero .art strong .type-art{width:83%}
+.omoi-v22 .hero .arrow{z-index:4;left:0;top:48%;font-size:clamp(34px,4vw,58px);line-height:1;transform:translate(-100%,-50%) rotate(9deg)}
+.omoi-v22 .hero .art .caption{margin-top:10px}
+.omoi-v22 .compare{grid-template-columns:minmax(0,69fr) minmax(0,31fr);gap:clamp(22px,3vw,44px);padding:58px 4% 62px}
+.omoi-v22 .compare h2{margin:0 0 22px;width:min(88%,400px)}
+.omoi-v22 .choices{gap:clamp(14px,2vw,28px);padding:8px 0 0;align-items:stretch}
+.omoi-v22 .choices article{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.omoi-v22 .comparison-visual{width:92%;height:clamp(120px,14vw,190px);margin:0 auto 15px}
+.omoi-v22 .choices b{max-width:100%;padding:6px 14px}
+.omoi-v22 .choices p{width:100%;font-size:14px;line-height:1.55;margin:10px 0 0;min-height:48px;display:grid;place-items:center}
+.omoi-v22 .compare .art>img{width:100%;max-width:100%;margin:0}
+.omoi-v22 .compare .art strong{margin-bottom:15px}
+.omoi-v22 .compare-arrow{left:0;top:48%;font-size:clamp(30px,3.6vw,52px);line-height:1;transform:translate(-100%,-50%) rotate(12deg)}
+.omoi-v22 .compare .art p{font-size:15px;line-height:1.6}
+.omoi-v22 .flow{grid-template-columns:minmax(0,1fr);gap:24px;padding:44px 4% 52px}
+.omoi-v22 .flow>div:first-child{display:flex;align-items:center;gap:32px}
+.omoi-v22 .flow h2{flex:0 0 220px;margin:0;max-width:220px}
+.omoi-v22 .flow>div:first-child p{max-width:48ch;margin:0}
+.omoi-v22 .steps{gap:18px}
+.omoi-v22 .steps article{padding:12px;gap:6px}
+.omoi-v22 .steps b{font-size:15px;margin:0;min-height:42px;gap:5px;justify-content:flex-start}
+.omoi-v22 .steps .screen-link{display:block;margin:4px 0;overflow:hidden;border-radius:8px;background:#faf4e9}
+.omoi-v22 .steps img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.omoi-v22 .steps .step-desc{font-size:14px;line-height:1.6;min-height:42px;margin:3px 2px 9px}
+.omoi-v22 .steps article>a:last-child{font-size:13px;min-height:38px;display:grid;place-items:center}
+.omoi-v22 .steps article:not(:last-child):after{right:-17px;top:50%;transform:translate(0,-50%);font-size:22px}
+.omoi-v22 .system{grid-template-columns:minmax(0,20fr) minmax(0,80fr);gap:clamp(24px,3vw,44px);padding-block:54px}
+.omoi-v22 .system h2{width:90%;max-width:230px;margin-bottom:20px;transform:rotate(-4deg)}
+.omoi-v22 .system h2 .rays{right:-5px;top:-12px}
+.omoi-v22 .system>div:last-child p{font-size:14px;margin-top:14px}
+.omoi-v22 .system .diagram-link{display:block;border-radius:18px}
+.omoi-v22 .system .diagram-expand{display:inline-block;font-size:14px;color:#034aca;font-weight:800;margin:8px 0 0;text-decoration:underline}
+.omoi-v22 #omoi22-recognition .award-stage{padding-block:52px 48px}
+.omoi-v22 #omoi22-recognition .award-win{margin:20px 0 10px}
+.omoi-v22 #omoi22-recognition .award-tech{padding-block:30px}
+@media(max-width:1100px){
+ .omoi-v22 .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;min-height:0}
+ .omoi-v22 .copy{grid-column:1/-1}
+ .omoi-v22 .copy h1{width:min(85%,390px)}
+ .omoi-v22 .copy h2{width:min(95%,400px)}
+ .omoi-v22 .hero .photos{height:clamp(180px,34vw,335px)}
+ .omoi-v22 .hero .pink{width:65%;height:45%}
+ .omoi-v22 .hero .blue{top:49%;left:-4%;width:62%;height:48%}
+ .omoi-v22 .hero .yellow{top:50%;width:58%;height:48%}
+ .omoi-v22 .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .omoi-v22 .steps article:not(:last-child):after{display:none}
+ .omoi-v22 .system{grid-template-columns:minmax(0,1fr);gap:22px}
+ .omoi-v22 .system h2{max-width:230px}
+ .omoi-v22 .system .pink{width:35%;height:22%}
+}
+@media(max-width:760px){
+ .omoi-v22 .hero{padding:30px 5% 35px;gap:14px}
+ .omoi-v22 .copy h1{width:min(85%,300px);margin:24px 0 28px}
+ .omoi-v22 .copy h2{max-width:320px;width:95%}
+ .omoi-v22 .hero .photos{width:100%;height:clamp(140px,45vw,225px);margin-top:26px}
+ .omoi-v22 .hero .photos img{border-width:4px}
+ .omoi-v22 .photo-callout{top:-12%;left:10%;max-width:85%;font-size:12px;padding:6px 9px}
+ .omoi-v22 .hero .art strong .type-art{width:94%}
+ .omoi-v22 .hero .arrow{font-size:29px;left:0;top:51%}
+ .omoi-v22 .hero .art .caption{font-size:10px}
+ .omoi-v22 .compare{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:38px}
+ .omoi-v22 .compare h2{width:85%;margin-bottom:20px}
+ .omoi-v22 .choices{gap:10px}
+ .omoi-v22 .comparison-visual{height:clamp(76px,24vw,145px);width:90%;margin-bottom:12px}
+ .omoi-v22 .choices b{font-size:12px;padding:5px 8px}
+ .omoi-v22 .choices p{font-size:12px;min-height:54px}
+ .omoi-v22 .compare .art{margin:0 auto}
+ .omoi-v22 .flow{padding:35px 5%;gap:20px}
+ .omoi-v22 .flow>div:first-child{display:block}
+ .omoi-v22 .flow h2{width:190px;margin-bottom:20px}
+ .omoi-v22 .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .omoi-v22 .steps article{padding:10px;gap:4px}
+ .omoi-v22 .steps b{font-size:13px;min-height:38px}
+ .omoi-v22 .steps .step-desc{font-size:13px;min-height:38px}
+ .omoi-v22 .steps article>a:last-child{font-size:12px}
+ .omoi-v22 .system{padding-block:38px}
+ .omoi-v22 .system h2{max-width:190px}
+ .omoi-v22 .system .pink{width:70%;height:24%}
+ .omoi-v22 #omoi22-recognition .award-stage{padding-block:34px 32px}
+ .omoi-v22 #omoi22-recognition .award-win{margin:14px 0 8px}
+ .omoi-v22 #omoi22-recognition .award-tech{padding-block:22px}
+}
