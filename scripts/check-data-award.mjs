@@ -19,14 +19,20 @@ try {
     assert.equal(await story.locator('.da-facts>div').count(),3);
     assert.match(await story.locator('.da-result h2').textContent(),/準優勝/);
     assert.equal(await story.locator('.da-tools li').count(),5);
-    assert.equal(await story.locator('img,iframe,video').count(),0);
+    assert.equal(await story.locator('img').count(),1);
+    assert.equal(await story.locator('iframe,video').count(),0);
+    assert(await story.locator('.da-hero-visual img').evaluate(async img=>{await img.decode();return img.naturalWidth>0 && new URL(img.src).origin===location.origin}));
+    assert.match(await story.locator('.da-image-caption').textContent(),/実地図ではありません/);
+    assert.equal(await story.locator('.da-process-art svg').count(),4);
+    assert.equal(await story.locator('.da-overview-art svg').count(),1);
     const bounds = await page.evaluate(()=>{
       const rect=s=>document.querySelector(s).getBoundingClientRect();
-      const art=rect('.da-art-year'),visual=rect('.da-hero-visual');
+      const art=rect('.da-hero-visual img'),visual=rect('.da-hero-visual');
       return {viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,artRight:art.right,visualRight:visual.right,animation:getComputedStyle(document.querySelector('.da-ribbon')).animationName};
     });
     assert(bounds.scroll<=bounds.viewport+1,JSON.stringify(bounds));
     assert(bounds.artRight<=bounds.visualRight+1,JSON.stringify(bounds));
+    if(width>=1024){const tops=await story.locator('.da-step').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));assert(tops.every(y=>Math.abs(y-tops[0])<2),'Four cards must occupy one row on desktop');}
     assert.equal(bounds.animation,'none','Reduced motion not respected');
     for(const href of await story.locator('a[target="_blank"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')))){
       assert.equal(href,'https://techplay.jp/column/2101');
