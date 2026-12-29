@@ -10,6 +10,14 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
    const page=await context.newPage();
    const url='http://127.0.0.1:4173/portfolio/#/works/perspective-ads';
    await page.goto(url,{waitUntil:'domcontentloaded'});
+   // Verify first-load artwork without scrolling or overriding loading in the test.
+   await page.locator('.pav18 h1').waitFor();
+   await page.waitForFunction(()=>{const imgs=[...document.querySelectorAll('.pav18 img')];return imgs.length>=22&&imgs.every(i=>i.complete&&i.naturalWidth>0)},{},{timeout:20000});
+   const images=await page.locator('.pav18 img').evaluateAll(imgs=>imgs.map(i=>({alt:i.alt,src:i.getAttribute('src'),loading:i.loading,loaded:i.complete&&i.naturalWidth>0})));
+   assert(images.every(i=>i.loading!=='lazy'&&i.loaded),JSON.stringify(images));
+   for(const alt of ['広告の制作から、','広告の3画面を登録する管理機能','QRコードの出現率を設定する管理機能','隠れているかも。','Perspective Adsの作品紹介ビジュアル（コンセプト）','SHIFT賞'])assert(images.some(i=>i.alt===alt&&i.loaded),'Missing initial artwork: '+alt);
+   console.log('INITIAL ARTWORK PASS',engine,width,images.length);
+   if(width===390||width===1440){await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:'presentation-check/'+engine+'-'+width+'-initial-full.png',fullPage:true,animations:'disabled'});}
    const cover=page.getByRole('button',{name:'発表映像を見る',exact:false});
    await cover.scrollIntoViewIfNeeded();
    await cover.click();

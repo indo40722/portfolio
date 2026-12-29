@@ -16,7 +16,7 @@ for(const width of [1440,390]){
   assert.equal(await page.locator('.p18-copy-second img').getAttribute('alt'),'広告の奥が見える。');
   for(const [sel,alt] of [['.p18-oneway-art','一方通行'],['.p18-unneeded-art','いらない。'],['.p18-shift-art','SHIFT賞'],['.p18-reward-art','特典'],['.p18-observation-heading img','街中の広告を'],['.p18-system-heading img','人の位置を、'],['.p18-production-heading img','広告の制作から、'],['.p18-future-heading img','隠れているかも。']]) assert.equal(await page.locator(sel).first().getAttribute('alt'),alt);
  }
- await page.evaluate(async()=>{for(const img of document.querySelectorAll('.pav18 img')){img.loading='eager';await img.decode().catch(()=>{})}await document.fonts.ready});
+ await page.waitForFunction(()=>[...document.querySelectorAll('.pav18 img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:20000}); await page.evaluate(()=>document.fonts.ready);
  const sizes=await page.evaluate(()=>({inner:innerWidth,scroll:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,images:[...document.querySelectorAll('.pav18 img')].map(i=>({url:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0})),kickers:[...document.querySelectorAll('.p18-kicker')].map(x=>x.textContent)}));
  console.log(JSON.stringify({width,...sizes}));
  await page.screenshot({path:'perspective-review/'+width+'-full.png',fullPage:true,animations:'disabled'});
@@ -149,7 +149,7 @@ for(const width of [1440,390]){
   const p=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
   await p.goto('http://127.0.0.1:4173/portfolio/#/works/perspective-ads',{waitUntil:'domcontentloaded'});
   await p.locator('.pav18 h1').waitFor();
-  await p.evaluate(async()=>{for(const img of document.querySelectorAll('.pav18 img')){img.loading='eager';await img.decode().catch(()=>{})}await document.fonts.ready});
+  await p.waitForFunction(()=>[...document.querySelectorAll('.pav18 img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:20000}); await p.evaluate(()=>document.fonts.ready);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow at '+width);
   assert(await p.locator('.p18-art-heading img').evaluateAll(imgs=>imgs.every(i=>i.naturalWidth>0&&i.getBoundingClientRect().width<=i.closest('h2').getBoundingClientRect().width+1)),'wordmark overflow at '+width);
   await p.screenshot({path:'perspective-review/'+width+'-full.png',fullPage:true,animations:'disabled'});
@@ -165,7 +165,7 @@ for(const width of [1440,390]){
    const errs=[];p.on('pageerror',e=>errs.push(e.message));
    await p.goto('http://127.0.0.1:4173/portfolio/#/works/perspective-ads',{waitUntil:'domcontentloaded'});
    await p.locator('.pav18 h1').waitFor();
-   await p.evaluate(async()=>{for(const img of document.querySelectorAll('.pav18 img')){img.loading='eager';await img.decode().catch(()=>{})}await document.fonts.ready});
+   await p.waitForFunction(()=>[...document.querySelectorAll('.pav18 img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:20000}); await p.evaluate(()=>document.fonts.ready);
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'WebKit overflow at '+width);
    assert(await p.locator('.pav18 img').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)),'WebKit image load');
    await p.screenshot({path:'perspective-review/webkit-'+width+'-full.png',fullPage:true,animations:'disabled'});
