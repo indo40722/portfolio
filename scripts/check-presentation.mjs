@@ -10,16 +10,16 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
    const page=await context.newPage();
    const url='http://127.0.0.1:4173/portfolio/#/works/perspective-ads';
    await page.goto(url,{waitUntil:'domcontentloaded'});
-   const cover=page.getByRole('button',{name:'発表動画をページ内で再生'});
+   const cover=page.getByRole('button',{name:'発表映像を見る',exact:false});
    await cover.scrollIntoViewIfNeeded();
    await cover.click();
-   const frame=page.locator('.presentation-player iframe');
+   const frame=page.locator('.p18-video iframe');
    await frame.waitFor({state:'visible'});
    // Keep the actual YouTube iframe; do not require autoplay or external service availability.
    await page.waitForTimeout(1200);
    const verify=async()=>{
     const geometry=await frame.evaluate(el=>{
-     const f=el.getBoundingClientRect(), p=el.parentElement.getBoundingClientRect(), panel=el.closest('.presentation-panel').getBoundingClientRect();
+     const f=el.getBoundingClientRect(), p=el.parentElement.getBoundingClientRect(), panel=el.closest('.p18-video').getBoundingClientRect();
      return {fw:f.width,pw:p.width,fr:f.right,pr:p.right,pl:p.left,fl:f.left,cardRight:panel.right,viewport:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth};
     });
     assert(Math.abs(geometry.fw-geometry.pw)<2,JSON.stringify(geometry));
