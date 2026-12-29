@@ -366,3 +366,7 @@
 .p18-stage[data-dragging=true] .p18-panel,.p18-ex-main:has(#p18-view:active) .p18-panel{transition:none}
 .p18-stage[data-dragging=true]{cursor:grabbing}
 .p18-stage,.p18-panel{user-select:none;-webkit-user-select:none}
+
+/* Official remote video previews; keep the existing card frames and fallback artwork. */
+.p18-example-art .p18-example-thumbnail{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--ink)}
+.p18-video .p18-presentation-thumbnail{object-fit:cover}
