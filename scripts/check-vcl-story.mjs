@@ -16,6 +16,8 @@ for(const [name,launcher] of [['chromium',chromium],['webkit',webkit]]) {
       assert.equal(await page.locator('.vcl-limits').count(),0,'removed limitations section stays absent');
       assert.equal(await page.getByRole('heading',{name:'残された課題',exact:true}).count(),0);
       assert.equal(await page.locator('.vcl-gold-art img').count(),1,'award artwork is present');
+      assert.equal(await page.locator('.vcl-outcome img').count(),1,'award strip contains only the gold artwork');
+      assert.equal(await page.locator('.vcl-outcome .vcl-stat').count(),3,'all three outcome figures remain');
       assert.equal(await page.getByRole('button',{name:'HAL EVENT WEEK 金賞の受賞詳細'}).count(),1,'award accessible label');
       assert.equal(await page.locator('.vcl-type-title img').count(),6,'all generated headlines are present');
       assert.equal(await page.locator('.vcl-type-note img').count(),3,'all handwritten annotations are present');
@@ -31,6 +33,7 @@ for(const [name,launcher] of [['chromium',chromium],['webkit',webkit]]) {
       assert(poster&&Math.abs(poster.width/poster.height-16/9)<.12,'closing video preserves 16:9');
       await page.getByRole('button',{name:'HAL EVENT WEEK 金賞の受賞詳細'}).click();
       await page.getByRole('dialog',{name:'成果・展示制作物'}).waitFor();
+      assert(await page.getByRole('dialog',{name:'成果・展示制作物'}).locator('img').count()>=2,'exhibition photos remain in the detail dialog');
       await page.getByRole('button',{name:'閉じる',exact:true}).click();
       await page.evaluate(()=>window.scrollTo(0,0));
       await page.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();});
