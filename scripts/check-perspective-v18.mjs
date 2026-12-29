@@ -13,12 +13,16 @@ for(const width of [1440,390]){
  if(await page.locator('.p18-generated-title').count()){
   assert.equal(await page.locator('.p18-generated-title').textContent(),'Perspective Ads');
   assert.equal(await page.locator('.p18-copy-first img').getAttribute('alt'),'一歩ずれると、');
-  assert.equal(await page.locator('.p18-copy-second').textContent(),'広告の奥が見える。');
+  assert.equal(await page.locator('.p18-copy-second img').getAttribute('alt'),'広告の奥が見える。');
+  for(const [sel,alt] of [['.p18-oneway-art','一方通行'],['.p18-unneeded-art','いらない。'],['.p18-shift-art','SHIFT賞'],['.p18-reward-art','特典']]) assert.equal(await page.locator(sel).first().getAttribute('alt'),alt);
  }
  await page.evaluate(async()=>{for(const img of document.querySelectorAll('.pav18 img')){img.loading='eager';await img.decode().catch(()=>{})}await document.fonts.ready});
  const sizes=await page.evaluate(()=>({inner:innerWidth,scroll:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,images:[...document.querySelectorAll('.pav18 img')].map(i=>({url:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0})),kickers:[...document.querySelectorAll('.p18-kicker')].map(x=>x.textContent)}));
  console.log(JSON.stringify({width,...sizes}));
  await page.screenshot({path:'perspective-review/'+width+'-full.png',fullPage:true,animations:'disabled'});
+ for(const [name,sel] of [['hero','.p18-hero'],['problem','.p18-problem-inspiration'],['experience','.p18-experience'],['award','.p18-presentation']]){
+  await page.locator(sel).screenshot({path:'perspective-review/'+width+'-'+name+'.png',animations:'disabled'});
+ }
  assert(sizes.scroll<=sizes.inner,'horizontal overflow');
  assert(sizes.images.every(i=>i.ok),'failed image');
  assert.equal(sizes.kickers.length,8);

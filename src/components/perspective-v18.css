@@ -269,3 +269,28 @@
 .p18-copy-second{font-family:'Noto Sans CJK JP','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;font-size:clamp(22px,2.55vw,38px);font-weight:900;line-height:1.25}
 @media(max-width:820px){.pav18 .p18-hero h1.p18-generated-title{width:100%;margin:12px 0 24px}.p18-title-paper{display:none}.p18-copy-first{width:min(84%,330px)}.p18-copy-second{font-size:clamp(21px,6vw,33px)}.pav18 .p18-hero-copy h2.p18-generated-copy{gap:8px}.p18-enter .p18-hero h1.p18-generated-title{animation:none}}
 @media(prefers-reduced-motion:reduce){.p18-enter .p18-hero h1.p18-generated-title{animation:none!important}}
+
+/* Review 07: consistent generated wordmarks for the existing narrative, with semantic text/alt. */
+.p18-copy-first{width:76%;max-width:310px}
+.p18-copy-second{display:block;width:100%;max-width:420px}
+.p18-copy-second img{display:block;width:100%;height:auto}
+.pav18 .p18-hero-copy h2.p18-generated-copy{gap:5px}
+.p18-ink-yellow{filter:brightness(0) saturate(100%) invert(86%) sepia(96%) saturate(1895%) hue-rotate(356deg) brightness(104%) contrast(104%)}
+.p18-problem-lettering em{display:block;margin:6px 0 4px}
+.p18-oneway-art{width:clamp(140px,16vw,230px);height:auto}
+.p18-ex-lettering .p18-unneeded-art{display:block;width:clamp(130px,14vw,200px);height:auto;margin-top:6px}
+.p18-reward strong{width:100%}
+.p18-reward .p18-reward-art{width:52%;height:auto}
+.p18-hero-bonus strong{width:100%;display:flex;justify-content:flex-end}
+.p18-hero-bonus .p18-hero-reward-art{width:clamp(40px,6.7vw,96px);height:auto}
+.p18-award .p18-shift-art{display:block;width:min(60%,260px);height:auto;margin:2px 0 10px}
+@media(max-width:820px){
+ .p18-copy-first{width:min(76%,300px)}
+ .p18-copy-second{width:min(100%,410px)}
+ .p18-problem-inspiration:before{display:none}
+ .p18-problem{position:relative;isolation:isolate;padding-bottom:34px}
+ .p18-problem:before{content:'';position:absolute;inset:0 -5vw -10px;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 94%,0 100%);z-index:-1}
+ .p18-oneway-art{width:clamp(155px,48vw,230px)}
+ .p18-ex-lettering .p18-unneeded-art{width:clamp(145px,46vw,200px)}
+ .p18-award .p18-shift-art{width:min(58%,220px)}
+}
