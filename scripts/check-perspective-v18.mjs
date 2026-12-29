@@ -1,6 +1,6 @@
 import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 await mkdir('perspective-review',{recursive:true});
 const browser=await chromium.launch({headless:true});
 try{
@@ -42,7 +42,7 @@ for(const width of [1440,390]){
  assert.deepEqual(errors,[]);
  await page.close();
 }
- const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+ const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference',recordVideo:{dir:'perspective-review',size:{width:1440,height:900}}});
  await page.goto('http://127.0.0.1:4173/portfolio/#/works/perspective-ads',{waitUntil:'domcontentloaded'});
  const hero=page.locator('.p18-hero'), deck=page.locator('.p18-hero-deck');
  await hero.waitFor();
@@ -71,10 +71,15 @@ for(const width of [1440,390]){
  assert.equal(await page.locator('.p18-stage').getAttribute('data-dragging'),null);
  assert.notEqual(await page.locator('.p18-panel').first().evaluate(el=>getComputedStyle(el).transitionDuration),'0s','release restores eased selection');
  console.log('PASS desktop direct manipulation and release');
- await page.close();
+ await page.getByRole('button',{name:'左（特典）',exact:true}).click();
+ await page.waitForTimeout(650);
+ await page.getByRole('button',{name:'正面に戻す',exact:true}).click();
+ await page.waitForTimeout(650);
+ const pcVideo=page.video(); await page.close();
+ await pcVideo.saveAs('perspective-review/pc-motion.webm'); await pcVideo.delete();
 
  // Touch dragging uses Chromium touch events; vertical pan remains a browser gesture.
- const touch=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'no-preference'});
+ const touch=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'no-preference',recordVideo:{dir:'perspective-review',size:{width:390,height:844}}});
  await touch.goto('http://127.0.0.1:4173/portfolio/#/works/perspective-ads',{waitUntil:'domcontentloaded'});
  await touch.locator('.p18-stage').scrollIntoViewIfNeeded();
  const touchStage=await touch.locator('.p18-stage').boundingBox();
@@ -88,8 +93,49 @@ for(const width of [1440,390]){
  await touch.waitForFunction(()=>!document.querySelector('.p18-stage').hasAttribute('data-dragging'));
  await touch.locator('.p18-stage').screenshot({path:'perspective-review/390-touch-drag.png',animations:'disabled'});
  assert((await touch.locator('.p18-stage').evaluate(el=>getComputedStyle(el).touchAction)).includes('pan-y'),'native vertical pan must remain available');
- await touch.close();
+ // Real vertical gesture through the stage, not a computed CSS-only check.
+ const y0=await touch.evaluate(()=>scrollY);
+ const oldView=await touch.locator('#p18-view').inputValue();
+ const b=await touch.locator('.p18-stage').boundingBox();
+ const vx=b.x+b.width*.5,vy=b.y+b.height*.75;
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:vx,y:vy}]});
+ for(let i=1;i<=8;i++) await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:vx,y:vy-i*18}]});
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await touch.waitForFunction(y=>scrollY>y+40,y0,{timeout:5000});
+ assert.equal(await touch.locator('#p18-view').inputValue(),oldView,'vertical scroll must not change view');
+ assert.equal(await touch.locator('.p18-stage').getAttribute('data-dragging'),null);
+ console.log('PASS touch vertical scroll and view preservation');
+ const touchVideo=touch.video(); await touch.close();
+ await touchVideo.saveAs('perspective-review/mobile-motion.webm'); await touchVideo.delete();
  console.log('PASS touch direct manipulation and release');
+
+ // External-player playback probe; a network/third-party failure is reported separately, not disguised as a pass.
+ const videoResults=[];
+ for(const [label,button,selector] of [['case','先行事例の映像を見る','.p18-example iframe'],['presentation','発表映像を見る','.p18-video iframe']]){
+  const p=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  const result={label,playing:false,reason:'not verified'};
+  try{
+   await p.goto('http://127.0.0.1:4173/portfolio/#/works/perspective-ads',{waitUntil:'domcontentloaded'});
+   await p.getByRole('button',{name:button,exact:false}).click();
+   const iframe=p.locator(selector); await iframe.waitFor({timeout:10000});
+   result.src=await iframe.getAttribute('src');
+   const f=p.frameLocator(selector);
+   await f.locator('video').first().waitFor({state:'attached',timeout:12000});
+   const play=f.locator('.ytp-large-play-button');
+   if(await play.isVisible()) await play.click({timeout:5000});
+   else await f.locator('video').first().click({timeout:5000});
+   const v=f.locator('video').first();
+   const first=await v.evaluate(el=>({time:el.currentTime,paused:el.paused}));
+   await p.waitForTimeout(3500);
+   const last=await v.evaluate(el=>({time:el.currentTime,paused:el.paused,ready:el.readyState}));
+   result.first=first; result.last=last;
+   result.playing=!last.paused&&last.time-first.time>.5;
+   result.reason=result.playing?'time advanced':'no sustained playback';
+  }catch(e){result.reason=String(e).slice(0,450)}
+  finally{await p.screenshot({path:'perspective-review/video-'+label+'.png'}).catch(()=>{});await p.close();}
+  videoResults.push(result);console.log('EXTERNAL VIDEO '+JSON.stringify(result));
+ }
+ await writeFile('perspective-review/video-probe.json',JSON.stringify(videoResults,null,2));
 
  // Intermediate/small screen check and a second engine. The device test uses emulation, not a physical phone.
  for(const width of [320,768,1024]){
