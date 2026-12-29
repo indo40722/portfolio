@@ -328,7 +328,7 @@
 .p18-system-wordmark{position:relative;isolation:isolate;width:min(76%,330px)}
 .p18-system-wordmark:before{content:'';position:absolute;inset:63% 1% 5% 9%;background:var(--yellow);transform:skewX(-18deg);z-index:-1}
 .p18-system-heading .p18-system-wordmark img{width:100%}
-.p18-hero-bonus{padding:8% 5% 8% 67%}
+.p18-hero-bonus{padding:8% 4% 8% 53%}
 .p18-hero-bonus span{white-space:nowrap;text-align:right;line-height:1.45;font-size:clamp(11px,1.08vw,16px)}
 .p18-hero-bonus .p18-hero-reward-art{width:min(100%,96px)}
 .p18-hero-copy p{color:#403d39}
@@ -349,7 +349,7 @@
  .p18-future-heading img{width:min(88%,300px)}
  .p18-system-wordmark{width:min(82%,300px)}
  .p18-hero-card{left:3%;width:67%}
- .p18-hero-bonus{left:25%;width:76%;padding:5% 5% 5% 61%}
+ .p18-hero-bonus{left:25%;width:76%;padding:5% 5% 5% 49%}
  .p18-hero-bonus span{font-size:clamp(9px,2.7vw,12px)}
  .p18-hero-bonus .p18-hero-reward-art{width:min(100%,52px)}
  .p18-hero-deck{right:7%;width:87%}
