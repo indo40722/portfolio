@@ -130,7 +130,7 @@ try {
     await page.goto(base+'#/works/perspective-ads');
     await page.locator('.pa-story').waitFor();
     await page.goto(base+'#/works/omoi');
-    await page.locator('.omoi-editorial').waitFor();
+    await page.locator('.omoi-v22').waitFor();
     assert.deepEqual(errors,[]);
     console.log('PASS',width,JSON.stringify(geom));
     await page.close();
