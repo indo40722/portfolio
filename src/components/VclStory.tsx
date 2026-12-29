@@ -118,8 +118,8 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
     {name:'MediaPipe',note:'手認識・検討図',description:'手指ランドマークから握り方や角度を得る構想。照明・背景への依存が課題。',images:trials.slice(0,3),x:49,y:18,w:155,h:91,r:-8},
     {name:'AprilTag',note:'3Dプリント試作',description:'マーカーで姿勢を推定。曲面・回転・遮蔽への対応と実物の試作を検討。',images:[trials[6],trials[7],...trials.slice(3,6),...devices.slice(1)].filter(Boolean),x:267,y:32,w:151,h:90,r:-7},
     {name:'RGBマーカー',note:'色認識・検討図',description:'色マーカーで器具の位置・姿勢を推定する案。検討イメージであり実測結果ではない。',images:trials.slice(1,2),x:466,y:33,w:160,h:88,r:5},
-    {name:'マイコン・ジャイロ',note:'実物試作',description:'専用器具型の入力方式を検討。部品準備とセンサー値の安定化に課題。',images:trials.slice(8,9),x:153,y:126,w:172,h:96,r:2},
-    {name:'Joy-Con',note:'採用・実物試作',description:'既製センサーを活用し、操作感・開発負担・展示時の扱いやすさを比較。入力を既製品に任せて、実験体験の開発を優先した。Bluetoothの接続課題は残る。',images:devices.slice(0,1),x:592,y:104,w:190,h:128,r:-5},
+    {name:'マイコン・ジャイロ',note:'実物試作',description:'専用器具型の入力方式を検討。部品準備とセンサー値の安定化に課題。',images:trials.slice(8,9),x:153,y:166,w:172,h:96,r:2},
+    {name:'Joy-Con',note:'採用・実物試作',description:'既製センサーを活用し、操作感・開発負担・展示時の扱いやすさを比較。入力を既製品に任せて、実験体験の開発を優先した。Bluetoothの接続課題は残る。',images:devices.slice(0,1),x:592,y:165,w:190,h:113,r:-5},
   ];
   function showMethod(i:number) {const m=methods[i];setModal({title:m.name,content:<><p>{m.note}。{m.description}</p><div className="vcl-detail-grid">{m.images.map(im=><DetailImage key={im.src} image={im}/>)}</div><p>比較は定性的な検討で、性能順位・試作順を示すものではありません。</p></>});}
   function showFeature(i:number) {const f=features[i];setSelected(i);setModal({title:f.name,content:<><p>{f.description}</p>{f.image&&<DetailImage image={f.image}/>} {f.extra&&<DetailImage image={f.extra}/>}</>});}
@@ -158,11 +158,11 @@ export function VclStory({project,awards,presentation}:{project:Project;awards:A
         <Place x={54} y={173} w={238} h={49} fs={12} className="vcl-experience-copy"><p>VCLの基本操作「傾ける・注ぐ・振る」をこのページで実際に体験できます。</p></Place>
         <OperationDemo openVideo={showInput}/><Stroke x={946} y={9} w={51} h={42} color="#ffe333" kind="ticks"/>
       </Board>
-      <Board name="prototypes" id="vcl-prototypes" height={238}>
+      <Board name="prototypes" id="vcl-prototypes" height={306}>
         <Place x={696} y={9} w={310} h={105} fs={30} className="vcl-headline vcl-prototypes-title vcl-type-title"><TitleArt src={typePrototypes}>最適な操作を探した、<br/>試作の記録。</TitleArt></Place>
         {methods.map((m,i)=><Place key={m.name} x={m.x} y={m.y} w={m.w} h={m.h} className={'vcl-proto-card '+(i===4?'vcl-proto-selected':'')} style={{'--rotation':`${m.r}deg`} as CSSProperties}><button type="button" onClick={()=>showMethod(i)} aria-label={`${m.name}の試作記録を読む`}><img src={m.images[0]?.src} alt={m.images[0]?.alt??m.name} loading="lazy"/>{i!==4&&<span><b>{m.name}</b><br/>（{m.note}）</span>}</button></Place>)}
-        <Place x={210} y={4} w={94} h={87} fs={11} className="vcl-hand-note vcl-type-note"><NoteArt src={noteHand}>手の動きで<br/>操作できる？</NoteArt></Place><Place x={387} y={10} w={85} h={75} fs={11} className="vcl-hand-note vcl-type-note"><NoteArt src={notePose}>位置や姿勢を<br/>とらえる？</NoteArt></Place><Place x={32} y={159} w={122} h={68} fs={11} className="vcl-hand-note vcl-type-note"><NoteArt src={noteMotion}>実験器具の<br/>動きを再現できる？</NoteArt></Place><Stroke x={332} y={171} w={244} h={43} kind="arrow"/><Stroke x={636} y={35} w={36} h={38} color="#ffe333" kind="ticks"/>
-        <Place x={805} y={115} w={198} h={55} fs={19} className="vcl-proto-decision"><strong>最終的に、<br/><mark>Joy-Con</mark> を採用。</strong></Place><Place x={805} y={177} w={194} h={56} fs={11.5} className="vcl-proto-description"><p>既製のセンサーを活用し、操作感と開発の負担を比較。実験体験の開発を優先した。</p></Place>
+        <Place x={210} y={4} w={94} h={87} fs={11} className="vcl-hand-note vcl-type-note"><NoteArt src={noteHand}>手の動きで<br/>操作できる？</NoteArt></Place><Place x={387} y={10} w={85} h={75} fs={11} className="vcl-hand-note vcl-type-note"><NoteArt src={notePose}>位置や姿勢を<br/>とらえる？</NoteArt></Place><Place x={32} y={194} w={122} h={68} fs={11} className="vcl-hand-note vcl-type-note"><NoteArt src={noteMotion}>実験器具の<br/>動きを再現できる？</NoteArt></Place><Stroke x={332} y={207} w={244} h={43} kind="arrow"/><Stroke x={636} y={35} w={36} h={38} color="#ffe333" kind="ticks"/>
+        <Place x={805} y={155} w={198} h={55} fs={19} className="vcl-proto-decision"><strong>最終的に、<br/><mark>Joy-Con</mark> を採用。</strong></Place><Place x={805} y={217} w={194} h={56} fs={11.5} className="vcl-proto-description"><p>既製のセンサーを活用し、操作感と開発の負担を比較。実験体験の開発を優先した。</p></Place>
       </Board>
       <Board name="system" id="vcl-system" height={139}>
         <Place x={20} y={13} w={239} h={103} fs={26} className="vcl-headline vcl-system-title vcl-type-title"><TitleArt src={typeSystem}>入力から反応まで、<br/>VCLのしくみ。</TitleArt></Place>

@@ -13,6 +13,29 @@ for(const [name,launcher] of [['chromium',chromium],['webkit',webkit]]) {
       await page.locator('.vcl-approved').waitFor();
       await page.locator('.vcl-layout img').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode();}});
       await page.evaluate(()=>document.fonts.ready);
+      // Check actual rotated photo/label bounds, rather than relying on stacking order.
+      const prototypeOverlaps=await page.evaluate(()=>{
+        const board=document.querySelector('.vcl-prototypes');
+        if(board.getBoundingClientRect().width<1000)return [];
+        const cards=[...board.querySelectorAll('.vcl-proto-card')];
+        const labels=cards.flatMap((card,index)=>{
+          const label=card.querySelector('button span');
+          return label?[{index,rect:label.getBoundingClientRect(),name:label.innerText}]:[];
+        });
+        const conflicts=[];
+        for(const label of labels){
+          for(let i=0;i<cards.length;i++){
+            if(i===label.index)continue;
+            const photo=cards[i].querySelector('button').getBoundingClientRect();
+            const x=Math.min(photo.right,label.rect.right)-Math.max(photo.left,label.rect.left);
+            const y=Math.min(photo.bottom,label.rect.bottom)-Math.max(photo.top,label.rect.top);
+            if(x>1&&y>1)conflicts.push(label.name+' overlaps '+cards[i].querySelector('button').getAttribute('aria-label'));
+          }
+          if(label.rect.bottom>board.getBoundingClientRect().bottom)conflicts.push(label.name+' extends beyond the prototype section');
+        }
+        return conflicts;
+      });
+      assert.deepEqual(prototypeOverlaps,[],'prototype captions do not overlap other photos');
       assert.equal(await page.locator('.vcl-limits').count(),0,'removed limitations section stays absent');
       assert.equal(await page.getByRole('heading',{name:'残された課題',exact:true}).count(),0);
       assert.equal(await page.locator('.vcl-gold-art img').count(),1,'award artwork is present');
