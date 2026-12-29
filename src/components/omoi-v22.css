@@ -439,3 +439,49 @@
  .omoi-v22 .compare h2{width:85%;margin-bottom:28px}
  .omoi-v22 .compare h2 .rays{top:-20px;right:-8px}
 }
+
+/* v24: a single large, manually navigated experience viewer. */
+.omoi-v22 .flow.flow-gallery{display:block;padding:44px 4% 52px}
+.omoi-v22 .flow-gallery .flow-intro{display:flex;gap:30px;align-items:center;margin-bottom:26px}
+.omoi-v22 .flow-gallery .flow-intro h2{width:200px;flex:0 0 200px;margin:0;max-width:200px}
+.omoi-v22 .flow-gallery .flow-intro p{font-size:16px;max-width:45ch;margin:0;line-height:1.8}
+.omoi-v22 .experience-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.omoi-v22 .experience-tab{appearance:none;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid #fff9;border-radius:15px;background:#0347bb;color:#fff;padding:12px 8px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;min-height:58px;line-height:1.25}
+.omoi-v22 .experience-tab[aria-selected=true]{background:#ffe500;color:#16203b;border-color:#ffe500;box-shadow:0 4px 0 #003c9e}
+.omoi-v22 .experience-tab .step-number{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:#fff;color:#0347bb;font-size:17px;font-weight:900}
+.omoi-v22 .experience-tab[aria-selected=true] .step-number{background:#0347bb;color:#fff}
+.omoi-v22 .experience-panel{background:#fffdf8;color:#171719;padding:18px;border-radius:22px;box-shadow:0 6px 0 #003d9e;min-width:0}
+.omoi-v22 .experience-panel[hidden]{display:none}
+.omoi-v22 .experience-top{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:0 4px 14px}
+.omoi-v22 .experience-top h3{font-size:clamp(20px,2.3vw,31px);margin:0;line-height:1.35;color:#0649c5;font-weight:900}
+.omoi-v22 .experience-top p{font-size:15px;margin:4px 0 0;line-height:1.55;font-weight:600}
+.omoi-v22 .experience-count{font-size:13px;font-weight:800;color:#0649c5;white-space:nowrap}
+.omoi-v22 .experience-image{display:block;width:100%;aspect-ratio:2/1;background:#eee8dc;border-radius:12px;overflow:hidden;touch-action:pan-y pinch-zoom;position:relative}
+.omoi-v22 .experience-image img{width:100%;height:100%;display:block;object-fit:contain}
+.omoi-v22 .experience-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 0}
+.omoi-v22 .experience-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.omoi-v22 .experience-nav,.omoi-v22 .experience-zoom{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:30px;background:#e7efff;color:#0347bb;padding:10px 17px;font:inherit;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;cursor:pointer;min-height:44px;white-space:nowrap}
+.omoi-v22 .experience-nav:disabled{opacity:.38;cursor:default}
+.omoi-v22 .experience-nav:not(:disabled):last-child{background:#ffe500;color:#171719}
+.omoi-v22 .experience-original{font-size:13px;font-weight:700;color:#0347bb;text-underline-offset:3px;padding:10px 5px}
+.omoi-v22 .experience-tab:focus-visible,.omoi-v22 .experience-nav:focus-visible,.omoi-v22 .experience-zoom:focus-visible,.omoi-v22 .experience-original:focus-visible{outline:3px solid #ff007b;outline-offset:3px}
+@media(max-width:760px){
+ .omoi-v22 .flow.flow-gallery{padding:34px 5% 40px}
+ .omoi-v22 .flow-gallery .flow-intro{display:block;margin-bottom:20px}
+ .omoi-v22 .flow-gallery .flow-intro h2{width:190px;margin-bottom:18px}
+ .omoi-v22 .flow-gallery .flow-intro p{font-size:15px}
+ .omoi-v22 .experience-tabs{gap:5px;margin-bottom:12px}
+ .omoi-v22 .experience-tab{flex-direction:column;gap:5px;padding:8px 2px;font-size:11px;min-height:73px;border-radius:10px;overflow-wrap:anywhere}
+ .omoi-v22 .experience-tab .step-number{width:25px;height:25px;font-size:14px}
+ .omoi-v22 .experience-panel{padding:10px;border-radius:16px}
+ .omoi-v22 .experience-top{align-items:flex-start;gap:8px;padding:2px 2px 10px}
+ .omoi-v22 .experience-top h3{font-size:21px}
+ .omoi-v22 .experience-top p{font-size:13px}
+ .omoi-v22 .experience-count{font-size:11px}
+ .omoi-v22 .experience-image{border-radius:8px}
+ .omoi-v22 .experience-bottom{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px}
+ .omoi-v22 .experience-actions{grid-row:1;grid-column:1/-1;gap:4px;justify-content:space-between}
+ .omoi-v22 .experience-nav{font-size:13px;padding:9px 8px}
+ .omoi-v22 .experience-zoom{font-size:12px;padding:8px 10px}
+ .omoi-v22 .experience-original{font-size:12px;padding:10px 2px}
+}
