@@ -1,7 +1,7 @@
 name: VCL case study preview
 on:
   push:
-    branches: ['design/vcl-case-study', 'design/vcl-approved-reference', 'design/vcl-closing-spacing', 'design/vcl-remove-limitations', 'design/vcl-award-focus']
+    branches: ['design/vcl-case-study', 'design/vcl-approved-reference', 'design/vcl-closing-spacing', 'design/vcl-remove-limitations', 'design/vcl-award-focus', 'fix/vcl-prototype-label-spacing']
   pull_request:
     paths:
       - 'src/components/VclStory.tsx'
