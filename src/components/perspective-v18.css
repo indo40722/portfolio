@@ -299,3 +299,22 @@
 @media(min-width:821px){
  .p18-problem-inspiration:before{inset:0 57% 12% 0;clip-path:polygon(0 0,100% 6%,85% 100%,0 91%)}
 }
+
+/* Review v05: independent generated display lettering; all narrative text remains accessible. */
+.pav18 h2.p18-art-heading{display:flex;flex-direction:column;align-items:flex-start;gap:4px;line-height:1.32;letter-spacing:-.045em;max-width:100%}
+.p18-art-heading span{display:block}
+.p18-art-heading img{display:block;max-width:100%;height:auto;object-fit:contain}
+.pav18 .p18-observation-heading{font-size:clamp(24px,2.5vw,37px)}
+.p18-observation-heading img{width:min(77%,360px)}
+.p18-system-heading img{width:min(78%,360px)}
+.pav18 h2.p18-production-heading{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+.p18-production-heading img{width:min(58%,340px)}
+.p18-future-heading img{width:min(90%,390px)}
+@media(max-width:820px){
+ .pav18 h2.p18-art-heading{gap:4px;font-size:clamp(23px,6.2vw,34px)}
+ .p18-observation-heading img{width:min(85%,300px)}
+ .p18-system-heading img{width:min(83%,300px)}
+ .pav18 h2.p18-production-heading{flex-direction:column;align-items:flex-start;gap:3px}
+ .p18-production-heading img{width:min(88%,320px)}
+ .p18-future-heading img{width:min(92%,330px)}
+}
