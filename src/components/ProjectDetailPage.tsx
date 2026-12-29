@@ -1,3 +1,4 @@
+import { StageBuilderStory } from './StageBuilderStory';
 import { DataAwardStory } from './DataAwardStory';
 import { OmoiV22 } from './OmoiV22';
 import { HoppyStory } from './HoppyStory';
@@ -53,6 +54,7 @@ export function ProjectDetailPage({project}:{project:Project}){
  const diagram=diagrams[project.id];
  const awards=awardItems.filter(a=>projectAwards[project.id]?.includes(a.project));
  const isPdf=project.link?.href.toLowerCase().endsWith('.pdf')??false;
+ if(project.id==='stage-builder') return <StageBuilderStory project={project}/>;
  if(project.id==='data-award') return <DataAwardStory project={project}/>;
  if(project.id==='hoppy') return <HoppyStory project={project}/>;
  if(project.id==='perspective-ads' && diagram) return <PerspectiveStory project={project} diagram={diagram} awards={awards}/>;
