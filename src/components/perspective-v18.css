@@ -294,3 +294,8 @@
  .p18-ex-lettering .p18-unneeded-art{width:clamp(145px,46vw,200px)}
  .p18-award .p18-shift-art{width:min(58%,220px)}
 }
+
+/* Keep the whole problem paragraph inside the dark diagonal after adding its larger wordmark. */
+@media(min-width:821px){
+ .p18-problem-inspiration:before{inset:0 57% 12% 0;clip-path:polygon(0 0,100% 6%,85% 100%,0 91%)}
+}
