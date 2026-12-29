@@ -34,12 +34,23 @@ function Experience(){
  const active=view<-35?-1:view>35?1:0;
  const stage=useRef<HTMLDivElement>(null);
  const drag=useRef<{x:number;start:number;id:number}|null>(null);
+ const begin=(event:ReactPointerEvent<HTMLDivElement>)=>{
+  if(!event.isPrimary||event.button!==0||drag.current)return;
+  drag.current={x:event.clientX,start:view,id:event.pointerId};
+  event.currentTarget.dataset.dragging='true';
+  event.currentTarget.setPointerCapture(event.pointerId);
+ };
+ const end=(event:ReactPointerEvent<HTMLDivElement>)=>{
+  if(drag.current?.id!==event.pointerId)return;
+  drag.current=null;
+  delete event.currentTarget.dataset.dragging;
+ };
  const change=(event:ReactPointerEvent<HTMLDivElement>)=>{
   if(drag.current?.id===event.pointerId && stage.current) setView(Math.round(Math.max(-100,Math.min(100,drag.current.start+(event.clientX-drag.current.x)/stage.current.clientWidth*200))));
  };
  return <section id="pa-experience" tabIndex={-1} className="p18-experience" aria-labelledby="p18-ex-title">
   <div className="p18-ex-copy"><Kicker>04 / EXPERIENCE</Kicker><h2 id="p18-ex-title" className="p18-ex-lettering">声も、タッチも、<img className="p18-unneeded-art" src={typeUnneeded} alt="いらない。" width={572} height={248} loading="lazy"/></h2><h3>少し動くだけで<br/>参加できる。</h3><p>そこで開発したのが、Perspective Adsです。</p><p>視点を変えると、正面からは隠れていた情報が現れます。</p><small>仕組みを説明する簡易体験です。<br/>実際の作品はWebカメラで顔の位置を推定します。特典の発行は行いません。</small></div>
-  <div className="p18-ex-main"><div className="p18-stage" ref={stage} aria-hidden="true" onPointerDown={e=>{if(e.pointerType==='touch'||e.button!==0)return;drag.current={x:e.clientX,start:view,id:e.pointerId};e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={change} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}} onLostPointerCapture={()=>{drag.current=null}}>
+  <div className="p18-ex-main"><div className="p18-stage" ref={stage} aria-hidden="true" onPointerDown={begin} onPointerMove={change} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}>
     {[-1,0,1].map(side=>{const delta=side-view/100; const dist=Math.min(Math.abs(delta),1.7);const style={'--shift':String(Math.max(-1.4,Math.min(1.4,delta))*50)+'%','--ry':String(-Math.max(-1,Math.min(1,delta))*22)+'deg','--rz':String(delta*4-3)+'deg','--scale':1-dist*.18,zIndex:10-Math.round(Math.abs(delta)*4),filter:'brightness('+(side===active?1:.86)+')'} as CSSProperties;return <div key={side} className={'p18-panel '+(side===-1?'p18-reward':'p18-photo-panel')} style={style}>{side===-1?<><strong><img className="p18-reward-art p18-ink-yellow" src={typeReward} alt="特典" width={476} height={269} loading="lazy"/></strong><b>見つけた方へ</b><small>特典を発見</small></>:<><img src={side===0?front:cutaway} alt="" draggable={false}/><b>{side===0?'炭火焼きリブアイ':'断面を見る'}</b></>}</div>})}
    </div><div className="p18-controls"><label htmlFor="p18-view">見る位置を変える</label><input type="range" id="p18-view" min={-100} max={100} value={view} onChange={e=>setView(Number(e.target.value))} aria-valuetext={states[active+1]}/><div className="p18-view-labels">{[-100,0,100].map((v,i)=><button type="button" key={v} aria-pressed={active===i-1} onClick={()=>setView(v)}>{['左（特典）','正面（商品広告）','右（断面）'][i]}</button>)}</div><div className="p18-status"><p aria-live="polite">選択中：{states[active+1]}</p><button type="button" onClick={()=>setView(0)}>正面に戻す</button></div></div>
   </div>
