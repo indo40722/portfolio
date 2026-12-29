@@ -120,17 +120,24 @@ for(const width of [1440,390]){
    const iframe=p.locator(selector); await iframe.waitFor({timeout:10000});
    result.src=await iframe.getAttribute('src');
    const f=p.frameLocator(selector);
-   await f.locator('video').first().waitFor({state:'attached',timeout:12000});
    const play=f.locator('.ytp-large-play-button');
-   if(await play.isVisible()) await play.click({timeout:5000});
-   else await f.locator('video').first().click({timeout:5000});
+   // Wait for the official player's overlay rather than clicking an underlying video while it is covered.
+   await play.waitFor({state:'visible',timeout:15000});
+   await play.click({timeout:10000});
    const v=f.locator('video').first();
    const first=await v.evaluate(el=>({time:el.currentTime,paused:el.paused}));
-   await p.waitForTimeout(3500);
-   const last=await v.evaluate(el=>({time:el.currentTime,paused:el.paused,ready:el.readyState}));
-   result.first=first; result.last=last;
+   result.first=first;
+   const deadline=Date.now()+12000;
+   let last=first;
+   while(Date.now()<deadline){
+    await p.waitForTimeout(500);
+    last=await v.evaluate(el=>({time:el.currentTime,paused:el.paused,ready:el.readyState}));
+    if(!last.paused&&last.time-first.time>.5)break;
+   }
+   result.last=last;
    result.playing=!last.paused&&last.time-first.time>.5;
    result.reason=result.playing?'time advanced':'no sustained playback';
+   if(!result.playing)result.playerMessage=(await f.locator('body').innerText({timeout:3000})).slice(0,400);
   }catch(e){result.reason=String(e).slice(0,450)}
   finally{await p.screenshot({path:'perspective-review/video-'+label+'.png'}).catch(()=>{});await p.close();}
   videoResults.push(result);console.log('EXTERNAL VIDEO '+JSON.stringify(result));
