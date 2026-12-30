@@ -110,7 +110,7 @@
 .p18-status{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #555;margin-top:8px;padding-top:12px}
 .p18-status p{font-size:14px;font-weight:700}
 .p18-status button{color:inherit;border:1px solid #aaa;background:none;border-radius:99px;min-height:44px;padding:8px 20px;font-size:13px;white-space:nowrap}
-.pav18 .p18-ex-note{margin-top:13px;font-size:12px}
+.pav18 .p18-ex-note{margin:13px auto 0;font-size:12px}
 .p18-stage[data-dragging=true] .p18-panel,.p18-ex-main:has(#p18-view:active) .p18-panel{transition:none}
 .p18-stage,.p18-panel{user-select:none;-webkit-user-select:none}
 .p18-system{display:grid;grid-template-columns:5fr 7fr;gap:50px;padding-block:75px;border-bottom:1px solid var(--line);align-items:start}
