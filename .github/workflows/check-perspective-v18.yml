@@ -1,7 +1,7 @@
 name: Perspective Ads v18 visual review
 on:
   push:
-    branches: [design/perspective-v18-implementation, design/perspective-generated-type-review, design/perspective-v07-integration]
+    branches: [design/perspective-v18-implementation, design/perspective-generated-type-review, design/perspective-v07-integration, design/perspective-editorial-20261230]
 permissions:
   contents: read
 jobs:
