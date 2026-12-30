@@ -19,6 +19,10 @@ for(const width of [1440,390]){
  }
  await page.waitForFunction(()=>[...document.querySelectorAll('.pav18 img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:20000}); await page.evaluate(()=>document.fonts.ready);
  const sizes=await page.evaluate(()=>({inner:innerWidth,scroll:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,images:[...document.querySelectorAll('.pav18 img')].map(i=>({url:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0})),kickers:[...document.querySelectorAll('.p18-kicker')].map(x=>x.textContent)}));
+ const visualBounds=await page.evaluate(()=>{const hero=document.querySelector('.p18-hero').getBoundingClientRect(),caption=document.querySelector('.p18-hero-copy>strong').getBoundingClientRect(),stage=document.querySelector('.p18-stage').getBoundingClientRect(),reward=document.querySelector('.p18-reward strong').getBoundingClientRect();return {heroBottom:hero.bottom,captionBottom:caption.bottom,stageLeft:stage.left,stageRight:stage.right,rewardLeft:reward.left,rewardRight:reward.right}});
+ assert(visualBounds.captionBottom<=visualBounds.heroBottom-8,'hero award caption clipped '+JSON.stringify(visualBounds));
+ if(width===1440)assert(visualBounds.rewardLeft>=visualBounds.stageLeft&&visualBounds.rewardRight<=visualBounds.stageRight,'desktop reward label clipped '+JSON.stringify(visualBounds));
+ console.log('PASS visual bounds '+width+' '+JSON.stringify(visualBounds));
  console.log(JSON.stringify({width,...sizes}));
  await page.screenshot({path:'perspective-review/'+width+'-full.png',fullPage:true,animations:'disabled'});
  for(const [name,sel] of [['hero','.p18-hero'],['problem','.p18-problem-inspiration'],['experience','.p18-experience'],['award','.p18-presentation'],['observation','.p18-observation'],['system','.p18-system'],['production','.p18-development'],['future','.p18-future']]){
