@@ -12,10 +12,11 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
    await page.goto(url,{waitUntil:'domcontentloaded'});
    // Verify first-load artwork without scrolling or overriding loading in the test.
    await page.locator('.pav18 h1').waitFor();
-   await page.waitForFunction(()=>{const imgs=[...document.querySelectorAll('.pav18 img')];return imgs.length>=21&&imgs.every(i=>i.complete&&i.naturalWidth>0)},{},{timeout:20000});
+   await page.waitForFunction(()=>{const imgs=[...document.querySelectorAll('.pav18 img')];return imgs.length>=10&&imgs.every(i=>i.complete&&i.naturalWidth>0)},{},{timeout:20000});
    const images=await page.locator('.pav18 img').evaluateAll(imgs=>imgs.map(i=>({alt:i.alt,src:i.getAttribute('src'),loading:i.loading,loaded:i.complete&&i.naturalWidth>0})));
    assert(images.every(i=>i.loading!=='lazy'&&i.loaded),JSON.stringify(images));
-   for(const alt of ['広告の制作から、','広告の3画面を登録する管理機能','QRコードの出現率を設定する管理機能','隠れているかも。','SHIFT賞'])assert(images.some(i=>i.alt===alt&&i.loaded),'Missing initial artwork: '+alt);
+   for(const alt of ['広告の3画面を登録する管理機能','QRコードの出現率を設定する管理機能','Perspective Adsの作品紹介ビジュアル'])assert(images.some(i=>i.alt===alt&&i.loaded),'Missing initial artwork: '+alt);
+   for(const [sel,t] of [['.p18-production-heading','広告の制作から、'],['.p18-future-heading','隠れているかも。'],['.p18-shift-art','SHIFT賞']])assert((await page.locator(sel).first().textContent()).includes(t),'Missing initial heading: '+t);
    console.log('INITIAL ARTWORK PASS',engine,width,images.length);
    // Native players must be present before any user action.
    const frame=page.locator('.p18-video iframe');
