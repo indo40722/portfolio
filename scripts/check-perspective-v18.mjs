@@ -12,9 +12,10 @@ for(const width of [1440,390]){
  await page.locator('.pav18 h1').waitFor();
  if(await page.locator('.p18-generated-title').count()){
   assert.equal(await page.locator('.p18-generated-title').textContent(),'Perspective Ads');
-  assert.equal(await page.locator('.p18-copy-first img').getAttribute('alt'),'一歩ずれると、');
-  assert.equal(await page.locator('.p18-copy-second img').getAttribute('alt'),'広告の奥が見える。');
-  for(const [sel,alt] of [['.p18-oneway-art','一方通行'],['.p18-unneeded-art','いらない。'],['.p18-shift-art','SHIFT賞'],['.p18-reward-art','特典'],['.p18-observation-heading img','街中の広告を'],['.p18-system-heading img','人の位置を、'],['.p18-production-heading img','広告の制作から、'],['.p18-future-heading img','隠れているかも。']]) assert.equal(await page.locator(sel).first().getAttribute('alt'),alt);
+  assert.equal(await page.locator('.p18-copy-first').textContent(),'一歩ずれると、');
+  assert.equal(await page.locator('.p18-copy-second').textContent(),'広告の奥が見える。');
+  for(const [sel,part] of [['.p18-problem-lettering','一方通行'],['.p18-ex-lettering','いらない。'],['.p18-shift-art','SHIFT賞'],['.p18-reward strong','特典'],['.p18-observation-heading','街中の広告を'],['.p18-system-heading','人の位置を、'],['.p18-production-heading','広告の制作から、'],['.p18-future-heading','隠れているかも。']]) assert((await page.locator(sel).first().textContent()).includes(part),'Missing heading '+part);
+  assert.equal(await page.locator('.p18-art-heading img').count(),0,'section headings should be selectable text');
  }
  await page.waitForFunction(()=>[...document.querySelectorAll('.pav18 img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:20000}); await page.evaluate(()=>document.fonts.ready);
  const sizes=await page.evaluate(()=>({inner:innerWidth,scroll:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,images:[...document.querySelectorAll('.pav18 img')].map(i=>({url:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0})),kickers:[...document.querySelectorAll('.p18-kicker')].map(x=>x.textContent)}));
@@ -150,7 +151,7 @@ for(const width of [1440,390]){
   await p.locator('.pav18 h1').waitFor();
   await p.waitForFunction(()=>[...document.querySelectorAll('.pav18 img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:20000}); await p.evaluate(()=>document.fonts.ready);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow at '+width);
-  assert(await p.locator('.p18-art-heading img').evaluateAll(imgs=>imgs.every(i=>i.naturalWidth>0&&i.getBoundingClientRect().width<=i.closest('h2').getBoundingClientRect().width+1)),'wordmark overflow at '+width);
+  assert(await p.locator('.p18-art-heading').evaluateAll(els=>els.every(e=>e.scrollWidth<=e.clientWidth+1)),'heading overflow at '+width);
   await p.screenshot({path:'perspective-review/'+width+'-full.png',fullPage:true,animations:'disabled'});
   await p.getByRole('button',{name:'作品の仕組みを体験する'}).click();
   await p.getByRole('button',{name:'左（特典）',exact:true}).click();
